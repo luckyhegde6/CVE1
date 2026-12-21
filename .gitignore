@@ -221,3 +221,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# CVE1 local datasets, generated outputs and model weights
+data/input/*
+!data/input/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+outputs/*
+!outputs/.gitkeep
+checkpoints/
+*.pt
+*.pth
+*.onnx
+*.engine
