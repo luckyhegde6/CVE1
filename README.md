@@ -105,6 +105,12 @@ See [docs/learning_roadmap.md](docs/learning_roadmap.md) and [docs/implementatio
 
 Start with [docs/environment_setup.md](docs/environment_setup.md), then read [docs/requirements.md](docs/requirements.md) and [docs/architecture.md](docs/architecture.md).
 
+## Learning portal and Wiki
+
+- **[CVExp1 Learning Portal](https://luckyhegde6.github.io/CVE1/)** — public roadmap, labs and experiment journal (available after Pages is enabled and the deployment workflow runs).
+- **[GitHub Wiki](https://github.com/luckyhegde6/CVE1/wiki)** — detailed topic notes and engineering playbooks.
+- **Wiki source seed:** [wiki-seed/](wiki-seed/) contains the initial Markdown pages and publishing instructions.
+
 ## Current status
 
 Repository bootstrap and the first OpenCV CLI scaffold are being established. Local Windows/GPU setup and test execution remain to be verified on the development machine.
