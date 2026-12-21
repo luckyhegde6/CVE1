@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Experiment journal · CVExp1</title><link rel="stylesheet" href="assets/site.css"></head><body><header class="top"><a class="brand" href="./">CV<span>Exp1</span></a><nav><a href="roadmap.html">Roadmap</a><a href="labs.html">Labs</a><a href="journal.html">Journal</a><a href="https://github.com/luckyhegde6/CVE1/wiki">Wiki</a></nav></header><main class="page"><p class="eyebrow">MEASURE WHAT CHANGES</p><h1>Experiment journal</h1><p class="lead">Every meaningful experiment should be reproducible and should leave behind a conclusion, including when it fails.</p><h2>Record these fields</h2><div class="cards"><article><h3>Identity</h3><p>Experiment ID, date, author, objective, linked issue/PR and status.</p></article><article><h3>Environment</h3><p>OS, Python, package versions, CPU/GPU, driver, CUDA runtime, RAM and VRAM.</p></article><article><h3>Method</h3><p>Dataset/version, split, model/algorithm, configuration, seed and preprocessing.</p></article><article><h3>Evidence</h3><p>Runtime, metrics, memory, visual outputs, logs and exact commands.</p></article><article><h3>Interpretation</h3><p>Observations, failure modes, limitations and threats to validity.</p></article><article><h3>Decision</h3><p>Conclusion, next step and whether the result is accepted, rejected or inconclusive.</p></article></div><h2 class="subhead">Copyable template</h2><pre><code># EXP-YYYY-MM-DD-001 — Short title
+## Objective
+## Hypothesis
+## Environment
+- OS / Python:
+- CPU / GPU / driver:
+- Packages:
+## Data
+- Source, license, version:
+- Split and leakage checks:
+## Method
+- Algorithm / model:
+- Configuration:
+- Random seed:
+## Execution
+- Command:
+- Duration:
+## Results
+- Metrics:
+- Qualitative observations:
+- Memory / latency / throughput:
+## Failure analysis
+## Conclusion
+## Next experiment</code></pre><p class="note">Never invent a benchmark or mark a test as passing without an observed run. Preserve raw data and record transformations into processed data.</p></main><footer><a href="./">CVExp1 home</a><span>Reproducibility is a feature.</span></footer></body></html>
