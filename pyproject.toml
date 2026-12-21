@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cve1"
+version = "0.1.0"
+description = "Computer Vision Engineering Lab starter project"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "opencv-python>=4.9", "Pillow>=10.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6", "matplotlib>=3.8", "jupyterlab>=4.0", "ipykernel>=6.29", "scikit-image>=0.23"]
+
+[project.scripts]
+cve1 = "cve1.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
