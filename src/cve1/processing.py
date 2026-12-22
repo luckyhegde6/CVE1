@@ -1,6 +1,8 @@
 """Small, explicit OpenCV image-processing operations."""
 
 import cv2
+import numpy as np
+from numpy.typing import NDArray
 
 from cve1.image_io import ImageArray
 
@@ -70,14 +72,16 @@ def find_contours(
     *,
     mode: int = cv2.RETR_EXTERNAL,
     method: int = cv2.CHAIN_APPROX_SIMPLE,
-):
+) -> tuple[list[NDArray[np.int32]], NDArray[np.int32] | None]:
     """Find contours from nonzero foreground pixels in a binary-like image."""
     gray = to_grayscale(image)
     binary = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY)[1]
     return cv2.findContours(binary, mode, method)
 
 
-def connected_components(image: ImageArray, *, connectivity: int = 8):
+def connected_components(
+    image: ImageArray, *, connectivity: int = 8
+) -> tuple[int, NDArray[np.int32], NDArray[np.int32], NDArray[np.float64]]:
     """Label foreground components and return count, labels, stats and centroids."""
     if connectivity not in (4, 8):
         raise ValueError("connectivity must be either 4 or 8.")
