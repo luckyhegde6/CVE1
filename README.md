@@ -98,7 +98,7 @@ See [docs/learning_roadmap.md](docs/learning_roadmap.md) and [docs/implementatio
 
 ## Learning portal and resources
 
-- **[CVExp1 Learning Portal](https://luckyhegde6.github.io/CVE1/)** — public roadmap, labs and experiment journal (available after Pages is enabled and the deployment workflow runs).
+- **[CVExp1 Learning Portal](https://luckyhegde6.github.io/CVE1/)** — public roadmap, labs and experiment journal.
 - **[Getting-started resources](https://luckyhegde6.github.io/CVE1/resources.html)** — includes the Ultralytics Episode 70 project walkthrough and official OpenCV/PyTorch references.
 - **[Visual explainers](https://luckyhegde6.github.io/CVE1/visual-explainers/)** — standalone interactive HTML lessons for project lifecycle, image representation, convolution and edge detection.
 - **[GitHub Wiki](https://github.com/luckyhegde6/CVE1/wiki)** — detailed topic notes and engineering playbooks.
@@ -119,4 +119,4 @@ Start with [docs/environment_setup.md](docs/environment_setup.md), then read [do
 
 ## Current status
 
-Repository bootstrap, the first OpenCV CLI scaffold, the learning portal and initial visual explainers are being established. Local Windows/GPU setup, automated checks and actual GitHub Pages deployment remain to be verified.
+Repository bootstrap, the first OpenCV CLI scaffold, the learning portal and the initial visual explainers are in place. Python CI and the security guardrails pass on GitHub, the learning portal is deployed to GitHub Pages and the Wiki seed pages are published. Local Windows/GPU setup is still to be verified on the target machine.

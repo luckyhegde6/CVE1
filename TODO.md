@@ -3,10 +3,11 @@
 ## Now
 
 - [x] Verify the SHA-256 checkout fix makes PR #1's CI pass.
-- [ ] Merge PR #1 after review.
-- [ ] Enable GitHub Pages: repository Settings → Pages → Source: GitHub Actions,
-      then confirm the `deploy-pages` workflow runs on `main`.
-- [ ] Publish the `wiki-seed/` pages to the GitHub Wiki and check every link.
+- [x] Merge PR #1.
+- [x] Enable GitHub Pages with GitHub Actions as the source and verify the
+      `deploy-pages` workflow succeeds on `main`.
+- [x] Publish the `wiki-seed/` content pages to the GitHub Wiki (15 pages; the
+      seed README is a publishing guide, not a wiki page).
 - [ ] Install the commit guardrails locally: `python -m pip install -e ".[dev]"`
       and `python -m pre_commit install`.
 
