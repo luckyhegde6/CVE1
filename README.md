@@ -101,7 +101,8 @@ See [docs/learning_roadmap.md](docs/learning_roadmap.md) and [docs/implementatio
 
 - **[CVExp1 Learning Portal](https://luckyhegde6.github.io/CVE1/)** — public roadmap, labs and experiment journal.
 - **[Getting-started resources](https://luckyhegde6.github.io/CVE1/resources.html)** — includes the Ultralytics Episode 70 project walkthrough and official OpenCV/PyTorch references.
-- **[Visual explainers](https://luckyhegde6.github.io/CVE1/visual-explainers/)** — interactive lessons covering project lifecycle, image representation, convolution, edges, color spaces, thresholding, morphology, geometry, feature matching, CNNs and detection metrics. Source diagrams and numeric sample fixtures live under `docs/assets/`.
+- **[Visual explainers](https://luckyhegde6.github.io/CVE1/visual-explainers/)** — foundational and advanced lessons spanning histogram enhancement, shape analysis, calibration, optical flow, stereo, CNN architectures, YOLO, segmentation, tracking and SLAM.
+- **[Image Processing Playground](https://luckyhegde6.github.io/CVE1/visual-explainers/image-processing-playground.html)** — upload an image and run OpenCV.js/WebAssembly operations locally in your browser.
 - **[GitHub Wiki](https://github.com/luckyhegde6/CVE1/wiki)** — detailed topic notes and engineering playbooks.
 - **Wiki source seed:** [wiki-seed/](wiki-seed/) contains the initial Markdown pages and publishing instructions.
 
@@ -120,4 +121,4 @@ Start with [docs/environment_setup.md](docs/environment_setup.md), then read [do
 
 ## Current status
 
-Repository bootstrap, the first OpenCV CLI scaffold, the learning portal and an expanded visual lesson collection are in place. Python CI and the security guardrails pass on GitHub, the learning portal is deployed to GitHub Pages and the Wiki seed pages are published. Local Windows/GPU setup is still to be verified on the target machine.
+Repository bootstrap, the OpenCV CLI, an expanded visual curriculum and the browser-based Image Processing Playground are in place. The latest playground and lesson changes are under review in a feature branch. Python CI and the security guardrails pass on GitHub, the learning portal is deployed to GitHub Pages and the Wiki seed pages are published. Local Windows/GPU setup is still to be verified on the target machine.
