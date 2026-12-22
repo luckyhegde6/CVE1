@@ -37,8 +37,14 @@ for contour in contours:
     perimeter = cv2.arcLength(contour, closed=True)
 ```
 
+## Worked sample data
+See [`../assets/samples/connected-components.csv`](../assets/samples/connected-components.csv) — Illustrative component labels, bounding boxes, areas and centroids. The values are illustrative teaching fixtures, not measured benchmark results.
+
 ## Failure modes
 A poor threshold creates poor geometry. Touching objects merge, holes depend on contour retrieval mode, and diagonal adjacency depends on connectivity. Area thresholds are resolution-dependent unless normalized or tied to camera geometry.
+
+## Worked sample data
+See [`../assets/samples/connected-components.csv`](../assets/samples/connected-components.csv) — Illustrative component labels, bounding boxes, areas and centroids. The values are illustrative teaching fixtures, not measured benchmark results.
 
 ## Exercise
 Create masks with two diagonal squares, two touching circles and a donut. Compare 4- vs 8-connectivity and RETR_EXTERNAL vs RETR_TREE.
