@@ -39,9 +39,6 @@ See [`../assets/samples/optical-flow-vectors.csv`](../assets/samples/optical-flo
 ## Failure modes
 Brightness changes, motion blur, rolling shutter, low texture, occlusion and large displacement violate assumptions. Flow is apparent image motion, not automatically true 3D object velocity.
 
-## Worked sample data
-See [`../assets/samples/optical-flow-vectors.csv`](../assets/samples/optical-flow-vectors.csv) — Synthetic near-uniform motion vectors for a known translation. The values are illustrative teaching fixtures, not measured benchmark results.
-
 ## Exercise
 Generate a synthetic translating square and compare its known displacement with sparse Lucas–Kanade and dense Farnebäck flow.
 
