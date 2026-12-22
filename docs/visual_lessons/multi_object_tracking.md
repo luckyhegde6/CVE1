@@ -31,6 +31,9 @@ for frame in video:
     tracks.manage(unmatched)         # births, lost and removed tracks
 ```
 
+## Worked sample data
+See [`../assets/samples/tracking-associations.csv`](../assets/samples/tracking-associations.csv) — Synthetic detections and track associations illustrating identity continuity. The values are illustrative teaching fixtures, not measured benchmark results.
+
 ## Failure modes
 Occlusion, camera motion, similar objects, missed detections and frame-rate changes cause identity switches. Tracking metrics must be reported separately from detector mAP.
 
