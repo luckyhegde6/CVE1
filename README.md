@@ -121,4 +121,4 @@ Start with [docs/environment_setup.md](docs/environment_setup.md), then read [do
 
 ## Current status
 
-Repository bootstrap, the OpenCV CLI, an expanded visual curriculum and the browser-based Image Processing Playground are in place. The latest playground and lesson changes are under review in a feature branch. Python CI and the security guardrails pass on GitHub, the learning portal is deployed to GitHub Pages and the Wiki seed pages are published. Local Windows/GPU setup is still to be verified on the target machine.
+Repository bootstrap, the OpenCV CLI, an expanded visual curriculum and the browser-based Image Processing Playground are in place. The latest playground and lesson changes are under review in a feature branch. Python CI and security guardrails pass on GitHub, and the learning portal is deployed to GitHub Pages. Wiki source pages are maintained under `wiki-seed/`; the separate GitHub Wiki repository still needs initialization before those pages can be published. Local Windows/GPU setup is still to be verified on the target machine.
