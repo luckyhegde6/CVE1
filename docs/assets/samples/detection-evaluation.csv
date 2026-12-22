@@ -1,0 +1,4 @@
+image_id,gt_objects,predictions,tp,fp,fn
+sample_001,3,4,2,2,1
+sample_002,2,2,2,0,0
+sample_003,1,1,0,1,1
