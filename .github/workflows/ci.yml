@@ -16,9 +16,8 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
         with:
-          # The synthetic pull-request merge ref can be temporarily unavailable.
-          # Test the exact PR head commit instead; pushes fall back to github.sha.
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          # Use the PR source branch; for push events, use the pushed branch.
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
