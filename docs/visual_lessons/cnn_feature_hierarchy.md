@@ -20,8 +20,11 @@ y = block(torch.randn(1, 3, 64, 64))
 assert tuple(y.shape) == (1, 16, 32, 32)
 ```
 
+## Sample
+The [tensor shape trace](../assets/samples/cnn-tensor-shapes.csv) records the dimensions before and after a stride-2 pooling operation.
+
 ## Engineering practice
 Start with a small baseline, freeze the data split, record seed and config, monitor train/validation curves and inspect class-wise errors. On a GTX 1650, measure free VRAM before selecting batch size, input resolution and model size.
 
 ## Visual lesson
-[CNN feature hierarchy](../site/visual-explainers/cnn-feature-hierarchy.html).
+[CNN feature hierarchy](../../site/visual-explainers/cnn-feature-hierarchy.html).
