@@ -234,7 +234,6 @@ The Wiki content is maintained as Markdown in `wiki-seed/` so it can be reviewed
 [Learning Portal](https://luckyhegde6.github.io/CVE1/) ·
 [Repository](https://github.com/luckyhegde6/CVE1) ·
 [Issues](https://github.com/luckyhegde6/CVE1/issues) ·
-[Discussions](https://github.com/luckyhegde6/CVE1/discussions) ·
 [Wiki source](wiki-seed/Home.md)
 
 </div>
