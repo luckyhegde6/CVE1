@@ -1,0 +1,6 @@
+stage,count,description
+keypoints_image_a,1200,detected keypoints in image A
+keypoints_image_b,1180,detected keypoints in image B
+raw_matches,620,descriptor matches before filtering
+ratio_filtered_matches,180,accepted by ratio test
+ransac_inliers,132,geometrically consistent matches
