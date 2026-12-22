@@ -17,7 +17,7 @@ HSV separates hue, saturation and value. In OpenCV's 8-bit representation, hue i
 6. Tune against varied scenes and quantify false positives/negatives.
 
 ## Worked example
-A pure red RGB sample is `(255, 0, 0)`; OpenCV BGR stores it as `(0, 0, 255)`. See [sample pixels](assets/samples/rgb-bgr-pixels.csv).
+A pure red RGB sample is `(255, 0, 0)`; OpenCV BGR stores it as `(0, 0, 255)`. See [sample pixels](../assets/samples/rgb-bgr-pixels.csv).
 
 ```python
 hsv = cv2.cvtColor(bgr, cv2.COLOR_BGR2HSV)
@@ -30,4 +30,4 @@ mask = cv2.inRange(hsv, lower, upper)
 Test bright/dim scenes, shadows, highlights, white balance shifts, low saturation and red hue wrap-around. Do not report only a visually pleasing example; sample several frames and record mask precision/recall when labels are available.
 
 ## Visual lesson
-[Color spaces and segmentation](../site/visual-explainers/color-spaces.html).
+[Color spaces and segmentation](../../site/visual-explainers/color-spaces.html).
