@@ -18,7 +18,10 @@ def enhance_luminance(
     clip_limit: float = 2.0,
     tile_grid_size: tuple[int, int] = (8, 8),
 ) -> ImageArray:
-    """Enhance grayscale intensity or BGR luminance.\n\n    Color channels are not equalized independently.\n    """
+    """Enhance grayscale intensity or BGR luminance.
+
+    Color channels are not equalized independently.
+    """
     if image.dtype != np.uint8:
         raise ValueError("image must use uint8 pixel values.")
     if image.ndim == 2:
