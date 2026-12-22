@@ -1,0 +1,6 @@
+view_id,corner_id,image_x_px,image_y_px,board_x_mm,board_y_mm
+view_01,0,120.4,88.1,0,0
+view_01,1,164.8,89.0,25,0
+view_01,2,209.3,90.2,50,0
+view_01,3,121.7,132.6,0,25
+view_01,4,166.1,133.2,25,25
