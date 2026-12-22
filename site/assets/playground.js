@@ -51,7 +51,7 @@
     try{
       const op=operation.value,p=Number(parameter.value);
       if(op==="grayscale"){out=new cv.Mat();cv.cvtColor(source,out,cv.COLOR_RGBA2GRAY);}
-      else if(op==="hsv"){const hsv=new cv.Mat(),channels=new cv.MatVector();cv.cvtColor(source,hsv,cv.COLOR_RGBA2RGB);cv.cvtColor(hsv,hsv,cv.COLOR_RGB2HSV);cv.split(hsv,channels);out=channels.get(Number($("hsv-channel").value));hsv.delete();channels.delete();}
+      else if(op==="hsv"){const rgb=new cv.Mat(),hsv=new cv.Mat(),channels=new cv.MatVector();cv.cvtColor(source,rgb,cv.COLOR_RGBA2RGB);cv.cvtColor(rgb,hsv,cv.COLOR_RGB2HSV);cv.split(hsv,channels);out=channels.get(Number($("hsv-channel").value));rgb.delete();hsv.delete();channels.delete();}
       else{
         gray=new cv.Mat();cv.cvtColor(source,gray,cv.COLOR_RGBA2GRAY);
         if(op==="hist-eq"){out=new cv.Mat();cv.equalizeHist(gray,out);}
