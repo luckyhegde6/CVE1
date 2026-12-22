@@ -1,6 +1,8 @@
 """Small, explicit OpenCV image-processing operations."""
 
 import cv2
+import numpy as np
+from numpy.typing import NDArray
 
 from cve1.image_io import ImageArray
 
@@ -38,3 +40,51 @@ def binary_threshold(image: ImageArray, threshold: float = 127) -> ImageArray:
         to_grayscale(image), threshold, 255, cv2.THRESH_BINARY
     )
     return result
+
+
+def equalize_histogram(image: ImageArray) -> ImageArray:
+    """Apply global histogram equalization to grayscale intensity."""
+    return cv2.equalizeHist(to_grayscale(image))
+
+
+def apply_clahe(
+    image: ImageArray,
+    *,
+    clip_limit: float = 2.0,
+    tile_grid_size: tuple[int, int] = (8, 8),
+) -> ImageArray:
+    """Apply CLAHE to grayscale intensity values."""
+    if clip_limit <= 0:
+        raise ValueError("clip_limit must be positive.")
+    if len(tile_grid_size) != 2 or any(
+        not isinstance(value, int) or value <= 0 for value in tile_grid_size
+    ):
+        raise ValueError("tile_grid_size must contain two positive integers.")
+    clahe = cv2.createCLAHE(clipLimit=clip_limit, tileGridSize=tile_grid_size)
+    try:
+        return clahe.apply(to_grayscale(image))
+    finally:
+        clahe.collectGarbage()
+
+
+def find_contours(
+    image: ImageArray,
+    *,
+    mode: int = cv2.RETR_EXTERNAL,
+    method: int = cv2.CHAIN_APPROX_SIMPLE,
+) -> tuple[list[NDArray[np.int32]], NDArray[np.int32] | None]:
+    """Find contours from nonzero foreground pixels in a binary-like image."""
+    gray = to_grayscale(image)
+    binary = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY)[1]
+    return cv2.findContours(binary, mode, method)
+
+
+def connected_components(
+    image: ImageArray, *, connectivity: int = 8
+) -> tuple[int, NDArray[np.int32], NDArray[np.int32], NDArray[np.float64]]:
+    """Label foreground components and return count, labels, stats and centroids."""
+    if connectivity not in (4, 8):
+        raise ValueError("connectivity must be either 4 or 8.")
+    gray = to_grayscale(image)
+    binary = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY)[1]
+    return cv2.connectedComponentsWithStats(binary, connectivity=connectivity)

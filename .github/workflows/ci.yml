@@ -38,3 +38,15 @@ jobs:
 
       - name: Run Ruff
         run: python -m ruff check .
+      - name: Validate GitHub Pages local links
+        run: python scripts/validate_site.py
+
+      - name: Set up Node.js for browser script checks
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check browser JavaScript syntax
+        run: |
+          node --check site/assets/lesson.js
+          node --check site/assets/playground.js

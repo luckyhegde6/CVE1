@@ -1,0 +1,5 @@
+observation_id,observed_x_px,observed_y_px,projected_x_px,projected_y_px,reprojection_error_px
+p1,120.2,85.1,121.0,84.7,0.894
+p2,240.4,112.6,239.7,113.2,0.922
+p3,310.0,220.5,309.2,221.0,0.943
+p4,88.3,250.1,89.0,249.6,0.860

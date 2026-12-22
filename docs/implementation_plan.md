@@ -36,3 +36,26 @@
 
 ## Definition of done
 A milestone is complete only when implementation, tests, documentation and actual verification evidence are present. Planned tasks must not be described as completed.
+
+
+## Milestone 5 — Visual curriculum and Image Processing Playground
+- [x] Add histogram equalization and CLAHE lesson.
+- [x] Add contours and connected components lesson.
+- [x] Add camera calibration and distortion lesson.
+- [x] Add optical flow and motion estimation lesson.
+- [x] Add stereo vision and depth estimation lesson.
+- [x] Add CNN architecture comparison lesson.
+- [x] Add YOLO detection pipeline lesson.
+- [x] Add semantic and instance segmentation lesson.
+- [x] Add multi-object tracking lesson.
+- [x] Add SLAM and 3D reconstruction lesson.
+- [x] Add reusable SVG source diagrams, Markdown technical notes and 10 topic-specific CSV fixtures.
+- [x] Add a browser Image Processing Playground backed by OpenCV.js/WebAssembly.
+- [x] Add Python OpenCV helpers for histogram equalization, CLAHE, contours and connected components.
+- [ ] Run Python tests and Ruff in CI and review actual results.
+- [ ] Browser-test upload, each operation, histogram, reset and download.
+- [ ] Verify responsive behavior and accessibility in a desktop and mobile viewport.
+- [ ] Verify GitHub Pages deployment after merge.
+
+### Playground runtime boundary
+The static GitHub Pages playground uses OpenCV.js compiled to WebAssembly. It does not call a Python backend and does not use the GTX 1650 CUDA runtime. Python OpenCV remains the reference for offline processing and automated tests. The first OpenCV.js load requires an internet connection.

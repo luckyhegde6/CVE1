@@ -1,0 +1,7 @@
+frame,detection_id,track_id,association_cost,status
+1,d1,t1,0.12,matched
+1,d2,t2,0.18,matched
+2,d1,t1,0.09,matched
+2,d2,t2,0.41,matched
+3,d1,t1,0.14,matched
+3,d2,t3,0.33,new_track_after_id_switch_example

@@ -1,0 +1,4 @@
+object,focal_px,baseline_m,disparity_px,depth_m
+near,700,0.12,42,2.000
+middle,700,0.12,21,4.000
+far,700,0.12,10.5,8.000

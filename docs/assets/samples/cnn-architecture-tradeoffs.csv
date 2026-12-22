@@ -1,0 +1,5 @@
+architecture,parameters_m,compute_gmacs_at_224,qualitative_tradeoff
+LeNet,0.06,0.001,educational compact baseline
+VGG16,138.0,15.5,high capacity and memory cost
+ResNet18,11.7,1.8,residual learning compact baseline
+MobileNetV3Small,2.5,0.06,edge oriented efficient design
