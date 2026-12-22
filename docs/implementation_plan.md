@@ -49,7 +49,7 @@ A milestone is complete only when implementation, tests, documentation and actua
 - [x] Add semantic and instance segmentation lesson.
 - [x] Add multi-object tracking lesson.
 - [x] Add SLAM and 3D reconstruction lesson.
-- [x] Add reusable SVG source diagrams and Markdown technical notes.
+- [x] Add reusable SVG source diagrams, Markdown technical notes and 10 topic-specific CSV fixtures.
 - [x] Add a browser Image Processing Playground backed by OpenCV.js/WebAssembly.
 - [x] Add Python OpenCV helpers for histogram equalization, CLAHE, contours and connected components.
 - [ ] Run Python tests and Ruff in CI and review actual results.
