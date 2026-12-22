@@ -1,0 +1,4 @@
+stage,batch,channels,height,width
+input,1,3,64,64
+conv_relu,1,16,64,64
+max_pool_2,1,16,32,32
