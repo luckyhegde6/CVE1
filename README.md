@@ -103,8 +103,7 @@ See [docs/learning_roadmap.md](docs/learning_roadmap.md) and [docs/implementatio
 - **[Getting-started resources](https://luckyhegde6.github.io/CVE1/resources.html)** — includes the Ultralytics Episode 70 project walkthrough and official OpenCV/PyTorch references.
 - **[Visual explainers](https://luckyhegde6.github.io/CVE1/visual-explainers/)** — foundational and advanced lessons spanning histogram enhancement, shape analysis, calibration, optical flow, stereo, CNN architectures, YOLO, segmentation, tracking and SLAM.
 - **[Image Processing Playground](https://luckyhegde6.github.io/CVE1/visual-explainers/image-processing-playground.html)** — upload an image and run OpenCV.js/WebAssembly operations locally in your browser.
-- **[GitHub Wiki](https://github.com/luckyhegde6/CVE1/wiki)** — detailed topic notes and engineering playbooks.
-- **Wiki source seed:** [wiki-seed/](wiki-seed/) contains the initial Markdown pages and publishing instructions.
+- **[Wiki source seed](wiki-seed/)** — detailed topic notes and engineering playbooks. The separate GitHub Wiki will be published after its repository is initialized.
 
 ## Engineering principles
 
