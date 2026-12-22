@@ -98,7 +98,7 @@
   $("hsv-channel").addEventListener("change",process);
   reset.addEventListener("click",()=>{if(!source)return;outputCanvas.width=inputCanvas.width;outputCanvas.height=inputCanvas.height;outputCanvas.getContext("2d").drawImage(inputCanvas,0,0);clearMat(result);result=null;drawHistogram(source);download.disabled=true;setStatus("Restored original image.","success");});
   download.addEventListener("click",()=>{if(!result)return;const a=document.createElement("a");a.href=outputCanvas.toDataURL("image/png");a.download=filename;a.click();});
-  let runtimeHooked=false;function markReady(){ready=true;fileInput.disabled=false;setStatus("OpenCV.js is ready. Choose an image to begin.","success");operation.disabled=false;updateParameter();}function onOpenCvReady(){if(typeof cv==="undefined")return false;if(cv.Mat){markReady();return true;}if(!runtimeHooked){runtimeHooked=true;cv.onRuntimeInitialized=markReady;}return false;}
-  let attempts=0;const wait=setInterval(()=>{attempts++;if(onOpenCvReady()){clearInterval(wait);}else if(attempts>600){clearInterval(wait);setStatus("OpenCV.js did not finish loading. Check your connection and refresh the page.","error");}},100);
+  function markReady(){if(ready)return;ready=true;fileInput.disabled=false;setStatus("OpenCV.js is ready. Choose an image to begin.","success");operation.disabled=false;updateParameter();}document.addEventListener("opencv-runtime-ready",markReady,{once:true});
+  let attempts=0;const wait=setInterval(()=>{attempts++;if(ready){clearInterval(wait);return;}if(typeof cv!=="undefined"&&cv.Mat){markReady();clearInterval(wait);}else if(attempts>600){clearInterval(wait);setStatus("OpenCV.js did not finish loading. Check your connection and refresh the page.","error");}},100);
   window.addEventListener("pagehide",()=>{clearMat(source);clearMat(result);});
 })();
