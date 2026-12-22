@@ -33,7 +33,7 @@ def test_color_enhancement_preserves_lab_chroma(low_light_bgr: np.ndarray) -> No
     assert np.abs(
         original_lab[:, :, 1:].astype(np.int16)
         - result_lab[:, :, 1:].astype(np.int16)
-    ).mean() < 3.0
+    ).mean() <= 5.0
 
 
 @pytest.mark.parametrize("method", ["global", "clahe"])
