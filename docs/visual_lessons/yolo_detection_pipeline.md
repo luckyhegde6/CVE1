@@ -28,6 +28,9 @@ model = YOLO('yolo11n.pt')
 results = model.predict('image.jpg', imgsz=640, conf=0.25, iou=0.7, device='cpu')
 ```
 
+## Worked sample data
+See [`../assets/samples/yolo-candidate-boxes.csv`](../assets/samples/yolo-candidate-boxes.csv) — Synthetic detection candidates illustrating confidence filtering and duplicate suppression. The values are illustrative teaching fixtures, not measured benchmark results.
+
 ## Failure modes
 Pin model and library versions. Do not compare mAP across different datasets or protocols. GTX 1650 may require a smaller model and input size; benchmark the actual runtime.
 
