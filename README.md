@@ -1,36 +1,122 @@
-# CVE1 — Computer Vision Engineering Lab
+<div align="center">
 
-A practical, documented learning and engineering workspace for building Computer Vision systems from first principles through production deployment.
+# CVE1 · Computer Vision Engineering Lab
 
-**Starting environment:** Windows 11, NVIDIA GeForce GTX 1650, Python 3.13, VS Code. GPU memory and driver details must be verified on the actual machine before selecting a training configuration.
+**From pixels to perception — learn the theory, build the algorithms, validate the results, and engineer systems that ship.**
 
-## Goals
+[![Python CI](https://github.com/luckyhegde6/CVE1/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/luckyhegde6/CVE1/actions/workflows/ci.yml)
+[![Security Guardrails](https://github.com/luckyhegde6/CVE1/actions/workflows/security.yml/badge.svg?branch=main)](https://github.com/luckyhegde6/CVE1/actions/workflows/security.yml)
+[![GitHub Pages](https://github.com/luckyhegde6/CVE1/actions/workflows/deploy-pages.yml/badge.svg?branch=main)](https://github.com/luckyhegde6/CVE1/actions/workflows/deploy-pages.yml)
+[![Python](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![OpenCV](https://img.shields.io/badge/OpenCV-4.x-5C3EE8?logo=opencv&logoColor=white)](https://opencv.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-learning_track-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-- Learn image representation, image processing and classical Computer Vision.
-- Build a reliable foundation with Python, NumPy and OpenCV.
-- Progress to PyTorch, classification, detection, segmentation and video analytics.
-- Learn evaluation, optimization, testing, reproducibility and deployment.
-- Maintain portfolio-quality projects with clear technical documentation.
+[**Open Learning Portal**](https://luckyhegde6.github.io/CVE1/) ·
+[**Explore Visual Explainers**](https://luckyhegde6.github.io/CVE1/visual-explainers/) ·
+[**Launch Image Playground**](https://luckyhegde6.github.io/CVE1/visual-explainers/image-processing-playground.html) ·
+[**Read the Wiki Knowledge Base**](wiki-seed/Home.md)
 
-## Repository map
+</div>
 
-| Path | Purpose |
+---
+
+<p align="center">
+  <img src="docs/assets/diagrams/vision-pipeline.svg" alt="Computer vision pipeline from image input through processing and visual understanding" width="92%">
+</p>
+
+## What is CVE1?
+
+CVE1 is a long-running, engineering-first Computer Vision laboratory. It is structured as a progressive curriculum and a practical project workspace—not a collection of disconnected notebooks.
+
+The learning loop is deliberate:
+
+**Understand the problem → derive the math → visualize the algorithm → implement it → test it → measure it → optimize it → deploy it.**
+
+The scope grows from image representation and classical vision to deep learning, detection, segmentation, tracking, 3D vision, multimodal systems and production MLOps.
+
+## Explore the lab
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### <a href="https://luckyhegde6.github.io/CVE1/">Learning portal</a>
+
+A guided entry point for the curriculum, labs, resources, visual explainers and experiment journal.
+
+### <a href="https://luckyhegde6.github.io/CVE1/visual-explainers/">Visual textbook</a>
+
+Interactive and illustrated lessons with diagrams, algorithm sequences, equations and worked examples.
+
+### <a href="https://luckyhegde6.github.io/CVE1/visual-explainers/image-processing-playground.html">Image Processing Playground</a>
+
+Upload a local image and experiment with OpenCV.js operations directly in the browser.
+
+</td>
+<td width="50%" valign="top">
+
+### <a href="docs/learning_roadmap.md">Learning roadmap</a>
+
+The staged path from fundamentals to advanced CV and deployment.
+
+### <a href="docs/implementation_plan.md">Implementation plan</a>
+
+Milestones, deliverables and engineering progression.
+
+### <a href="wiki-seed/Home.md">Wiki knowledge base</a>
+
+Topic-oriented notes, engineering standards, troubleshooting and session continuity.
+
+</td>
+</tr>
+</table>
+
+## Curriculum map
+
+| Track | What you will learn |
 |---|---|
-| `docs/` | Requirements, architecture, setup, roadmap, visual lesson notes and experiment records |
-| `docs/assets/` | Reusable SVG diagrams and small numeric teaching samples |
-| `src/cve1/` | Reusable starter package |
-| `scripts/` | Environment and hardware verification utilities |
-| `tests/` | Automated tests |
-| `configs/` | Experiment configuration templates |
-| `data/input/` | Local input images (not committed) |
-| `outputs/` | Generated results (not committed) |
-| `assets/` | Repository-level images and diagrams |
-| `site/` | Static GitHub Pages learning portal and visual explainers |
-| `wiki-seed/` | Source Markdown for the GitHub Wiki |
+| **01 · Image fundamentals** | Pixels, image arrays, color spaces, histograms, sampling and image quality |
+| **02 · Image processing** | Filtering, convolution, thresholding, morphology, edges and enhancement |
+| **03 · Classical vision** | Contours, features, matching, RANSAC, geometric transforms and camera calibration |
+| **04 · Motion & geometry** | Optical flow, stereo vision, depth, visual odometry and registration |
+| **05 · Deep learning** | Neural networks, CNNs, transfer learning, transformers and training workflows |
+| **06 · Detection & segmentation** | YOLO, two-stage detectors, semantic/instance segmentation and evaluation |
+| **07 · Video understanding** | Multi-object tracking, pose, OCR, action recognition and video analytics |
+| **08 · 3D & advanced vision** | SLAM, point clouds, reconstruction, NeRFs, Gaussian Splatting and VLMs |
+| **09 · Production engineering** | Profiling, quantization, ONNX, acceleration, APIs, Docker and monitoring |
 
-## Quick start — Windows PowerShell
+### Latest visual lesson collection
 
-From the repository root:
+- Histogram equalization and CLAHE
+- Contours and connected components
+- Camera calibration and lens distortion
+- Optical flow and motion estimation
+- Stereo vision and depth estimation
+- CNN architecture comparison
+- YOLO detection pipeline
+- Semantic and instance segmentation
+- Multi-object tracking
+- SLAM and 3D reconstruction
+
+Every advanced lesson has a Markdown technical note, a reusable SVG diagram and an illustrative CSV sample under `docs/`.
+
+## Interactive Image Processing Playground
+
+The browser playground uses OpenCV.js 4.13.0 with WebAssembly and includes:
+
+- Grayscale conversion and HSV channel extraction
+- Histogram equalization and CLAHE
+- Gaussian and median smoothing
+- Global and adaptive thresholding
+- Canny edge detection and Sobel gradients
+- Original/output comparison, intensity histogram and PNG export
+
+**Privacy note:** image processing happens in the browser; the playground does not upload your image to a CVE1 backend. The browser runtime is CPU/WebAssembly-based and does not use CUDA. Use the Python/OpenCV implementation for local experiments and GPU-specific work.
+
+## Quick start · Windows PowerShell
+
+**Current development baseline:** Windows 11, NVIDIA GeForce GTX 1650, Python 3.13 and VS Code. Confirm the installed driver, available VRAM and Python environment on the target machine before choosing GPU training settings.
 
 ```powershell
 py -3.13 --version
@@ -38,36 +124,30 @@ py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -e ".[dev]"
+python scripts/verify_environment.py
 ```
 
-If script activation is blocked in the current PowerShell process:
+If PowerShell blocks activation in the current process:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
 ```
 
-Verify the base environment:
+### PyTorch and CUDA
 
-```powershell
-python scripts/verify_environment.py
-```
+Install PyTorch separately using the current official selector. The CUDA version reported by `nvidia-smi` is the driver's supported CUDA level; it does not prove that the CUDA Toolkit is installed locally.
 
-### Install PyTorch separately
+1. Run `nvidia-smi` and record driver and GPU memory.
+2. Select Windows, Pip, Python and a compatible CUDA build at the [PyTorch installation selector](https://pytorch.org/get-started/locally/).
+3. Run the generated command inside the activated virtual environment.
+4. Verify with `python scripts/verify_environment.py --require-torch`.
 
-PyTorch's CUDA wheel selection changes over time. Do not assume that the CUDA version printed by `nvidia-smi` is the locally installed CUDA Toolkit version, or that a particular wheel is always the right one.
+A CPU-only PyTorch setup is a valid starting point. The core OpenCV curriculum does not require CUDA.
 
-1. Run `nvidia-smi` and record the driver and GPU memory.
-2. Open the official [PyTorch Start Locally selector](https://pytorch.org/get-started/locally/).
-3. Select Windows, Pip, Python and a CUDA build supported by the current driver and GTX 1650.
-4. Run the generated command inside the activated `.venv`.
-5. Verify with `python scripts/verify_environment.py --require-torch`.
+## First practical project
 
-A CPU-only PyTorch installation is an acceptable temporary fallback. OpenCV fundamentals do not require CUDA.
-
-## First project: OpenCV Image Processing Playground
-
-The first milestone is a small command-line image-processing tool. It supports image inspection, grayscale conversion, Gaussian blur, Canny edges and binary thresholding.
+Start with the command-line image-processing tool:
 
 ```powershell
 python -m cve1.cli info data/input/sample.jpg
@@ -77,47 +157,84 @@ python -m cve1.cli edges data/input/sample.jpg --output outputs/sample-edges.png
 python -m cve1.cli threshold data/input/sample.jpg --output outputs/sample-threshold.png --value 127
 ```
 
-Run tests and lint checks:
+Run the quality checks:
 
 ```powershell
 python -m pytest
 python -m ruff check .
+python scripts/validate_site.py
 ```
 
-## Learning sequence
+## Repository guide
 
-1. Image fundamentals and NumPy.
-2. Color spaces, filtering, thresholding and edges.
-3. Contours, morphology, geometric transforms and feature matching.
-4. Camera calibration, optical flow and tracking.
-5. Machine learning and PyTorch fundamentals.
-6. CNN classification and transfer learning.
-7. Object detection and segmentation.
-8. Video analytics and deployment optimization.
+| Location | Purpose |
+|---|---|
+| `src/cve1/` | Reusable Python package and image-processing functionality |
+| `tests/` | Automated unit and regression tests |
+| `scripts/` | Environment checks and validation utilities |
+| `configs/` | Reproducible experiment configuration |
+| `docs/` | Requirements, architecture, roadmap, decisions and technical lessons |
+| `docs/assets/diagrams/` | Reusable SVG diagrams for lessons and documentation |
+| `docs/assets/samples/` | Small illustrative CSV fixtures; not benchmark datasets |
+| `site/` | Static GitHub Pages portal, explainers and browser playground |
+| `wiki-seed/` | Wiki-ready Markdown knowledge base and navigation |
+| `data/` | Local data workspace; raw inputs should remain unchanged |
+| `outputs/` | Generated experiment outputs (not committed) |
 
-See [docs/learning_roadmap.md](docs/learning_roadmap.md) and [docs/implementation_plan.md](docs/implementation_plan.md).
+## Wiki knowledge base
 
-## Learning portal and resources
+The Wiki content is maintained as Markdown in `wiki-seed/` so it can be reviewed and versioned with the source repository. The separate GitHub Wiki repository has not yet been initialized; these links intentionally target the available source pages rather than a broken Wiki URL.
 
-- **[CVExp1 Learning Portal](https://luckyhegde6.github.io/CVE1/)** — public roadmap, labs and experiment journal.
-- **[Getting-started resources](https://luckyhegde6.github.io/CVE1/resources.html)** — includes the Ultralytics Episode 70 project walkthrough and official OpenCV/PyTorch references.
-- **[Visual explainers](https://luckyhegde6.github.io/CVE1/visual-explainers/)** — foundational and advanced lessons spanning histogram enhancement, shape analysis, calibration, optical flow, stereo, CNN architectures, YOLO, segmentation, tracking and SLAM.
-- **[Image Processing Playground](https://luckyhegde6.github.io/CVE1/visual-explainers/image-processing-playground.html)** — upload an image and run OpenCV.js/WebAssembly operations locally in your browser.
-- **[Wiki source seed](wiki-seed/)** — detailed topic notes and engineering playbooks. The separate GitHub Wiki will be published after its repository is initialized.
+- [Wiki home and navigation](wiki-seed/Home.md)
+- [Learning roadmap](wiki-seed/Learning-Roadmap.md)
+- [Getting started resources](wiki-seed/Getting-Started-Resources.md)
+- [Environment setup](wiki-seed/Environment-Setup.md)
+- [Computer Vision fundamentals](wiki-seed/CV-Fundamentals.md)
+- [Classical Computer Vision](wiki-seed/Classical-Computer-Vision.md)
+- [Deep Learning](wiki-seed/Deep-Learning.md)
+- [Detection and segmentation](wiki-seed/Detection-and-Segmentation.md)
+- [Video and advanced vision](wiki-seed/Video-and-Advanced-Vision.md)
+- [Visual explainers catalogue](wiki-seed/Visual-Explainers.md)
+- [Practical projects](wiki-seed/Practical-Projects.md)
+- [Production and MLOps](wiki-seed/Production-and-MLOps.md)
+- [Engineering standards](wiki-seed/Engineering-Standards.md)
+- [Experiment notebook](wiki-seed/Experiment-Notebook.md)
+- [Troubleshooting](wiki-seed/Troubleshooting.md)
+- [Session handoff](wiki-seed/Session-Handoff.md)
 
 ## Engineering principles
 
-- Keep raw inputs unchanged; write generated artifacts to `outputs/`.
-- Use small, reproducible experiments and record configurations and results.
-- Measure accuracy, latency and memory instead of guessing.
+- Preserve raw inputs; write generated artifacts to `outputs/`.
+- Prefer small, reproducible experiments with recorded configuration and seeds.
+- Measure task-specific accuracy, latency and memory instead of guessing.
 - Keep optional GPU dependencies separate from the portable base environment.
-- Do not commit datasets, model weights, credentials, virtual environments or generated outputs.
-- Never report a test, training run or deployment as successful unless it was actually executed and verified.
+- Never commit credentials, model weights, private datasets or local environment files.
+- Treat illustrative samples as teaching fixtures, not empirical benchmark results.
+- Never report a test, benchmark, training run or deployment as successful unless it was executed and verified.
 
-## Documentation
+## Documentation and references
 
-Start with [docs/environment_setup.md](docs/environment_setup.md), then read [docs/requirements.md](docs/requirements.md) and [docs/architecture.md](docs/architecture.md).
+- [Environment setup](docs/environment_setup.md)
+- [Requirements](docs/requirements.md)
+- [Architecture](docs/architecture.md)
+- [Implementation plan](docs/implementation_plan.md)
+- [Design decisions](docs/design_decisions.md)
+- [Failure modes](docs/failure_modes.md)
+- [Experiment notes](docs/experiments.md)
+- [Official OpenCV documentation](https://docs.opencv.org/)
+- [PyTorch documentation](https://pytorch.org/docs/stable/index.html)
+- [Ultralytics documentation](https://docs.ultralytics.com/)
 
-## Current status
+---
 
-Repository bootstrap, the OpenCV CLI, an expanded visual curriculum and the browser-based Image Processing Playground are in place. The latest playground and lesson changes are under review in a feature branch. Python CI and security guardrails pass on GitHub, and the learning portal is deployed to GitHub Pages. Wiki source pages are maintained under `wiki-seed/`; the separate GitHub Wiki repository still needs initialization before those pages can be published. Local Windows/GPU setup is still to be verified on the target machine.
+<div align="center">
+
+**Learn deeply. Build carefully. Verify everything.**
+
+[Learning Portal](https://luckyhegde6.github.io/CVE1/) ·
+[Repository](https://github.com/luckyhegde6/CVE1) ·
+[Issues](https://github.com/luckyhegde6/CVE1/issues) ·
+[Discussions](https://github.com/luckyhegde6/CVE1/discussions) ·
+[Wiki source](wiki-seed/Home.md)
+
+</div>
