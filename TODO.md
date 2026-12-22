@@ -2,7 +2,8 @@
 
 ## Now
 
-- [ ] Verify the SHA-256 checkout fix makes PR #1's CI pass, then merge.
+- [x] Verify the SHA-256 checkout fix makes PR #1's CI pass.
+- [ ] Merge PR #1 after review.
 - [ ] Enable GitHub Pages: repository Settings → Pages → Source: GitHub Actions,
       then confirm the `deploy-pages` workflow runs on `main`.
 - [ ] Publish the `wiki-seed/` pages to the GitHub Wiki and check every link.
