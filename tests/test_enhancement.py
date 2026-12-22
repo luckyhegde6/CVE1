@@ -78,7 +78,7 @@ def test_cli_parser_accepts_clahe_configuration() -> None:
     )
     assert args.method == "clahe"
     assert args.clip_limit == 3.0
-    assert args.tile_grid == (4, 6)
+    assert args.tile_grid == [4, 6]
 
 
 def test_cli_parser_defaults_to_clahe() -> None:
