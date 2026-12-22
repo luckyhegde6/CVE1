@@ -28,6 +28,9 @@ predicted_mask = logits.argmax(dim=1)  # [N, H, W]
 loss = torch.nn.functional.cross_entropy(logits, target_mask, ignore_index=255)
 ```
 
+## Worked sample data
+See [`../assets/samples/segmentation-confusion-matrix.csv`](../assets/samples/segmentation-confusion-matrix.csv) — Illustrative class confusion counts for pixel-level metric calculations. The values are illustrative teaching fixtures, not measured benchmark results.
+
 ## Failure modes
 Class imbalance, annotation boundary noise, ignored regions and resize interpolation distort metrics. Never use bilinear interpolation for integer class-ID masks.
 
