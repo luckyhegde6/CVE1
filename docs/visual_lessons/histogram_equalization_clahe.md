@@ -32,8 +32,14 @@ clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8))
 local_eq = clahe.apply(gray)
 ```
 
+## Worked sample data
+See [`../assets/samples/histogram-equalization.csv`](../assets/samples/histogram-equalization.csv) — Synthetic intensity counts and cumulative distribution for hand-checking the CDF. The values are illustrative teaching fixtures, not measured benchmark results.
+
 ## Failure modes
 Global equalization can destroy local contrast or amplify noise. CLAHE may create tile boundaries, amplify texture and depend strongly on tile size and clip limit. Enhancement should be judged by task performance, not appearance alone.
+
+## Worked sample data
+See [`../assets/samples/histogram-equalization.csv`](../assets/samples/histogram-equalization.csv) — Synthetic intensity counts and cumulative distribution for hand-checking the CDF. The values are illustrative teaching fixtures, not measured benchmark results.
 
 ## Exercise
 Sweep CLAHE clipLimit values 1, 2, 4 and tile grids (4×4), (8×8), (16×16). Plot histograms and compare a fixed downstream thresholding task.
