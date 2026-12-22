@@ -25,3 +25,7 @@ Accuracy can hide class imbalance. Use per-class precision/recall/F1, confusion 
 
 ## Failure modes
 Data leakage, label noise, class imbalance, overfitting, distribution shift, inappropriate augmentations, unstable learning rates and non-reproducible preprocessing.
+## Visual walkthrough
+- [CNN feature hierarchy](https://luckyhegde6.github.io/CVE1/visual-explainers/cnn-feature-hierarchy.html)
+
+Use the tensor-shape example to verify channel and spatial dimensions. Keep train/validation/test splits separate and record input resolution, batch size, seed and peak memory.
