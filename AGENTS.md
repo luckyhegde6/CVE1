@@ -42,6 +42,7 @@ static learning portal in `site/`, and living documentation in `docs/` and `wiki
 | `site/` | Static GitHub Pages learning portal |
 | `wiki-seed/` | Source Markdown for the GitHub Wiki |
 | `.github/` | Workflows, agent skills and path-scoped instructions |
+| `.agents/` | Tool-neutral agent skills for any assistant |
 
 ## Guardrails
 
@@ -52,5 +53,6 @@ static learning portal in `site/`, and living documentation in `docs/` and `wiki
 
 ## Skills and rules
 
-- `.github/skills/` holds reusable agent workflows.
+- `.github/skills/` holds reusable agent workflows for GitHub Copilot.
+- `.agents/skills/` holds tool-neutral agentic workflows (plan, verify, hand off).
 - `.github/instructions/` holds path-scoped rules for Python and security.
