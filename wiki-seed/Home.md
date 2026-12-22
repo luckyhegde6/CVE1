@@ -10,9 +10,9 @@ Welcome to the CVExp1 learning lab: a long-term, hands-on path from image fundam
 4. Explore the public [visual explainers](https://luckyhegde6.github.io/CVE1/visual-explainers/) for interactive diagrams, worked examples and algorithm sequences.
 5. Use [Visual Explainers](Visual-Explainers) as the catalogue of diagrams, equations, samples and implementation notes.
 6. Launch the [Image Processing Playground](https://luckyhegde6.github.io/CVE1/visual-explainers/image-processing-playground.html) to run local OpenCV.js operations on an uploaded image.
-6. Run tests and experiments; record actual outputs rather than assumed results.
-7. Document failure modes, trade-offs and the next experiment.
-8. Turn milestones into portfolio projects with reproducible instructions.
+7. Run tests and experiments; record actual outputs rather than assumed results.
+8. Document failure modes, trade-offs and the next experiment.
+9. Turn milestones into portfolio projects with reproducible instructions.
 
 ## Learning map
 
@@ -40,7 +40,11 @@ Welcome to the CVExp1 learning lab: a long-term, hands-on path from image fundam
 - Public learning portal: https://luckyhegde6.github.io/CVE1/
 - Getting-started resources: https://luckyhegde6.github.io/CVE1/resources.html
 - Visual explainers: https://luckyhegde6.github.io/CVE1/visual-explainers/
+- Image playground: https://luckyhegde6.github.io/CVE1/visual-explainers/image-processing-playground.html
 - Repository docs: https://github.com/luckyhegde6/CVE1/tree/main/docs
+- Version-controlled Wiki source: https://github.com/luckyhegde6/CVE1/tree/main/wiki-seed
+
+The source pages in `wiki-seed/` are available now. The separate GitHub Wiki repository has not yet been initialized, so use the source links above until that publication step is completed.
 
 ## Working principles
 
