@@ -22,6 +22,8 @@ A practical, documented learning and engineering workspace for building Computer
 | `tests/` | Automated tests |
 | `data/input/` | Local input images (not committed) |
 | `outputs/` | Generated results (not committed) |
+| `site/` | Static GitHub Pages learning portal and visual explainers |
+| `wiki-seed/` | Source Markdown for the GitHub Wiki |
 
 ## Quick start — Windows PowerShell
 
@@ -92,6 +94,14 @@ python -m ruff check .
 
 See [docs/learning_roadmap.md](docs/learning_roadmap.md) and [docs/implementation_plan.md](docs/implementation_plan.md).
 
+## Learning portal and resources
+
+- **[CVExp1 Learning Portal](https://luckyhegde6.github.io/CVE1/)** — public roadmap, labs and experiment journal (available after Pages is enabled and the deployment workflow runs).
+- **[Getting-started resources](https://luckyhegde6.github.io/CVE1/resources.html)** — includes the Ultralytics Episode 70 project walkthrough and official OpenCV/PyTorch references.
+- **[Visual explainers](https://luckyhegde6.github.io/CVE1/visual-explainers/)** — standalone interactive HTML lessons for project lifecycle, image representation, convolution and edge detection.
+- **[GitHub Wiki](https://github.com/luckyhegde6/CVE1/wiki)** — detailed topic notes and engineering playbooks.
+- **Wiki source seed:** [wiki-seed/](wiki-seed/) contains the initial Markdown pages and publishing instructions.
+
 ## Engineering principles
 
 - Keep raw inputs unchanged; write generated artifacts to `outputs/`.
@@ -105,12 +115,6 @@ See [docs/learning_roadmap.md](docs/learning_roadmap.md) and [docs/implementatio
 
 Start with [docs/environment_setup.md](docs/environment_setup.md), then read [docs/requirements.md](docs/requirements.md) and [docs/architecture.md](docs/architecture.md).
 
-## Learning portal and Wiki
-
-- **[CVExp1 Learning Portal](https://luckyhegde6.github.io/CVE1/)** — public roadmap, labs and experiment journal (available after Pages is enabled and the deployment workflow runs).
-- **[GitHub Wiki](https://github.com/luckyhegde6/CVE1/wiki)** — detailed topic notes and engineering playbooks.
-- **Wiki source seed:** [wiki-seed/](wiki-seed/) contains the initial Markdown pages and publishing instructions.
-
 ## Current status
 
-Repository bootstrap and the first OpenCV CLI scaffold are being established. Local Windows/GPU setup and test execution remain to be verified on the development machine.
+Repository bootstrap, the first OpenCV CLI scaffold, the learning portal and initial visual explainers are being established. Local Windows/GPU setup, automated checks and actual GitHub Pages deployment remain to be verified.
