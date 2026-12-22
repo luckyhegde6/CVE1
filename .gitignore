@@ -169,9 +169,6 @@ conda-meta/
 # Rope project settings
 .ropeproject
 
-# mkdocs/Zensical documentation
-/site
-
 # mypy
 .mypy_cache/
 .dmypy.json
@@ -234,3 +231,41 @@ checkpoints/
 *.pth
 *.onnx
 *.engine
+
+# Secrets and credentials (never commit)
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+secrets/
+credentials/
+.npmrc
+.netrc
+.aws/
+.ssh/
+
+# Personal or machine-specific files
+*.local
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# IDE and editor state
+.idea/
+.vscode/
+
+# Logs and temporary files
+logs/
+tmp/
+temp/
+*.tmp
+
+# Experiment tracking and training runs
+runs/
+wandb/
+mlruns/
+lightning_logs/
+tensorboard/

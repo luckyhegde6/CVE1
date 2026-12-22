@@ -1,0 +1,14 @@
+# Base configuration for CVE1 experiments.
+# Copy to configs/<experiment-name>.yaml and edit the copy; never edit this template
+# for a single run. Scripts that accept experiment settings should take a --config path.
+
+project: cve1
+seed: 42
+
+paths:
+  input: data/input
+  processed: data/processed
+  outputs: outputs
+
+logging:
+  level: INFO

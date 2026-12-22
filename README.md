@@ -20,8 +20,10 @@ A practical, documented learning and engineering workspace for building Computer
 | `src/cve1/` | Reusable starter package |
 | `scripts/` | Environment and hardware verification utilities |
 | `tests/` | Automated tests |
+| `configs/` | Experiment configuration templates |
 | `data/input/` | Local input images (not committed) |
 | `outputs/` | Generated results (not committed) |
+| `assets/` | Repository-level images and diagrams |
 | `site/` | Static GitHub Pages learning portal and visual explainers |
 | `wiki-seed/` | Source Markdown for the GitHub Wiki |
 
