@@ -40,6 +40,22 @@ The browser playground is a learning tool. Python OpenCV remains the offline ref
 - [CNN feature hierarchy](https://luckyhegde6.github.io/CVE1/visual-explainers/cnn-feature-hierarchy.html)
 - [Object detection evaluation](https://luckyhegde6.github.io/CVE1/visual-explainers/detection-evaluation.html)
 
+
+## Worked sample fixtures
+
+All values below are small illustrative teaching fixtures, not production data or benchmark results.
+
+- [Histogram counts and CDF](https://github.com/luckyhegde6/CVE1/blob/main/docs/assets/samples/histogram-equalization.csv)
+- [Connected-component statistics](https://github.com/luckyhegde6/CVE1/blob/main/docs/assets/samples/connected-components.csv)
+- [Camera calibration observations](https://github.com/luckyhegde6/CVE1/blob/main/docs/assets/samples/calibration-observations.csv)
+- [Optical-flow vectors](https://github.com/luckyhegde6/CVE1/blob/main/docs/assets/samples/optical-flow-vectors.csv)
+- [Stereo disparity and depth](https://github.com/luckyhegde6/CVE1/blob/main/docs/assets/samples/stereo-depth.csv)
+- [CNN architecture trade-offs](https://github.com/luckyhegde6/CVE1/blob/main/docs/assets/samples/cnn-architecture-tradeoffs.csv)
+- [YOLO candidate boxes and NMS](https://github.com/luckyhegde6/CVE1/blob/main/docs/assets/samples/yolo-candidate-boxes.csv)
+- [Segmentation confusion matrix](https://github.com/luckyhegde6/CVE1/blob/main/docs/assets/samples/segmentation-confusion-matrix.csv)
+- [Tracking associations](https://github.com/luckyhegde6/CVE1/blob/main/docs/assets/samples/tracking-associations.csv)
+- [SLAM reprojection residuals](https://github.com/luckyhegde6/CVE1/blob/main/docs/assets/samples/slam-reprojection.csv)
+
 ## Lesson quality standard
 1. Problem and motivation.
 2. Visual intuition and labelled diagram.
