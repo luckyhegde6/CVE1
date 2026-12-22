@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Image representation · CVExp1</title><link rel="stylesheet" href="../assets/site.css"><style>
+.pixel-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;max-width:440px;margin:20px 0}.pixel{aspect-ratio:1;border-radius:3px;background:#75e0c1}.pixel:nth-child(8n+1),.pixel:nth-child(8n+2){opacity:.25}.pixel:nth-child(8n+3),.pixel:nth-child(8n+4){opacity:.5}.pixel:nth-child(8n+5),.pixel:nth-child(8n+6){opacity:.75}.pixel:nth-child(8n+7),.pixel:nth-child(8n){opacity:1}.panel{background:#111c26;border:1px solid #294052;border-radius:12px;padding:20px;margin:18px 0}.panel label{display:block;color:#b7c8d4;margin-bottom:8px}.panel input{width:100%;accent-color:#75e0c1}.readout{color:#75e0c1;font-weight:700}.matrix{font-family:ui-monospace,monospace;line-height:1.8;color:#b7c8d4;overflow-wrap:anywhere}.channel{display:inline-block;padding:5px 10px;border-radius:6px;margin:4px;background:#172a36}
+</style></head>
+<body><header class="top"><a class="brand" href="../">CV<span>Exp1</span></a><nav><a href="../roadmap.html">Roadmap</a><a href="../resources.html">Resources</a><a href="./">Visual explainers</a><a href="https://github.com/luckyhegde6/CVE1/wiki">Wiki</a></nav></header>
+<main class="page"><p class="eyebrow">LESSON 01 · IMAGE FUNDAMENTALS</p><h1>How computers represent images</h1><p class="lead">A digital image is a grid of samples. Each pixel stores one or more numeric values, and the array shape tells us how those values are arranged.</p>
+<section class="panel"><h2>1. An image is a matrix</h2><p>A grayscale image can be represented as a 2D array: height × width. Each cell stores an intensity value.</p><div class="pixel-grid" aria-label="Illustrative 8 by 8 pixel grid" id="pixels"></div><p class="matrix">Example 4 × 4 grayscale matrix:<br>[[  0,  32,  64,  96],<br> [ 32,  64, 128, 160],<br> [ 64, 128, 192, 224],<br> [ 96, 160, 224, 255]]</p></section>
+<section class="panel"><h2>2. Explore an intensity value</h2><label for="intensity">Pixel intensity: <span class="readout" id="value">128</span> / 255</label><input id="intensity" type="range" min="0" max="255" value="128"><div id="swatch" style="height:72px;border-radius:8px;background:rgb(128,128,128);margin-top:16px"></div><p class="small">0 is black, 255 is white in a typical 8-bit unsigned grayscale image.</p></section>
+<section class="panel"><h2>3. Color images have channels</h2><p>A color image commonly has three values per pixel. OpenCV loads standard color images in BGR channel order, while many plotting and display tools expect RGB.</p><div><span class="channel">Blue (B)</span><span class="channel">Green (G)</span><span class="channel">Red (R)</span></div><p class="matrix">Grayscale shape: (height, width)<br>Color shape: (height, width, 3)<br>Typical OpenCV dtype: uint8</p></section>
+<section class="panel"><h2>4. NumPy inspection</h2><pre><code>import cv2
+
+image = cv2.imread("sample.jpg")
+
+print(image.shape)  # (height, width, channels)
+print(image.dtype)  # commonly uint8
+print(image[0, 0])  # B, G, R at top-left</code></pre><p>Always check whether <code>cv2.imread</code> returned <code>None</code> before accessing shape or pixels.</p></section>
+<p class="note">Image shape is not the same as physical size. Resolution counts samples; pixel values encode intensity or color. Bit depth controls how many distinct values each channel can represent.</p></main>
+<footer><a href="./">All visual explainers</a><span>Pixels · arrays · channels</span></footer>
+<script>
+const grid=document.getElementById("pixels");for(let i=0;i<64;i++){const p=document.createElement("span");p.className="pixel";grid.appendChild(p)}
+const slider=document.getElementById("intensity"),value=document.getElementById("value"),swatch=document.getElementById("swatch");
+slider.addEventListener("input",()=>{const v=Number(slider.value);value.textContent=String(v);swatch.style.background="rgb("+v+","+v+","+v+")"});
+</script></body></html>

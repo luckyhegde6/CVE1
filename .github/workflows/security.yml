@@ -1,0 +1,35 @@
+name: Security guardrails
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      # This repository uses the SHA-256 object format, but git init defaults to
+      # SHA-1, which makes checkout fail with "mismatched algorithms".
+      - name: Configure Git object format
+        run: git config --global init.defaultObjectFormat sha256
+
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Scan history for secrets
+        uses: gitleaks/gitleaks-action@v3
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_CONFIG: .gitleaks.toml
+
+      - name: Self-test the sensitive-data check
+        run: python3 scripts/check_sensitive.py --self-test
+
+      - name: Check for PII and machine-specific paths
+        run: python3 scripts/check_sensitive.py --all

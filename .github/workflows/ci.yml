@@ -1,0 +1,40 @@
+name: Python CI
+
+on:
+  push:
+    branches: ["main", "chore/**"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # This repository uses the SHA-256 object format, but git init defaults to
+      # SHA-1, which makes checkout fail with "mismatched algorithms".
+      - name: Configure Git object format
+        run: git config --global init.defaultObjectFormat sha256
+
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          # Use the PR source branch; for push events, use the pushed branch.
+          ref: ${{ github.event.pull_request.head.ref || github.ref_name }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install project and development dependencies
+        run: python -m pip install -e ".[dev]"
+
+      - name: Run tests
+        run: python -m pytest
+
+      - name: Run Ruff
+        run: python -m ruff check .

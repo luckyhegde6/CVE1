@@ -1,0 +1,4 @@
+# Portable CPU/base Computer Vision dependencies.
+numpy>=1.26
+opencv-python>=4.9
+Pillow>=10.0

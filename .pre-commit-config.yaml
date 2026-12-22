@@ -1,0 +1,11 @@
+# Install once:  python -m pre_commit install
+# Run manually:  python -m pre_commit run --all-files
+# Update pins:   python -m pre_commit autoupdate
+repos:
+  - repo: local
+    hooks:
+      - id: sensitive-data
+        name: Block secrets, PII and machine-specific paths
+        entry: python scripts/check_sensitive.py
+        language: python
+        types: [text]

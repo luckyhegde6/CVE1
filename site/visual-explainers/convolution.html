@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Convolution and filtering · CVExp1</title><link rel="stylesheet" href="../assets/site.css"><style>
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:20px}.matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;max-width:260px}.cell{background:#172a36;border:1px solid #355064;border-radius:6px;text-align:center;padding:13px;font-family:ui-monospace,monospace}.kernel .cell{background:#18352f}.result{color:#75e0c1;font-size:1.5rem;font-weight:800}.panel{background:#111c26;border:1px solid #294052;border-radius:12px;padding:20px;margin:18px 0}.panel label{display:block;color:#b7c8d4;margin:12px 0}.panel input{width:100%;accent-color:#75e0c1}@media(max-width:650px){.demo{grid-template-columns:1fr}}
+</style></head>
+<body><header class="top"><a class="brand" href="../">CV<span>Exp1</span></a><nav><a href="../roadmap.html">Roadmap</a><a href="../resources.html">Resources</a><a href="./">Visual explainers</a><a href="https://github.com/luckyhegde6/CVE1/wiki">Wiki</a></nav></header>
+<main class="page"><p class="eyebrow">LESSON 02 · IMAGE PROCESSING</p><h1>Convolution and filtering</h1><p class="lead">A filter computes a new pixel from a local neighborhood. A small matrix called a kernel moves across the image and combines nearby values using weighted sums.</p>
+<section class="panel"><h2>1. A 3 × 3 neighborhood</h2><div class="demo"><div><h3>Input patch</h3><div class="matrix"><span class="cell">10</span><span class="cell">20</span><span class="cell">30</span><span class="cell">20</span><span class="cell">40</span><span class="cell">60</span><span class="cell">30</span><span class="cell">60</span><span class="cell">90</span></div></div><div><h3>Mean kernel</h3><div class="matrix kernel"><span class="cell">1/9</span><span class="cell">1/9</span><span class="cell">1/9</span><span class="cell">1/9</span><span class="cell">1/9</span><span class="cell">1/9</span><span class="cell">1/9</span><span class="cell">1/9</span><span class="cell">1/9</span></div></div></div><p>Multiply corresponding cells and add the products. For this patch, the mean is <span class="result" id="mean">40</span>.</p></section>
+<section class="panel"><h2>2. Change the center pixel</h2><label for="center">Center intensity: <strong id="center-value">40</strong></label><input id="center" type="range" min="0" max="255" value="40"><p>Mean output after the change: <span class="result" id="output">40</span></p><p class="small">The center contributes one ninth of the result for this uniform averaging kernel.</p></section>
+<section class="panel"><h2>3. Why different kernels matter</h2><ul><li><strong>Box / mean:</strong> averages neighbors; simple smoothing but can blur edges.</li><li><strong>Gaussian:</strong> gives nearby pixels larger weights; smooths noise with a bell-shaped weighting.</li><li><strong>Median:</strong> selects the middle sorted value; useful against salt-and-pepper noise.</li><li><strong>Sobel:</strong> approximates intensity derivatives to reveal directional changes.</li></ul><pre><code>import cv2
+
+blurred = cv2.GaussianBlur(image, (5, 5), sigmaX=0)
+edges_x = cv2.Sobel(
+    image, cv2.CV_32F, 1, 0, ksize=3
+)</code></pre></section>
+<p class="note">Implementation detail: many image libraries implement correlation (the kernel is not flipped) for filtering APIs named convolution. For symmetric blur kernels, the result is identical. Learn the distinction when working with directional derivative kernels.</p></main>
+<footer><a href="./">All visual explainers</a><span>Kernels · weighted sums · filters</span></footer>
+<script>
+const slider=document.getElementById("center"),centerValue=document.getElementById("center-value"),output=document.getElementById("output");
+function update(){const v=Number(slider.value);centerValue.textContent=String(v);output.textContent=String(((10+20+30+20+v+60+30+60+90)/9).toFixed(2))}
+slider.addEventListener("input",update);update();
+</script></body></html>
