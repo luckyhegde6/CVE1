@@ -1,8 +1,8 @@
 # Project 01 — Low-Light Image Enhancement
 
-> Status: implementation in progress  
+> Status: implementation added; verification and sample evidence pending  
 > Track: classical computer vision · image enhancement · OpenCV  
-> Primary output: a color-preserving enhancement pipeline with a reproducible CLI
+> Primary output: color-preserving enhancement pipeline with a reproducible CLI
 
 ## 1. Problem and real-world motivation
 
@@ -45,7 +45,7 @@ L channel in CIE LAB rather than independently equalizing B, G, and R.
 - No network access or external model download.
 - Keep the OpenCV dependency already used by CVE1; no new runtime dependency.
 - Keep source images unchanged and write results to a separate output path.
-- Log/print selected method and parameters so experiments can be reproduced.
+- Record selected method and parameters so experiments can be reproduced.
 
 ### Acceptance criteria
 
@@ -94,22 +94,23 @@ flowchart TD
 
 | Function / operation | Responsibility | Why it exists |
 |---|---|---|
-| `cv2.imread` | Decode input | Validate file content, not just extension |
+| `load_image` | Decode and validate input | Reject missing/corrupt files |
 | `cv2.cvtColor(BGR, LAB)` | Separate lightness/chroma | Avoid per-channel RGB color shifts |
-| `cv2.equalizeHist` | Global equalization | Baseline contrast remapping |
-| `cv2.createCLAHE` / `apply` | Local contrast enhancement | Improve local detail under uneven illumination |
+| `equalize_histogram` | Global equalization | Baseline contrast remapping |
+| `apply_clahe` | Local contrast enhancement | Improve local detail under uneven illumination |
 | `cv2.cvtColor(LAB, BGR)` | Reconstruct color | Return to OpenCV's BGR convention |
-| `cv2.imwrite` | Persist output | Produce a reproducible artifact |
+| `save_image` | Persist output | Produce a reproducible artifact |
+| `enhance_luminance` | Coordinate method selection and color handling | Reusable project-level operation |
+| CLI `main` | Parse parameters and report errors | Keep file I/O out of the processing function |
 
 Existing lower-level helpers in `src/cve1/processing.py` provide grayscale
-histogram equalization and CLAHE. This project wraps the concepts in a
-color-preserving application workflow; it does not replace those primitives.
+histogram equalization and CLAHE. The new `src/cve1/enhancement.py` module wraps
+them in a color-preserving application workflow.
 
 ## 5. Mathematical foundation
 
 For an 8-bit grayscale/luminance image, let (r_k) be the number of pixels at
-intensity (k), and (N) the total number of pixels. The normalized histogram
-is:
+intensity (k), and (N) the total number of pixels. The normalized histogram is:
 
 [
 p(k) = \frac{r_k}{N}, \quad k \in \{0, \ldots, 255\}
@@ -150,29 +151,50 @@ function enhance(image, method, clip_limit, tile_grid):
         luminance = image
 
     if method == "global":
-        enhanced_luminance = histogram_equalize(luminance)
+        enhanced = histogram_equalize(luminance)
     else if method == "clahe":
-        clahe = create_CLAHE(clip_limit, tile_grid)
-        enhanced_luminance = clahe.apply(luminance)
+        enhanced = CLAHE(clip_limit, tile_grid).apply(luminance)
     else:
         raise unsupported method
 
     if image is BGR:
-        lab.L = enhanced_luminance
+        lab.L = enhanced
         return convert LAB -> BGR
-    return enhanced_luminance
+    return enhanced
 ```
 
-## 7. Implementation sequence
+## 7. Implementation
 
-1. Implement a pure enhancement function with explicit input validation.
-2. Keep color conversion and luminance mapping separate from file I/O.
-3. Add a thin CLI for input, output, method, and CLAHE parameters.
-4. Add unit tests using generated arrays (no downloaded sample assets required).
-5. Run the CLI against a locally supplied low-light image.
-6. Save original, global-equalized, and CLAHE outputs plus histograms under
-   `outputs/` for local inspection; commit only small licensed teaching assets.
-7. Record environment, image provenance, parameters, timing, and observations.
+### Repository mapping
+
+- Processing API: `src/cve1/enhancement.py`
+- CLI: `scripts/enhance_image.py`
+- Tests: `tests/test_enhancement.py`
+- Reusable primitives: `src/cve1/processing.py`
+- Image I/O: `src/cve1/image_io.py`
+
+### Run it
+
+Install the project in editable mode, then run:
+
+```powershell
+python -m pip install -e ".[dev]"
+python scripts/enhance_image.py --input data/raw/low_light.jpg --output outputs/low_light_clahe.png --method clahe --clip-limit 2.0 --tile-grid 8 8
+python scripts/enhance_image.py --input data/raw/low_light.jpg --output outputs/low_light_global.png --method global
+pytest -q
+ruff check .
+```
+
+The example input is a user-provided local image; no image is silently
+downloaded or added to the repository. The CLI creates the output directory.
+
+### Execution sequence
+
+1. Decode and validate the input with `load_image`.
+2. For BGR, convert to LAB and isolate L; for grayscale, use the image directly.
+3. Dispatch to global equalization or CLAHE.
+4. For BGR, replace L and convert LAB back to BGR.
+5. Persist with `save_image`; report method and output shape.
 
 ## 8. Evaluation protocol
 
@@ -196,22 +218,21 @@ a suitable reference image; do not report them for unpaired real photographs.
 | Grain becomes prominent | Noise is amplified with local contrast | Denoise only as a separately measured stage; tune clip limit |
 | Flat regions become harsh | Excessive global remapping | Prefer conservative CLAHE settings or skip enhancement |
 | Color cast | Equalizing B/G/R independently | Transform luminance only in LAB |
-| Tile boundaries | Too little contextual interpolation | Use CLAHE implementation interpolation; tune tile grid |
+| Tile boundaries | Too little contextual interpolation | Use CLAHE interpolation; tune tile grid |
 | Washed highlights | Global remapping stretches already bright regions | Inspect clipping and compare methods |
 | Unreadable file | Decoder returns `None` | Validate immediately and report path |
-| Unsupported bit depth | OpenCV equalizeHist expects 8-bit single-channel | Explicitly reject or add a separately designed high-bit-depth path |
+| Unsupported bit depth | OpenCV equalizeHist expects 8-bit single-channel | Reject or design a separate high-bit-depth path |
 
 ## 10. Reference implementations and further reading
 
 These references inform the project design; CVE1's implementation is original
-and should be tested independently.
+and must be tested independently.
 
 - [GeeksforGeeks — OpenCV Python tutorial](https://www.geeksforgeeks.org/python/opencv-python-tutorial/)
   covers image enhancement, histogram equalization, thresholding, contours,
   feature analysis, and practical OpenCV operations.
 - [GeeksforGeeks — Automatic color correction with OpenCV](https://www.geeksforgeeks.org/computer-vision/automatic-color-correction-with-opencv-and-python/)
-  demonstrates the grayscale → histogram equalization workflow and provides a
-  practical starting point for contrast enhancement.
+  demonstrates grayscale conversion followed by histogram equalization.
 - [DataCamp — OpenCV tutorial](https://www.datacamp.com/tutorial/opencv-tutorial)
   explains image loading, color conversion, image processing, and video
   processing as an end-to-end OpenCV workflow.
