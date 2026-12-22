@@ -44,7 +44,10 @@ reused from `src/cve1/processing.py`.
       `scripts/enhance_image.py`.
 - [x] Add unit tests for grayscale/BGR, dimensions, dtype, range, invalid image
       shape, invalid method, and CLAHE parameter validation.
-- [ ] Run the new tests, Ruff, and complete CI; record actual outputs.
+- [x] Run the new tests, Ruff, and complete CI; record actual outputs.
+      PR CI run #50: 32 tests passed, Ruff passed, 282 local references across
+      27 HTML pages validated, Node syntax checks passed, and Security
+      Guardrails run #42 passed.
 - [ ] Add a reproducible run with a licensed/provided low-light image and save
       before/after/histogram assets.
 - [ ] Compare original, global equalization, and CLAHE; explain
