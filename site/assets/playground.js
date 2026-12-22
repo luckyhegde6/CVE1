@@ -73,6 +73,7 @@
   }
   function loadFile(file){
     if(!file)return;
+    if(file.size>20*1024*1024){setStatus("Image files must be 20 MB or smaller.","error");return;}
     if(!file.type.startsWith("image/")){setStatus("Choose a supported image file.","error");return;}
     const url=URL.createObjectURL(file),img=new Image();
     img.onload=()=>{
