@@ -34,8 +34,14 @@ valid = disparity > 0
 depth = focal_length_px * baseline_m / np.maximum(disparity, 1e-6)
 ```
 
+## Worked sample data
+See [`../assets/samples/stereo-depth.csv`](../assets/samples/stereo-depth.csv) — Depth examples computed from the rectified stereo relation Z=fB/d. The values are illustrative teaching fixtures, not measured benchmark results.
+
 ## Failure modes
 The depth equation assumes calibrated, rectified pinhole stereo and consistent units. Incorrect baseline, focal length or rectification causes systematic errors. Do not divide invalid or near-zero disparity values without masking.
+
+## Worked sample data
+See [`../assets/samples/stereo-depth.csv`](../assets/samples/stereo-depth.csv) — Depth examples computed from the rectified stereo relation Z=fB/d. The values are illustrative teaching fixtures, not measured benchmark results.
 
 ## Exercise
 Use a stereo calibration pair with a known baseline. Plot disparity and depth for a planar target at several measured distances.
