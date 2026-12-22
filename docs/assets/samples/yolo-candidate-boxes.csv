@@ -1,0 +1,4 @@
+candidate,class,confidence,x1,y1,x2,y2,kept_after_nms
+1,person,0.94,20,30,120,240,true
+2,person,0.81,24,34,118,238,false
+3,bicycle,0.88,150,80,280,220,true
