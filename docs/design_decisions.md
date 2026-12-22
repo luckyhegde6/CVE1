@@ -22,7 +22,7 @@
 
 **Context:** GitHub Pages is static hosting and cannot execute the repository's Python OpenCV package. The playground must nevertheless perform real image operations without introducing a backend or uploading user images.
 
-**Decision:** Use OpenCV.js compiled to WebAssembly in the browser. Keep the Python OpenCV package as the reference implementation for offline processing and automated tests.
+**Decision:** Use the OpenCV.js 4.13.0 build compiled to WebAssembly in the browser, pinned to a versioned official documentation URL. Keep the Python OpenCV package as the reference implementation for offline processing and automated tests.
 
 **Consequences:**
 - User-selected pixels are processed in the browser tab; no CVE1 image-processing API is called.
