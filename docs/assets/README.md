@@ -10,6 +10,16 @@ This directory stores reusable source assets for technical lessons. Public GitHu
 - `samples/ransac-match-summary.csv`: illustrative match-count stages.
 - `samples/cnn-tensor-shapes.csv`: tensor dimensions through a CNN block.
 - `samples/detection-evaluation.csv`: toy TP/FP/FN counts.
+- `samples/histogram-equalization.csv`: synthetic intensity histogram and CDF.
+- `samples/connected-components.csv`: component statistics and centroids.
+- `samples/calibration-observations.csv`: checkerboard image/world correspondences.
+- `samples/optical-flow-vectors.csv`: synthetic motion vectors.
+- `samples/stereo-depth.csv`: disparity-to-depth calculations.
+- `samples/cnn-architecture-tradeoffs.csv`: approximate model complexity reference values.
+- `samples/yolo-candidate-boxes.csv`: synthetic detector candidates and NMS outcome.
+- `samples/segmentation-confusion-matrix.csv`: illustrative pixel-class confusion counts.
+- `samples/tracking-associations.csv`: synthetic frame-to-track associations.
+- `samples/slam-reprojection.csv`: observed/projected feature points and residuals.
 
 ## Diagrams
 - `diagrams/vision-pipeline.svg`: end-to-end CV pipeline.
