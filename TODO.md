@@ -69,6 +69,7 @@ and research references.
 - [ ] Record experiment and compare global HE against CLAHE.
 
 ### 02 — Industrial part counting and shape inspection (contours + connected components)
+Reference starting point: [GeeksforGeeks OpenCV tutorial](https://www.geeksforgeeks.org/python/opencv-python-tutorial/) (contours, thresholding, morphology, and object-counting examples).
 - [ ] Define inspection scenario, foreground assumptions, and count/shape criteria.
 - [ ] Implement preprocessing, thresholding, morphology, contour extraction,
       connected-component labeling, filtering, and annotated reporting.
@@ -97,12 +98,14 @@ and research references.
 - [ ] Report disparity/depth error against known reference distances.
 
 ### 06 — Image classification benchmark (CNN architecture comparison)
+Reference starting point: [DataCamp computer-vision project ideas](https://www.datacamp.com/blog/computer-vision-projects) (traffic-sign recognition and plant-disease classification workflows; independently validate dataset licensing and splits).
 - [ ] Select a licensed dataset and establish leakage-safe train/validation/test splits.
 - [ ] Implement a reproducible PyTorch baseline and compare selected CNN families.
 - [ ] Add training curves, confusion matrix, per-class metrics, and checkpoint metadata.
 - [ ] Compare accuracy, parameter count, latency, memory, and GTX 1650 constraints.
 
 ### 07 — Real-time object detection application (YOLO)
+Reference starting points: [Ultralytics detection task guide](https://docs.ultralytics.com/tasks/detect/), [Python usage](https://docs.ultralytics.com/usage/python/), and [configuration reference](https://docs.ultralytics.com/usage/cfg/).
 - [ ] Define target classes, dataset/license, annotation format, and deployment target.
 - [ ] Implement dataset validation, training/fine-tuning, validation, inference,
       confidence/IoU tuning, and export.
@@ -110,12 +113,14 @@ and research references.
 - [ ] Report mAP50, mAP50-95, precision, recall, latency, and FPS.
 
 ### 08 — Road-scene / industrial defect segmentation
+Reference starting point: [Ultralytics segmentation and tracking guide](https://docs.ultralytics.com/guides/instance-segmentation-and-tracking/) for instance masks and tracking integration; compare with a semantic-segmentation baseline.
 - [ ] Define semantic vs instance segmentation requirements and mask schema.
 - [ ] Implement dataset pipeline, baseline model, training, inference, and overlays.
 - [ ] Test class imbalance, thin structures, boundary ambiguity, and empty masks.
 - [ ] Report per-class IoU, mean IoU, Dice, and inference performance.
 
 ### 09 — Multi-object vehicle/person tracking
+Reference starting point: [Ultralytics tracking mode](https://docs.ultralytics.com/modes/track/) for persistent IDs, tracker choices, and result fields.
 - [ ] Define detector, tracker, identity persistence, and video evaluation protocol.
 - [ ] Implement detection-to-track association, lifecycle, lost-track recovery,
       and trajectory visualization.
