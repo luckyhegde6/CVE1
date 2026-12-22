@@ -22,6 +22,7 @@ If the wiki repository uses `main` rather than `master`, push to its reported de
 - [Home](Home.md)
 - [Learning Roadmap](Learning-Roadmap.md)
 - [Getting Started Resources](Getting-Started-Resources.md)
+- [Visual Explainers](Visual-Explainers.md)
 - [Environment Setup](Environment-Setup.md)
 - [CV Fundamentals](CV-Fundamentals.md)
 - [Classical Computer Vision](Classical-Computer-Vision.md)
