@@ -32,8 +32,14 @@ ok, K, dist, rvecs, tvecs = cv2.calibrateCamera(
 undistorted = cv2.undistort(frame, K, dist)
 ```
 
+## Worked sample data
+See [`../assets/samples/calibration-observations.csv`](../assets/samples/calibration-observations.csv) — Synthetic checkerboard image/world coordinate correspondences. The values are illustrative teaching fixtures, not measured benchmark results.
+
 ## Failure modes
 Poorly distributed views, blurry corners, incorrect board dimensions, autofocus changes and mixing resolutions weaken calibration. Calibration does not automatically solve rolling shutter, motion blur or all wide-angle projection effects.
+
+## Worked sample data
+See [`../assets/samples/calibration-observations.csv`](../assets/samples/calibration-observations.csv) — Synthetic checkerboard image/world coordinate correspondences. The values are illustrative teaching fixtures, not measured benchmark results.
 
 ## Exercise
 Calibrate from 15–25 checkerboard views. Plot per-view reprojection errors and compare straight-line curvature before and after undistortion.
