@@ -4,8 +4,9 @@ import cv2
 import numpy as np
 import pytest
 
-from cve1.enhancement import enhance_luminance
 from scripts.enhance_image import build_parser
+
+from cve1.enhancement import enhance_luminance
 
 
 @pytest.fixture
