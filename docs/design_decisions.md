@@ -14,3 +14,20 @@
 
 ## ADR-005 — Preserve raw inputs
 **Status:** Accepted. Processing returns derived arrays and CLI writes to an explicit output path to avoid accidental source-data loss.
+
+
+## Decision: browser Image Processing Playground
+
+**Status:** Proposed implementation, pending browser verification.
+
+**Context:** GitHub Pages is static hosting and cannot execute the repository's Python OpenCV package. The playground must nevertheless perform real image operations without introducing a backend or uploading user images.
+
+**Decision:** Use OpenCV.js compiled to WebAssembly in the browser. Keep the Python OpenCV package as the reference implementation for offline processing and automated tests.
+
+**Consequences:**
+- User-selected pixels are processed in the browser tab; no CVE1 image-processing API is called.
+- First use requires downloading the OpenCV.js runtime from the official OpenCV documentation host.
+- Browser processing is CPU/WebAssembly-based and does not use the local GTX 1650 CUDA runtime.
+- Large images are downscaled to a bounded working dimension and uploads above 20 MB are rejected.
+- The playground must release OpenCV Mat objects to avoid WebAssembly heap growth.
+- Browser smoke tests must cover loading, every operation, histogram, reset, download, errors and mobile layout.
