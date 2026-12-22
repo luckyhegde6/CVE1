@@ -27,6 +27,9 @@ model = torchvision.models.resnet18(weights='DEFAULT')
 model.fc = torch.nn.Linear(model.fc.in_features, num_classes)
 ```
 
+## Worked sample data
+See [`../assets/samples/cnn-architecture-tradeoffs.csv`](../assets/samples/cnn-architecture-tradeoffs.csv) — Approximate published-model complexity reference values for discussing trade-offs; not a target-device benchmark. The values are illustrative teaching fixtures, not measured benchmark results.
+
 ## Failure modes
 Preprocessing, pretrained weights and classifier heads differ. FLOPs do not equal latency; memory traffic and kernel efficiency matter. Verify GTX 1650 VRAM and driver support before choosing batch size.
 
