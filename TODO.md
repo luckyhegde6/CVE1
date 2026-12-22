@@ -9,12 +9,12 @@
 
 - [ ] Confirm the problem statement, target user, real-world use case, and
       measurable success criteria.
-- [ ] Research at least one practical project/tutorial and the official library
-      documentation; record links, relevant ideas, and limitations.
-- [ ] Write requirements, architecture, data flow, functional mapping, algorithm
-      explanation, and pseudocode before implementation.
+- [x] Research practical tutorials and official library documentation; record
+      source links, applicable ideas, and limitations for Project 01.
+- [x] Write Project 01 requirements, architecture, data flow, function mapping,
+      mathematical explanation, and pseudocode.
 - [ ] Identify input/output contracts, configuration, dependencies, and
-      reproducibility requirements.
+      reproducibility requirements for each future project.
 - [ ] Implement reusable package code; keep scripts thin and config-driven.
 - [ ] Add deterministic sample fixtures and tests for normal, boundary, and
       invalid inputs.
@@ -31,40 +31,41 @@
 
 ## Current iteration — Project 01: Low-light image enhancement
 
-**Status:** In progress — design/research and implementation are being added in
-this iteration. Existing grayscale histogram equalization and CLAHE primitives
-are already available in `src/cve1/processing.py`; this project adds a
-color-preserving, end-to-end workflow around luminance.
+**Status:** Implementation added; local/CI verification and evidence remain
+pending. Existing grayscale histogram equalization and CLAHE primitives are
+reused from `src/cve1/processing.py`.
 
-- [ ] Define requirements and acceptance criteria for low-light enhancement.
-- [ ] Document the real-world workflow, architecture, component/function map,
-      math, pseudocode, and step-by-step execution.
-- [ ] Implement color-preserving global equalization and CLAHE on LAB L channel.
-- [ ] Add CLI arguments for input/output, method, clip limit, and tile grid.
-- [ ] Validate unreadable images, invalid parameters, output path, and write
-      failures with actionable errors.
-- [ ] Add synthetic fixtures and unit tests for grayscale/BGR, dimensions,
-      dtype, range, color preservation, and invalid options.
-- [ ] Add a reproducible sample run and before/after/histogram assets.
-- [ ] Compare original, global equalization, and CLAHE; explain over-enhancement,
-      noise amplification, and parameter trade-offs.
-- [ ] Add a small real-world evaluation protocol (low-light scene set; no
-      unsupported claims about objective quality).
-- [ ] Link the implementation guide from the visual lesson, learning portal,
-      and Wiki seed.
-- [ ] Run full CI/security checks and record evidence.
-- [ ] Open PR and complete review before marking this project done.
+- [x] Define low-light enhancement requirements and acceptance criteria.
+- [x] Document real-world workflow, architecture, component/function map,
+      mathematics, pseudocode, evaluation, and failure modes.
+- [x] Implement color-preserving global equalization and CLAHE on LAB L channel
+      in `src/cve1/enhancement.py`.
+- [x] Add CLI arguments for input/output, method, clip limit, and tile grid in
+      `scripts/enhance_image.py`.
+- [x] Add unit tests for grayscale/BGR, dimensions, dtype, range, invalid image
+      shape, invalid method, and CLAHE parameter validation.
+- [ ] Run the new tests, Ruff, and complete CI; record actual outputs.
+- [ ] Add a reproducible run with a licensed/provided low-light image and save
+      before/after/histogram assets.
+- [ ] Compare original, global equalization, and CLAHE; explain
+      over-enhancement, noise amplification, and parameter trade-offs.
+- [ ] Run the documented real-world evaluation protocol; avoid unsupported
+      objective-quality claims.
+- [ ] Link implementation guide from visual lesson, learning portal, and Wiki
+      seed.
+- [ ] Open PR, review complete diff, and verify CI before marking this project
+      done.
 
 ## Ordered practical-project roadmap
 
-Each project uses the program-level workflow above. The project guides must
-include requirements, architecture, data flow, function-to-operation mapping,
-math, pseudocode, implementation, tests, expected outputs, failure modes,
-metrics, and references.
+Each project uses the program-level workflow above. Guides must include
+requirements, architecture, data flow, function-to-operation mapping, math,
+pseudocode, implementation, tests, expected outputs, failure modes, metrics,
+and research references.
 
 ### 01 — Low-light image enhancement (histogram equalization + CLAHE)
-- [ ] Complete Project 01 implementation and verification (current iteration).
-- [ ] Add a small image-enhancement experiment report and compare methods.
+- [ ] Complete Project 01 verification, sample evidence, navigation, and PR.
+- [ ] Record experiment and compare global HE against CLAHE.
 
 ### 02 — Industrial part counting and shape inspection (contours + connected components)
 - [ ] Define inspection scenario, foreground assumptions, and count/shape criteria.
