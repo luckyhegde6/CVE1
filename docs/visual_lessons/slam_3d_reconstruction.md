@@ -31,6 +31,9 @@ _, R, t, pose_inliers = cv2.recoverPose(E, points_a, points_b, K)
 # Triangulate geometrically consistent correspondences.
 ```
 
+## Worked sample data
+See [`../assets/samples/slam-reprojection.csv`](../assets/samples/slam-reprojection.csv) — Synthetic observed/projected feature points and reprojection residuals. The values are illustrative teaching fixtures, not measured benchmark results.
+
 ## Failure modes
 Monocular scale is ambiguous without an external reference. Textureless surfaces, dynamic objects, rolling shutter and weak parallax destabilize reconstruction. Loop closure and global optimization control drift.
 
