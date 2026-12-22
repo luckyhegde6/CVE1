@@ -51,8 +51,9 @@ reused from `src/cve1/processing.py`.
       over-enhancement, noise amplification, and parameter trade-offs.
 - [ ] Run the documented real-world evaluation protocol; avoid unsupported
       objective-quality claims.
-- [ ] Link implementation guide from visual lesson, learning portal, and Wiki
-      seed.
+- [x] Link implementation guide from the visual lesson, lesson source index,
+      README, and Wiki-seed practical projects. The Pages lesson links directly
+      to the guide.
 - [ ] Open PR, review complete diff, and verify CI before marking this project
       done.
 
