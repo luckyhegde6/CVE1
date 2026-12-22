@@ -14,8 +14,11 @@ For nearest and second-nearest descriptor distances \(d_1,d_2\), accept a match 
 ## Reproducible experiment
 Record keypoints, raw matches, ratio-filtered matches, inlier count/ratio, reprojection threshold, transform, runtime and image pair. Evaluate blur, repeated texture, low texture, scale and viewpoint changes.
 
+## Sample
+See [RANSAC match counts](../assets/samples/ransac-match-summary.csv) for an illustrative pipeline summary.
+
 ## Code
-See the [ORB + RANSAC example](../site/visual-explainers/feature-matching-ransac.html).
+See the [ORB + RANSAC example](../../site/visual-explainers/feature-matching-ransac.html).
 
 ## Failure modes
 Incorrect descriptors, repeated patterns, poor spatial distribution, motion blur, insufficient overlap and non-planar scenes can produce a plausible-looking but incorrect transform.
