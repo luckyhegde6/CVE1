@@ -237,3 +237,8 @@ The Wiki content is maintained as Markdown in `wiki-seed/` so it can be reviewed
 [Wiki source](wiki-seed/Home.md)
 
 </div>
+
+
+## Practical implementation projects
+
+The visual lessons are being extended into runnable, testable engineering projects. The first project is [Low-Light Image Enhancement](docs/projects/01_low_light_image_enhancement.md), which implements global histogram equalization and CLAHE on image luminance with a Python API, CLI, tests, architecture, pseudocode, evaluation protocol, and failure-mode analysis. Track the one-at-a-time implementation queue in [TODO.md](TODO.md).
