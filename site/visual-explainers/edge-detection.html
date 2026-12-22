@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gradients and Canny edge detection · CVExp1</title><link rel="stylesheet" href="../assets/site.css"><style>
+.panel{background:#111c26;border:1px solid #294052;border-radius:12px;padding:20px;margin:18px 0}.edge-demo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.edge-demo div{padding:20px;border-radius:8px;background:#172a36;text-align:center}.edge-demo strong{display:block;font-size:1.5rem;color:#75e0c1}.panel input{width:100%;accent-color:#75e0c1}.panel label{display:block;margin:10px 0;color:#b7c8d4}@media(max-width:600px){.edge-demo{grid-template-columns:1fr}}
+</style></head>
+<body><header class="top"><a class="brand" href="../">CV<span>Exp1</span></a><nav><a href="../roadmap.html">Roadmap</a><a href="../resources.html">Resources</a><a href="./">Visual explainers</a><a href="https://github.com/luckyhegde6/CVE1/wiki">Wiki</a></nav></header>
+<main class="page"><p class="eyebrow">LESSON 03 · EDGE DETECTION</p><h1>Gradients and Canny edges</h1><p class="lead">Edges often occur where image intensity changes quickly. Gradient operators estimate how strongly intensity changes and in which direction.</p>
+<section class="panel"><h2>1. Gradient intuition</h2><div class="edge-demo"><div><strong>Gx</strong>Horizontal intensity change</div><div><strong>Gy</strong>Vertical intensity change</div><div><strong>G</strong>Gradient magnitude</div></div><p>The gradient magnitude is commonly calculated as:</p><p><strong>G = √(Gx² + Gy²)</strong></p><p>The orientation is given by atan2(Gy, Gx). Strong magnitudes indicate likely edges, but noise can also create strong responses.</p></section>
+<section class="panel"><h2>2. Explore Canny thresholds</h2><label for="low">Lower threshold: <strong id="low-value">50</strong></label><input id="low" type="range" min="0" max="250" value="50"><label for="high">Upper threshold: <strong id="high-value">150</strong></label><input id="high" type="range" min="1" max="255" value="150"><p id="threshold-note" aria-live="polite">A pixel with a strong gradient above the upper threshold is a strong edge candidate.</p></section>
+<section class="panel"><h2>3. Canny pipeline</h2><ol><li><strong>Noise reduction:</strong> smooth the image, often with a Gaussian filter.</li><li><strong>Gradient estimation:</strong> compute gradient magnitude and direction.</li><li><strong>Non-maximum suppression:</strong> thin broad responses to local maxima.</li><li><strong>Double threshold:</strong> classify strong, weak and rejected responses.</li><li><strong>Edge tracking by hysteresis:</strong> retain weak responses connected to strong edges.</li></ol></section>
+<section class="panel"><h2>4. OpenCV implementation</h2><pre><code>import cv2
+
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+edges = cv2.Canny(
+    gray,
+    threshold1=50,
+    threshold2=150,
+    apertureSize=3,
+    L2gradient=True,
+)</code></pre><p>Evaluate edges visually on different textures, lighting conditions and noise levels. Thresholds are image-dependent; there is no universal best pair.</p></section>
+<p class="note">Canny is an edge detector, not a semantic object detector. It finds intensity boundaries; it does not know whether a boundary belongs to a car, a person or background clutter.</p></main>
+<footer><a href="./">All visual explainers</a><span>Gradients · thresholds · hysteresis</span></footer>
+<script>
+const low=document.getElementById("low"),high=document.getElementById("high"),note=document.getElementById("threshold-note");
+function update(){const l=Number(low.value),h=Number(high.value);document.getElementById("low-value").textContent=String(l);document.getElementById("high-value").textContent=String(h);note.textContent=h<=l?"Choose an upper threshold greater than the lower threshold.":"Strong candidates exceed "+h+"; weak candidates between "+l+" and "+h+" are kept only when connected to strong edges."}
+low.addEventListener("input",update);high.addEventListener("input",update);update();
+</script></body></html>
