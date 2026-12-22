@@ -1,0 +1,5 @@
+point,source_x,source_y,destination_x,destination_y
+p1,120,80,0,0
+p2,520,70,420,0
+p3,540,360,420,297
+p4,100,370,0,297

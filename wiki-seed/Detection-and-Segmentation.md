@@ -19,3 +19,7 @@ Tracking associates detections across frames. Evaluate identity consistency and 
 
 ## Deployment concerns
 Input resize/letterbox, confidence/NMS settings, class maps, frame sampling, batch size and device placement can change behavior. Benchmark the full pipeline, not just model forward time.
+## Visual walkthrough
+- [Object detection evaluation](https://luckyhegde6.github.io/CVE1/visual-explainers/detection-evaluation.html)
+
+Before comparing AP/mAP, state the IoU protocol, confidence/NMS configuration, dataset split and class mapping. For tracking, add identity-aware metrics separately.

@@ -22,3 +22,8 @@ Test blur, scale, rotation, viewpoint, illumination, repetitive texture and low-
 
 ## Limitations
 Handcrafted features can fail under large viewpoint/lighting changes, motion blur, repeated patterns and textureless regions. RANSAC can produce unstable models with poor correspondence geometry.
+## Visual walkthroughs
+- [Geometric transforms and homography](https://luckyhegde6.github.io/CVE1/visual-explainers/geometric-transforms.html)
+- [Feature matching and RANSAC](https://luckyhegde6.github.io/CVE1/visual-explainers/feature-matching-ransac.html)
+
+Report not only the final transform but also the inlier count, inlier ratio, reprojection threshold and spatial distribution of correspondences.

@@ -7,7 +7,8 @@ Welcome to the CVExp1 learning lab: a long-term, hands-on path from image fundam
 1. Follow the [Learning Roadmap](Learning-Roadmap) in order, but move at the pace of demonstrated understanding.
 2. For each topic, connect intuition to mathematics, then implement from scratch and with a library.
 3. Use the [Getting Started Resources](Getting-Started-Resources) page for the featured project walkthrough and official documentation.
-4. Explore the public [visual explainers](https://luckyhegde6.github.io/CVE1/visual-explainers/) for interactive diagrams.
+4. Explore the public [visual explainers](https://luckyhegde6.github.io/CVE1/visual-explainers/) for interactive diagrams, worked examples and algorithm sequences.
+5. Use [Visual Explainers](Visual-Explainers) as the catalogue of diagrams, equations, samples and implementation notes.
 5. Run tests and experiments; record actual outputs rather than assumed results.
 6. Document failure modes, trade-offs and the next experiment.
 7. Turn milestones into portfolio projects with reproducible instructions.
@@ -20,6 +21,7 @@ Welcome to the CVExp1 learning lab: a long-term, hands-on path from image fundam
 | Getting-started videos and references | [Getting Started Resources](Getting-Started-Resources) |
 | Workstation and Python | [Environment Setup](Environment-Setup) |
 | Pixels, filters and geometry | [CV Fundamentals](CV-Fundamentals) |
+| Interactive diagrams and worked examples | [Visual Explainers](Visual-Explainers) |
 | Features, matching and motion | [Classical Computer Vision](Classical-Computer-Vision) |
 | CNNs, training and transfer learning | [Deep Learning](Deep-Learning) |
 | Detection, segmentation and tracking | [Detection and Segmentation](Detection-and-Segmentation) |

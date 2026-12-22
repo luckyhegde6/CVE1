@@ -26,3 +26,11 @@ A discrete convolution can be written as (g(x,y)=\sum_i\sum_j f(x-i,y-j)k(i,j)).
 
 ## Failure modes
 Incorrect RGB/BGR interpretation, uint8 overflow, border artifacts, aliasing during resize, thresholds that fail under illumination changes, and morphology that removes thin structures.
+## Visual walkthroughs and samples
+- [Image representation](https://luckyhegde6.github.io/CVE1/visual-explainers/image-representation.html)
+- [Convolution and filtering](https://luckyhegde6.github.io/CVE1/visual-explainers/convolution.html)
+- [Gradients and Canny](https://luckyhegde6.github.io/CVE1/visual-explainers/edge-detection.html)
+- [Color spaces and segmentation](https://luckyhegde6.github.io/CVE1/visual-explainers/color-spaces.html)
+- [Thresholding and morphology](https://luckyhegde6.github.io/CVE1/visual-explainers/thresholding-morphology.html)
+
+Use the small [grayscale matrix](https://github.com/luckyhegde6/CVE1/blob/main/docs/assets/samples/grayscale-patch.csv) and [threshold matrix](https://github.com/luckyhegde6/CVE1/blob/main/docs/assets/samples/threshold-input.csv) to hand-check pixel operations before running OpenCV.

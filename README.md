@@ -16,7 +16,8 @@ A practical, documented learning and engineering workspace for building Computer
 
 | Path | Purpose |
 |---|---|
-| `docs/` | Requirements, architecture, setup, roadmap, decisions and experiment records |
+| `docs/` | Requirements, architecture, setup, roadmap, visual lesson notes and experiment records |
+| `docs/assets/` | Reusable SVG diagrams and small numeric teaching samples |
 | `src/cve1/` | Reusable starter package |
 | `scripts/` | Environment and hardware verification utilities |
 | `tests/` | Automated tests |
@@ -100,7 +101,7 @@ See [docs/learning_roadmap.md](docs/learning_roadmap.md) and [docs/implementatio
 
 - **[CVExp1 Learning Portal](https://luckyhegde6.github.io/CVE1/)** — public roadmap, labs and experiment journal.
 - **[Getting-started resources](https://luckyhegde6.github.io/CVE1/resources.html)** — includes the Ultralytics Episode 70 project walkthrough and official OpenCV/PyTorch references.
-- **[Visual explainers](https://luckyhegde6.github.io/CVE1/visual-explainers/)** — standalone interactive HTML lessons for project lifecycle, image representation, convolution and edge detection.
+- **[Visual explainers](https://luckyhegde6.github.io/CVE1/visual-explainers/)** — interactive lessons covering project lifecycle, image representation, convolution, edges, color spaces, thresholding, morphology, geometry, feature matching, CNNs and detection metrics. Source diagrams and numeric sample fixtures live under `docs/assets/`.
 - **[GitHub Wiki](https://github.com/luckyhegde6/CVE1/wiki)** — detailed topic notes and engineering playbooks.
 - **Wiki source seed:** [wiki-seed/](wiki-seed/) contains the initial Markdown pages and publishing instructions.
 
@@ -119,4 +120,4 @@ Start with [docs/environment_setup.md](docs/environment_setup.md), then read [do
 
 ## Current status
 
-Repository bootstrap, the first OpenCV CLI scaffold, the learning portal and the initial visual explainers are in place. Python CI and the security guardrails pass on GitHub, the learning portal is deployed to GitHub Pages and the Wiki seed pages are published. Local Windows/GPU setup is still to be verified on the target machine.
+Repository bootstrap, the first OpenCV CLI scaffold, the learning portal and an expanded visual lesson collection are in place. Python CI and the security guardrails pass on GitHub, the learning portal is deployed to GitHub Pages and the Wiki seed pages are published. Local Windows/GPU setup is still to be verified on the target machine.
