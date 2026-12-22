@@ -43,7 +43,7 @@ def main() -> int:
             tile_grid_size=tuple(args.tile_grid),
         )
         destination = save_image(args.output, result)
-    except (FileNotFoundError, OSError, ValueError) as exc:
+    except (OSError, ValueError) as exc:
         print(f"cve1-enhance: error: {exc}")
         return 2
 
