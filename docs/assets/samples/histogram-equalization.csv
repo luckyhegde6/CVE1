@@ -1,0 +1,6 @@
+intensity,count,cumulative_count,normalized_cdf
+32,4,4,0.10
+64,8,12,0.30
+96,12,24,0.60
+160,8,32,0.80
+224,8,40,1.00
