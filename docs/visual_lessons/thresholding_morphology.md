@@ -16,7 +16,7 @@ Given a binary set \(A\) and structuring element \(B\):
 Grayscale → threshold → inspect histogram/mask → choose structuring element → morphology → connected components/contours → validate object geometry.
 
 ## Sample
-[4×5 grayscale patch](assets/samples/threshold-input.csv). Work through the threshold decision by hand, then compare with OpenCV.
+[4×5 grayscale patch](../assets/samples/threshold-input.csv). Work through the threshold decision by hand, then compare with OpenCV.
 
 ```python
 _, mask = cv2.threshold(gray, 127, 255, cv2.THRESH_BINARY)
@@ -28,4 +28,4 @@ clean = cv2.morphologyEx(mask, cv2.MORPH_OPEN, kernel)
 Kernel size and shape are part of the algorithm configuration. Large kernels can delete thin objects, merge neighbors or change measured area. Record the operation order, iterations and border handling.
 
 ## Visual lesson
-[Thresholding and morphology](../site/visual-explainers/thresholding-morphology.html).
+[Thresholding and morphology](../../site/visual-explainers/thresholding-morphology.html).
