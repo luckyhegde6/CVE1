@@ -33,7 +33,10 @@ local_eq = clahe.apply(gray)
 ```
 
 ## Worked sample data
-See [`../assets/samples/histogram-equalization.csv`](../assets/samples/histogram-equalization.csv) — Synthetic intensity counts and cumulative distribution for hand-checking the CDF. The values are illustrative teaching fixtures, not measured benchmark results.
+See [histogram-equalization.csv](../assets/samples/histogram-equalization.csv) — synthetic intensity counts and cumulative distribution for hand-checking the CDF. These values are illustrative teaching fixtures, not measured benchmark results.
+
+## End-to-end project implementation
+The [Project 01 — Low-Light Image Enhancement guide](../projects/01_low_light_image_enhancement.md) maps the algorithm to CVE1's Python package and CLI. It includes requirements, architecture, data flow, function mapping, mathematical derivation, pseudocode, commands, evaluation protocol, and failure modes.
 
 ## Failure modes
 Global equalization can destroy local contrast or amplify noise. CLAHE may create tile boundaries, amplify texture and depend strongly on tile size and clip limit. Enhancement should be judged by task performance, not appearance alone.
