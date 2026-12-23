@@ -11,10 +11,13 @@ requires-python = ">=3.10"
 dependencies = ["numpy>=1.26", "opencv-python>=4.9", "Pillow>=10.0"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8.0", "ruff>=0.6", "pre-commit>=3.7", "matplotlib>=3.8", "jupyterlab>=4.0", "ipykernel>=6.29", "scikit-image>=0.23"]
+dev = ["pytest>=8.0", "ruff>=0.6", "basedpyright>=1.20", "pre-commit>=3.7", "matplotlib>=3.8", "jupyterlab>=4.0", "ipykernel>=6.29", "scikit-image>=0.23"]
 
 [project.scripts]
 cve1 = "cve1.cli:main"
+
+[project.gui-scripts]
+cve1-gui = "cve1.gui:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -162,15 +162,65 @@ Run the quality checks:
 ```powershell
 python -m pytest
 python -m ruff check .
+python -m basedpyright
 python scripts/validate_site.py
 ```
+
+## Desktop image playground (GUI)
+
+A Tkinter desktop app wraps the same processing functions as the CLI:
+
+```powershell
+cve1-gui
+# or, without the entry point:
+python -m cve1.gui
+```
+
+Open a PNG/JPEG, pick an operation (grayscale, Gaussian blur, Canny edges,
+binary threshold, histogram equalization or CLAHE), tune its parameters and
+save the result. The preview is scaled to fit the canvas; saving always writes
+the full-resolution processed image.
+
+The widgets live in `src/cve1/gui.py`; the operation registry and image
+conversion helpers live in `src/cve1/playground.py` so they are unit-tested
+without opening a window.
+
+## Editor and agent setup (Python LSP)
+
+Type checking and language-server support use
+[basedpyright](https://docs.basedpyright.com/), configured once in
+`pyrightconfig.json`: source roots (`src`, `tests`, `scripts`, `experiments`),
+the `.venv` interpreter, the Python 3.10 floor and `standard` checking mode.
+Any editor or agent that speaks LSP can reuse the same configuration.
+
+Install it with the dev extras (`python -m pip install -e ".[dev]"`) or alone:
+
+```powershell
+python -m pip install basedpyright
+```
+
+Run it from the repository root:
+
+```powershell
+python -m basedpyright            # whole project
+python -m basedpyright src/cve1   # one path
+python -m basedpyright --outputjson  # machine-readable diagnostics for agents
+```
+
+| Client | How to use it |
+|---|---|
+| VS Code | Install the **BasedPyright** extension and select `.venv\Scripts\python.exe` as the interpreter. |
+| Zed | Built-in Pyright support: open the repository and select the `.venv` toolchain. |
+| Neovim | Register `basedpyright-langserver --stdio` with `nvim-lspconfig`. |
+| Agents / CLI | Call `basedpyright-langserver --stdio` for LSP, or `basedpyright --outputjson` for one-shot diagnostics. |
 
 ## Repository guide
 
 | Location | Purpose |
 |---|---|
-| `src/cve1/` | Reusable Python package and image-processing functionality |
+| `src/cve1/` | Reusable Python package: image processing, CLI and desktop GUI |
 | `tests/` | Automated unit and regression tests |
+| `experiments/` | Per-question experiment code, configs and notes |
 | `scripts/` | Environment checks and validation utilities |
 | `configs/` | Reproducible experiment configuration |
 | `docs/` | Requirements, architecture, roadmap, decisions and technical lessons |

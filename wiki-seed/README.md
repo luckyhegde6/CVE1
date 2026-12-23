@@ -25,6 +25,7 @@ If the clone URL is unavailable, create the first page from the repository's **W
 - [Learning Roadmap](Learning-Roadmap.md)
 - [Getting Started Resources](Getting-Started-Resources.md)
 - [Visual Explainers](Visual-Explainers.md)
+- [GUI Playground](GUI-Playground.md)
 - [Environment Setup](Environment-Setup.md)
 - [CV Fundamentals](CV-Fundamentals.md)
 - [Classical Computer Vision](Classical-Computer-Vision.md)

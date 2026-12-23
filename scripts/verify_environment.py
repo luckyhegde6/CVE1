@@ -29,7 +29,7 @@ def main() -> int:
         return 1
 
     try:
-        import torch
+        import torch  # pyright: ignore[reportMissingImports]
     except ImportError:
         print("PyTorch: not installed (optional at this stage)")
         return 1 if args.require_torch else 0

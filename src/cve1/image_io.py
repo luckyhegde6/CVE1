@@ -1,6 +1,7 @@
 """Image loading, metadata and saving utilities."""
 
 from pathlib import Path
+from typing import cast
 
 import cv2
 import numpy as np
@@ -18,7 +19,7 @@ def load_image(path: str | Path, *, grayscale: bool = False) -> ImageArray:
     image = cv2.imread(str(image_path), mode)
     if image is None:
         raise ValueError(f"Could not decode image: {image_path}")
-    return image
+    return cast(ImageArray, image)
 
 
 def save_image(path: str | Path, image: ImageArray) -> Path:

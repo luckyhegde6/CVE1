@@ -1,6 +1,8 @@
 # Experiment Log
 
-Copy this template for each meaningful experiment.
+Copy this template for each meaningful experiment. Executable experiment code,
+configs and notes live in [`experiments/`](../experiments/README.md); this file
+records the results.
 
 ## Experiment template
 - **ID:**

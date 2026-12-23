@@ -26,8 +26,11 @@ docs/ -----> design and learning records
 - `image_io.py`: load, validate and save images.
 - `processing.py`: grayscale, Gaussian blur, Canny and binary threshold.
 - `cli.py`: parse commands and report results.
+- `playground.py`: operation registry and Tkinter-free conversion helpers.
+- `gui.py`: Tkinter desktop playground built on `playground.py` and `processing.py`.
 - `scripts/verify_environment.py`: inspect Python, OpenCV, NumPy and optional PyTorch/CUDA.
 - `tests/`: CPU-only automated tests.
+- `experiments/`: per-question experiment code kept out of the reusable package.
 
 ## Data flow
 1. User supplies input path and operation.

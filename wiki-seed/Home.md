@@ -23,6 +23,7 @@ Welcome to the CVExp1 learning lab: a long-term, hands-on path from image fundam
 | Workstation and Python | [Environment Setup](Environment-Setup) |
 | Pixels, filters and geometry | [CV Fundamentals](CV-Fundamentals) |
 | Interactive diagrams and worked examples | [Visual Explainers](Visual-Explainers) |
+| Desktop GUI walkthrough | [GUI Playground](GUI-Playground) |
 | Features, matching and motion | [Classical Computer Vision](Classical-Computer-Vision) |
 | CNNs, training and transfer learning | [Deep Learning](Deep-Learning) |
 | Detection, segmentation and tracking | [Detection and Segmentation](Detection-and-Segmentation) |

@@ -31,8 +31,9 @@ static learning portal in `site/`, and living documentation in `docs/` and `wiki
 
 | Path | Purpose |
 |---|---|
-| `src/cve1/` | Reusable package: image IO, processing, CLI |
+| `src/cve1/` | Reusable package: image IO, processing, CLI, GUI |
 | `tests/` | Automated CPU-only tests |
+| `experiments/` | Per-question experiment code, configs and notes |
 | `scripts/` | Environment checks and repository guard scripts |
 | `configs/` | Experiment configuration templates |
 | `data/input/`, `data/processed/` | Local datasets (never committed) |
