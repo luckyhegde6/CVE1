@@ -1,13 +1,20 @@
 """Command-line interface for the CVE1 starter playground."""
 
 import argparse
+import json
 from collections.abc import Sequence
+from pathlib import Path
 
+from cve1.ai_sdk import OpenCodeAI
 from cve1.image_io import image_metadata, load_image, save_image
 from cve1.local_api import LocalToolServer
+from cve1.media_tool_calls import media_tool_specs
+from cve1.media_tools import MediaToolError
 from cve1.opencode import OpenCodeClient, OpenCodeError
 from cve1.orchestration import OrchestrationHarness
 from cve1.processing import binary_threshold, canny_edges, gaussian_blur, to_grayscale
+from cve1.software_factory import CHECK_COMMANDS, FactorySpec, SoftwareFactory
+from cve1.tool_loop import AgentLoop
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -86,6 +93,29 @@ def build_parser() -> argparse.ArgumentParser:
     local_tools.add_argument("--port", type=int, default=8765)
     local_tools.add_argument("--workers", type=int, default=4)
     local_tools.add_argument("--queue-capacity", type=int, default=16)
+
+    loop = subparsers.add_parser(
+        "loop", help="run the bounded AI SDK tool-calling loop"
+    )
+    _add_model_prompt_args(loop)
+    loop.add_argument("--max-steps", type=int, default=4)
+    loop.add_argument("--allow-paid", action="store_true")
+    loop.add_argument("--output-dir", default="outputs")
+    loop.add_argument("--workers", type=int, default=4)
+    loop.add_argument("--queue-capacity", type=int, default=16)
+
+    factory = subparsers.add_parser(
+        "factory", help="run an approval-gated, bounded CV factory spec"
+    )
+    factory.add_argument("--spec", required=True, help="path to a factory JSON spec")
+    factory.add_argument("--approve", action="store_true")
+    factory.add_argument("--use-model", action="store_true")
+    factory.add_argument(
+        "--checks", nargs="*", choices=tuple(CHECK_COMMANDS), default=None
+    )
+    factory.add_argument("--output-dir", default="outputs/factory")
+    factory.add_argument("--workers", type=int, default=4)
+    factory.add_argument("--queue-capacity", type=int, default=16)
     return parser
 
 
@@ -98,6 +128,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     """Run the CLI and return a process exit code."""
     parser = build_parser()
     args = parser.parse_args(argv)
+    if args.command == "loop":
+        return _run_tool_loop(args, parser)
+    if args.command == "factory":
+        return _run_factory(args, parser)
     if args.command == "local-tools":
         try:
             with OrchestrationHarness(
@@ -211,6 +245,62 @@ def _run_remote_command(
                 print(f"Saved generated video: {destination}")
             return 0
     except (OpenCodeError, FileNotFoundError, ValueError, OSError) as error:
+        parser.exit(2, f"error: {error}\n")
+
+
+def _run_tool_loop(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
+    try:
+        with OrchestrationHarness(
+            max_workers=args.workers, queue_capacity=args.queue_capacity
+        ) as harness:
+            client = OpenCodeClient(harness=harness)
+            tools = media_tool_specs(
+                output_dir=args.output_dir, opencode=client, harness=harness
+            )
+            loop = AgentLoop(
+                OpenCodeAI(client),
+                tools,
+                max_steps=args.max_steps,
+                harness=harness,
+                allow_paid=args.allow_paid,
+            )
+            result = loop.run(
+                " ".join(args.prompt), model=args.model, allow_paid=args.allow_paid
+            )
+            print(f"stop_reason={result.stop_reason} steps={result.steps}")
+            print(f"tool_calls={len(result.tool_steps)} cost={result.usage.cost}")
+            return 0 if result.stop_reason == "answer" else 1
+    except (OpenCodeError, MediaToolError, ValueError, OSError) as error:
+        parser.exit(2, f"error: {error}\n")
+
+
+def _run_factory(args: argparse.Namespace, parser: argparse.ArgumentParser) -> int:
+    try:
+        payload = json.loads(Path(args.spec).read_text(encoding="utf-8"))
+        spec = FactorySpec.from_dict(payload)
+        with OrchestrationHarness(
+            max_workers=args.workers, queue_capacity=args.queue_capacity
+        ) as harness:
+            factory = SoftwareFactory(
+                root=Path.cwd(),
+                output_dir=args.output_dir,
+                harness=harness,
+            )
+            result = factory.run(
+                spec,
+                approve=args.approve,
+                use_model=args.use_model,
+                checks=tuple(args.checks) if args.checks else None,
+            )
+            print(f"factory_status={result.status} report={result.report_path}")
+            return 0 if result.status in {"ok", "blocked"} else 1
+    except (
+        OpenCodeError,
+        MediaToolError,
+        ValueError,
+        OSError,
+        json.JSONDecodeError,
+    ) as error:
         parser.exit(2, f"error: {error}\n")
 
 

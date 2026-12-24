@@ -134,6 +134,71 @@ CVE1 does not download model weights.
 - HTTP, malformed response, unsupported protocol, and video job errors are
   reported to the terminal. No live request is needed for the offline tests.
 
+## Python AI SDK parity, tool loop, and software factory
+
+`@opencode/ai-sdk-provider` is a TypeScript package. CVE1 mirrors its observable
+behavior in `src/cve1/ai_sdk.py` over the documented Console HTTP protocols,
+without a Node build step:
+
+- Catalog-driven routing for Chat Completions (`/inference/openai/v1/chat/completions`),
+  Responses (`/inference/openai/v1/responses`), Anthropic Messages
+  (`/inference/anthropic/v1/messages`), and Gemini
+  (`/inference/google/v1beta/models/<model>:generateContent`).
+- Connected provider routes under `https://opencode.ai/inference/custom/<connection_id>/...`
+  follow the model's declared protocol; a Console key is swapped for the
+  connection credential server-side.
+- `x-opencode-session` is sent when a session ID is supplied so Console can
+  route the conversation consistently.
+- Billing metadata from `usage` or `usageMetadata` (`cost`, `opencode.list_cost`,
+  `opencode.billing_source`, `opencode.tokens`, `request_id`) is returned as
+  `Usage`; across loop turns it is summed with `aggregate_usage`.
+- Free-model detection uses live catalog `cost` metadata. Free-tier chat models
+  are rejected with `opencode run -m opencode/<model-id>` guidance because
+  external clients receive HTTP 403. Paid models and connected providers require
+  explicit `allow_paid=True` confirmation.
+- Redirects are restricted to HTTPS `opencode.ai` for authenticated calls and
+  HTTPS `vidgen.x.ai` for unauthenticated video result downloads; response bodies
+  are size-capped so the API key cannot leak to another host.
+
+### Tool-calling loop
+
+```powershell
+python -m cve1.cli loop "Summarize health counters" provider/model --allow-paid --max-steps 4
+```
+
+`AgentLoop` (`src/cve1/tool_loop.py`) passes JSON-Schema `ToolSpec` definitions
+in each native protocol format and translates tool results back on the next
+turn. It runs at most `max_steps` turns, executes tools through
+`OrchestrationHarness` with `TaskContext` parent lineage, converts unknown or
+failed tools into structured tool results (redacting `OPENCODE_API_KEY` from
+error text), and reports `stop_reason=answer` or `stop_reason=max_steps`.
+
+Registered tool calls (`src/cve1/media_tool_calls.py`):
+
+| Tool | Behavior |
+|---|---|
+| `process_media` | Local image/video `process`, `enhance`, `resize`, `convert`, `deblur`, `mask`; hosted `tagify`, `classify`, `extract-date` with `allow_paid`. |
+| `analyze_video_frames` | Bounded local JPEG frame sampling (at most 16 frames, 20 MiB total) sent to a vision model; `allow_paid` required. |
+| `generate_image` | OpenAI, Google, xAI, MiniMax, or OpenRouter native image API; `allow_paid` required. |
+| `generate_video` | xAI video job create/poll/download; `allow_paid` required. |
+| `harness_health` | Bounded counters and circuit states; no prompts, media, or credentials. |
+
+### Bounded software factory
+
+```powershell
+python -m cve1.cli factory --spec outputs/factory-spec.json
+python -m cve1.cli factory --spec outputs/factory-spec.json --approve
+```
+
+`SoftwareFactory` (`src/cve1/software_factory.py`) follows
+`spec → plan → approve → run → verify → record`. Without `--approve` it only
+plans and writes a blocked report. After approval it executes deterministic
+media steps (chaining derived outputs), optionally runs a bounded model loop
+with `--use-model`, then runs only the allowlisted checks `pytest`, `ruff`,
+`validate_site`, and `check_sensitive` with bounded timeout and measured exit
+codes and durations. Reports and derived media are written under
+`outputs/factory/`; tracked source files are never edited.
+
 ## Protocol references
 
 - [Free models](https://opencode.ai/docs/console/models/#free-models)
@@ -142,7 +207,10 @@ CVE1 does not download model weights.
 - [Video API](https://opencode.ai/docs/console/api/videos/)
 - [AI SDK provider](https://opencode.ai/docs/console/api/ai-sdk/)
 
-The AI SDK guide remains useful for TypeScript applications. The Python client
-uses the corresponding documented HTTP protocols and model catalog metadata.
-Connected provider models use the Console `/inference/custom/<connection>/...`
-base URL and the route for the model's declared protocol.
+The AI SDK guide remains useful for TypeScript applications and for the
+semantics mirrored by `cve1.ai_sdk`. The Python client uses the corresponding
+documented HTTP protocols and model catalog metadata. Connected provider models
+use the Console `/inference/custom/<connection>/...` base URL and the route for
+the model's declared protocol. Image generation is synchronous across five
+native families; video generation is an asynchronous job polled until a terminal
+status before its short-lived result URL is downloaded.

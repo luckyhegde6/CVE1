@@ -11,7 +11,7 @@ from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from math import isfinite
-from threading import BoundedSemaphore, RLock
+from threading import BoundedSemaphore, RLock, local
 from typing import TypeVar
 
 T = TypeVar("T")
@@ -184,6 +184,7 @@ class OrchestrationHarness:
         self._rejected = 0
         self._circuits: dict[str, _Circuit] = {}
         self._events: deque[OrchestrationEvent] = deque(maxlen=event_capacity)
+        self._worker_state = local()
 
     def __enter__(self) -> OrchestrationHarness:
         return self
@@ -256,6 +257,10 @@ class OrchestrationHarness:
             service, operation, retry_safe=retry_safe, context=context
         ).result()
 
+    def in_worker(self) -> bool:
+        """Return whether the calling thread is executing a harness callback."""
+        return bool(getattr(self._worker_state, "active", False))
+
     def health(self) -> HealthSnapshot:
         """Return a point-in-time view of bounded queue and recovery health."""
         with self._lock:
@@ -294,6 +299,8 @@ class OrchestrationHarness:
             self._running += 1
             self._record("started", service, context, 0)
         max_attempts = self.retry_policy.max_attempts if retry_safe else 1
+        was_active = getattr(self._worker_state, "active", False)
+        self._worker_state.active = True
         try:
             for attempt in range(1, max_attempts + 1):
                 try:
@@ -315,6 +322,11 @@ class OrchestrationHarness:
                         and self._retry_if(error)
                     )
                     if should_retry:
+                        with self._lock:
+                            circuit = self._circuits.get(service)
+                            if circuit is not None and circuit.state == "open":
+                                should_retry = False
+                    if should_retry:
                         delay = self.retry_policy.delay(attempt)
                         with self._lock:
                             self._retries += 1
@@ -333,6 +345,7 @@ class OrchestrationHarness:
                 return result
             raise AssertionError("retry loop ended without a result or exception")
         finally:
+            self._worker_state.active = was_active
             with self._lock:
                 self._running -= 1
 
@@ -360,15 +373,19 @@ class OrchestrationHarness:
         attempt: int,
         error: Exception,
     ) -> None:
-        if not self._retry_if(error):
-            return
         with self._lock:
             circuit = self._circuits.setdefault(service, _Circuit())
             was_open = circuit.state == "open"
             if circuit.state == "half-open":
                 circuit.state = "open"
                 circuit.open_until = self._clock() + self.circuit_cooldown
-            elif self.circuit_failure_threshold <= 1:
+                self._record(
+                    "circuit_open", service, context, attempt, type(error).__name__
+                )
+                return
+            if not self._retry_if(error):
+                return
+            if self.circuit_failure_threshold <= 1:
                 circuit.state = "open"
                 circuit.open_until = self._clock() + self.circuit_cooldown
             else:

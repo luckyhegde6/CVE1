@@ -158,3 +158,42 @@ def test_cancelled_pending_task_releases_queue_slot():
     release.set()
     running.result(timeout=2)
     assert harness.health().queued == 0
+
+
+def test_failed_half_open_probe_reopens_circuit():
+    now = [100.0]
+    with OrchestrationHarness(
+        circuit_failure_threshold=1, circuit_cooldown=10.0, clock=lambda: now[0]
+    ) as harness:
+        with pytest.raises(ConnectionError):
+            harness.run("remote", lambda: (_ for _ in ()).throw(ConnectionError()))
+        assert harness.health().circuits["remote"] == "open"
+        now[0] += 11
+        with pytest.raises(ValueError):
+            harness.run("remote", lambda: (_ for _ in ()).throw(ValueError()))
+        assert harness.health().circuits["remote"] == "open"
+        with pytest.raises(CircuitOpenError):
+            harness.run("remote", lambda: "blocked")
+
+
+def test_retry_stops_when_circuit_opens():
+    with OrchestrationHarness(
+        max_workers=1, circuit_failure_threshold=1, sleeper=lambda _: None
+    ) as harness:
+        with pytest.raises(ConnectionError):
+            harness.run(
+                "remote",
+                lambda: (_ for _ in ()).throw(ConnectionError()),
+                retry_safe=True,
+            )
+        health = harness.health()
+        assert health.circuits["remote"] == "open"
+        assert health.retries == 0
+        assert health.failed == 1
+
+
+def test_in_worker_identifies_active_callback_thread():
+    with OrchestrationHarness() as harness:
+        assert harness.in_worker() is False
+        assert harness.run("local", harness.in_worker) is True
+        assert harness.in_worker() is False

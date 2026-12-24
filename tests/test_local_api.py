@@ -141,3 +141,55 @@ def test_server_refuses_non_loopback_bind():
         assert "loopback" in str(error)
     else:
         raise AssertionError("non-loopback host was accepted")
+
+
+def test_non_ascii_headers_and_invalid_host_return_http_errors():
+    server, harness, thread = make_server()
+    try:
+        status, _, _ = request(
+            server, "/api/health", token=server.token, host="attacker.example"
+        )
+        assert status == 403
+        status, _, _ = request(
+            server, "/api/health", token=server.token, origin="http://\xe9vil.example"
+        )
+        assert status == 403
+        status, _, _ = request(server, "/api/health", token="\xff")
+        assert status == 401
+        status, _, _ = request(server, "/api/health", token=server.token)
+        assert status == 200
+    finally:
+        server.close()
+        thread.join(timeout=2)
+        harness.shutdown()
+
+
+def test_opencv_error_returns_json_bad_request(monkeypatch):
+    def broken_transform(*args, **kwargs):
+        raise cv2.error("forced encoder failure")
+
+    monkeypatch.setattr("cve1.local_api.execute_media_tool", broken_transform)
+    server, harness, thread = make_server()
+    try:
+        connection = http.client.HTTPConnection(
+            "127.0.0.1", server.port, timeout=2
+        )
+        connection.request(
+            "POST",
+            "/api/tools",
+            body=b'{"media_type":"image"}',
+            headers={
+                "Authorization": f"Bearer {server.token}",
+                "Content-Type": "application/json",
+            },
+        )
+        response = connection.getresponse()
+        body = json.loads(response.read())
+        connection.close()
+        assert response.status == 400
+        assert "error" in body
+        assert body["error"]
+    finally:
+        server.close()
+        thread.join(timeout=2)
+        harness.shutdown()

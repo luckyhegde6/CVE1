@@ -14,6 +14,8 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
+import cv2
+
 from cve1.media_tools import (
     MAX_VIDEO_BYTES,
     LocalModelAdapter,
@@ -24,6 +26,7 @@ from cve1.media_tools import (
 from cve1.opencode import OpenCodeClient, OpenCodeError
 from cve1.orchestration import (
     CircuitOpenError,
+    HarnessClosedError,
     OrchestrationHarness,
     OverloadedError,
     TaskContext,
@@ -43,10 +46,14 @@ class _BoundedThreadingHTTPServer(ThreadingHTTPServer):
 
     def process_request(self, request, client_address) -> None:
         if not self._connection_slots.acquire(blocking=False):
+            body = b'{"error":"Local media service is overloaded."}'
             try:
                 request.sendall(
                     b"HTTP/1.1 503 Service Unavailable\r\n"
-                    b"Connection: close\r\nContent-Length: 0\r\n\r\n"
+                    b"Content-Type: application/json; charset=utf-8\r\n"
+                    b"Connection: close\r\n"
+                    + f"Content-Length: {len(body)}\r\n\r\n".encode("ascii")
+                    + body
                 )
             finally:
                 self.shutdown_request(request)
@@ -208,8 +215,16 @@ class LocalToolServer:
                 except (OpenCodeError, OSError) as error:
                     self._json(502, {"error": str(error)})
                     return
-                except (ValueError, TypeError, json.JSONDecodeError) as error:
+                except (
+                    ValueError,
+                    TypeError,
+                    cv2.error,
+                    json.JSONDecodeError,
+                ) as error:
                     self._json(400, {"error": str(error)})
+                    return
+                except HarnessClosedError as error:
+                    self._json(503, {"error": str(error)})
                     return
                 self._json(200, result)
 
@@ -218,15 +233,14 @@ class LocalToolServer:
                 if self.headers.get("Host") != expected_host:
                     return False
                 origin = self.headers.get("Origin")
-                return origin is None or hmac.compare_digest(origin, parent.origin)
+                return origin is None or _safe_equals(origin, parent.origin)
 
             def _authorized(self) -> bool:
                 authorization = self.headers.get("Authorization", "")
                 prefix = "Bearer "
                 if not authorization.startswith(prefix):
                     return False
-                token = authorization[len(prefix) :]
-                return hmac.compare_digest(token, parent.token)
+                return _safe_equals(authorization[len(prefix) :], parent.token)
 
             def _read_json(self) -> dict[str, Any]:
                 if self.headers.get_content_type() != "application/json":
@@ -310,6 +324,13 @@ class LocalToolServer:
 
     def __exit__(self, exc_type, exc_value, traceback) -> None:
         self.close()
+
+
+def _safe_equals(actual: str, expected: str) -> bool:
+    try:
+        return hmac.compare_digest(actual, expected)
+    except TypeError:
+        return False
 
 
 def _health_payload(snapshot) -> dict[str, Any]:

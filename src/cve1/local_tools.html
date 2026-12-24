@@ -86,7 +86,7 @@
         wrapper.append(select);
         options.append(wrapper);
       }
-      function makeNumber(label, name, value, min = 1, max = 4096) {
+      function makeNumber(label, name, value, min = 1, max = 4096, step = 1) {
         const wrapper = document.createElement("label");
         wrapper.textContent = label;
         const input = document.createElement("input");
@@ -95,6 +95,7 @@
         input.value = value;
         input.min = min;
         input.max = max;
+        input.step = step;
         input.required = true;
         wrapper.append(input);
         options.append(wrapper);
@@ -104,7 +105,7 @@
         const tool = operation.value;
         if (tool === "process") {
           makeOption("Operation", "action", [["gray", "Grayscale"], ["blur", "Gaussian blur"], ["edges", "Canny edges"], ["threshold", "Threshold"]]);
-          makeNumber("Kernel size (odd)", "kernel", 5, 1, 99);
+          makeNumber("Kernel size (odd)", "kernel", 5, 1, 99, 2);
           makeNumber("Threshold", "value", 127, 0, 255);
         } else if (tool === "enhance") {
           makeOption("Method", "method", [["clahe", "CLAHE"], ["global", "Global equalization"]]);
@@ -151,7 +152,7 @@
         try {
           const response = await api("/api/models");
           modelSelect.replaceChildren();
-          for (const model of response.models.filter((item) => item.input.some((type) => type.startsWith("image/")))) {
+          for (const model of response.models.filter((item) => item.input.some((type) => type === "image" || type.startsWith("image/")))) {
             const option = document.createElement("option");
             option.value = model.id;
             const appFreeOnly = model.id.startsWith("opencode/") && model.free;

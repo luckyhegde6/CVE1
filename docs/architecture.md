@@ -20,6 +20,14 @@ User / PowerShell or local browser UI
        |
        +----> cve1.local_api (loopback UI and typed media tool calls)
        |
+       +----> cve1.ai_sdk (catalog protocol routing, tools, usage metadata)
+       |
+       +----> cve1.tool_loop (bounded model/tool turns)
+       |
+       +----> cve1.media_tool_calls (image/video tool schemas and handlers)
+       |
+       +----> cve1.software_factory (spec -> plan -> approve -> run -> verify -> record)
+       |
        v
  outputs/ (derived images)
 
@@ -36,6 +44,12 @@ docs/ -----> design and learning records
 - `orchestration.py`: bounded in-process task scheduling and recovery controls.
 - `local_api.py`: authenticated loopback-only browser tool API.
 - `media_tools.py`: local image/video transforms and analysis dispatch.
+- `ai_sdk.py`: Python parity for OpenCode Console protocol routing, JSON-Schema
+  tools, session headers, and usage/cost metadata.
+- `tool_loop.py`: bounded model/tool turns on the orchestration harness.
+- `media_tool_calls.py`: required image/video tool schemas and handlers.
+- `software_factory.py`: approval-gated plan, media steps, allowlisted checks,
+  and derived reports under `outputs/factory/`.
 - `scripts/verify_environment.py`: inspect Python, OpenCV, NumPy and optional PyTorch/CUDA.
 - `tests/`: CPU-only automated tests.
 
@@ -62,6 +76,13 @@ model adapter. See [Project 03](projects/03_local_media_tools.md).
 Launch the browser interface with `python -m cve1.cli local-tools`. The UI page
 is package data served from the same loopback API origin; it is not wired to
 public GitHub Pages.
+
+The tool loop and factory use the same harness with `TaskContext` parent lineage.
+Model POST calls and tool executions are never retried automatically; redirects
+are restricted to `opencode.ai` (and `vidgen.x.ai` for video downloads), so API
+keys are never forwarded to another host. See
+[Project 04](projects/04_ai_sdk_loop_factory.md) and
+[OpenCode Console API usage](opencode_console.md).
 
 ## Dependency boundaries
 Base dependencies are CPU-portable. PyTorch is deliberately separate because CPU and CUDA wheels differ and the GTX 1650's available memory and driver compatibility must be checked.

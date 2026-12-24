@@ -76,3 +76,31 @@ and its [control-loop visual](assets/diagrams/resilient-orchestration-loop.svg).
 
 See [Project 03 — Local image and video tool UI](projects/03_local_media_tools.md)
 and its [tool-flow visual](assets/diagrams/local-media-tool-flow.svg).
+
+## ADR-008 — Python AI SDK parity, bounded tool loop, approval-gated factory
+
+**Status:** Accepted.
+
+- **Decision:** Mirror `@opencode/ai-sdk-provider` semantics (catalog-driven
+  protocol routing, `x-opencode-session`, Console usage/cost fields, JSON-Schema
+  tool calls across Chat Completions, Responses, Anthropic Messages and Gemini
+  `generateContent`) in `src/cve1/ai_sdk.py`; run a bounded model/tool loop in
+  `src/cve1/tool_loop.py` on `OrchestrationHarness`; expose required image and
+  video tool calls in `src/cve1/media_tool_calls.py`; wrap them in an
+  approval-gated factory in `src/cve1/software_factory.py` that only runs an
+  allowlist of local checks and writes reports under `outputs/factory/`.
+- **Trade-off:** No TypeScript SDK, streaming SSE, Go subscription sessions,
+  or autonomous code edits; protocol changes must be tracked in Python and a
+  human must approve and commit factory outcomes.
+- **Impact:** One Python runtime for CV, orchestration, and verification; zero
+  new dependencies; explicit cost consent (`allow_paid`); free-tier chat models
+  are detected and rejected with `opencode run` guidance; prompts, media bytes
+  and credentials never enter harness events or factory reports.
+- **Alternatives considered:** Adding a Node/TypeScript package for
+  `@opencode/ai-sdk-provider` and calling local Python tools over loopback HTTP
+  would add a build toolchain and a second security boundary without CV benefit.
+  An autonomous self-editing factory was rejected in favor of a deterministic
+  plan plus measured verification and human review.
+
+See [Project 04 — AI SDK, bounded loop, and software factory](projects/04_ai_sdk_loop_factory.md)
+and its [visual explainer](assets/diagrams/ai-sdk-loop-factory.svg).

@@ -11,6 +11,7 @@ from PIL import Image
 
 from cve1.media_tools import (
     LocalModelAdapter,
+    MediaToolError,
     ModelServiceUnavailable,
     _decode_image,
     _image_dates,
@@ -137,3 +138,70 @@ def test_decode_rejects_oversized_dimensions_before_opencv_decode():
 
     with pytest.raises(ValueError, match="dimensions"):
         _decode_image(stream.getvalue())
+
+
+@pytest.mark.parametrize(
+    ("operation", "options"),
+    [
+        ("process", {"action": "blur", "kernel": 999999999}),
+        ("process", {"action": "threshold", "value": 100000}),
+        ("enhance", {"method": "clahe", "tile_x": 999999, "clip_limit": 1e9}),
+    ],
+)
+def test_unbounded_numeric_options_are_rejected(operation, options):
+    with pytest.raises(ValueError, match="cannot exceed|must be a number"):
+        execute_media_tool(
+            tool_request(png_image(), operation, options=options),
+            opencode=NoOpenCode(),
+            local_models=LocalModelAdapter(None),
+        )
+
+
+def test_adapter_mime_is_inferred_from_image_bytes(monkeypatch):
+    seen = {}
+
+    class FakeAdapter:
+        def transform(self, operation, data, mime_type, *, options=None):
+            seen["mime"] = mime_type
+            from cve1.media_tools import ToolMediaResult
+
+            return ToolMediaResult(data, mime_type, "processed.png")
+
+    data = png_image()
+    result = execute_media_tool(
+        {
+            "media_type": "image",
+            "operation": "deblur",
+            "filename": "misleading.jpg",
+            "content_base64": base64.b64encode(data).decode("ascii"),
+        },
+        opencode=NoOpenCode(),
+        local_models=FakeAdapter(),
+    )
+    assert seen["mime"] == "image/png"
+    assert result["kind"] == "media"
+
+
+def test_adapter_refuses_redirects_to_non_loopback_host():
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    from threading import Thread
+
+    class RedirectHandler(BaseHTTPRequestHandler):
+        def do_POST(self):
+            self.send_response(302)
+            self.send_header("Location", "http://example.invalid/secret")
+            self.end_headers()
+
+        def log_message(self, *args):
+            return
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), RedirectHandler)
+    thread = Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        adapter = LocalModelAdapter(f"http://127.0.0.1:{server.server_port}")
+        with pytest.raises(MediaToolError, match="redirect"):
+            adapter.transform("deblur", png_image(), "image/png")
+    finally:
+        server.shutdown()
+        server.server_close()

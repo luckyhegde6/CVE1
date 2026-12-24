@@ -27,6 +27,29 @@ INFERENCE_ROOT = "https://opencode.ai/inference"
 MAX_IMAGE_BYTES = 20 * 1024 * 1024
 MAX_IMAGE_DIMENSION = 4096
 MAX_VIDEO_FRAMES = 16
+MAX_JSON_RESPONSE_BYTES = 64 * 1024 * 1024
+MAX_VIDEO_DOWNLOAD_BYTES = 50 * 1024 * 1024
+
+
+class _RestrictedRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Refuse redirects that leave the trusted Console or video-result host."""
+
+    def __init__(self, allowed_host: str) -> None:
+        self.allowed_host = allowed_host
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        parsed = urllib.parse.urlsplit(newurl)
+        if (
+            parsed.scheme != "https"
+            or parsed.hostname != self.allowed_host
+            or parsed.username
+            or parsed.password
+            or parsed.port
+        ):
+            raise OpenCodeError(
+                f"Refusing redirect to an untrusted destination: {parsed.hostname!r}"
+            )
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 class OpenCodeError(RuntimeError):
@@ -118,6 +141,12 @@ class OpenCodeClient:
         self.harness = harness
         if not math.isfinite(timeout) or timeout <= 0:
             raise ValueError("timeout must be positive.")
+        self._api_opener = urllib.request.build_opener(
+            _RestrictedRedirectHandler("opencode.ai")
+        )
+        self._download_opener = urllib.request.build_opener(
+            _RestrictedRedirectHandler("vidgen.x.ai")
+        )
 
     def list_models(
         self, *, free_only: bool = False, accepts_images: bool = False
@@ -443,7 +472,7 @@ class OpenCodeClient:
                 authenticated=authenticated,
             )
 
-        if self.harness is None:
+        if self.harness is None or self.harness.in_worker():
             return send()
         path = urllib.parse.urlsplit(url).path
         if "/console/api/v1/models" in path:
@@ -477,9 +506,20 @@ class OpenCodeClient:
         request = urllib.request.Request(
             url, data=data, headers=request_headers, method=method
         )
+        limit = (
+            MAX_VIDEO_DOWNLOAD_BYTES
+            if not authenticated
+            else MAX_JSON_RESPONSE_BYTES
+        )
+        opener = self._download_opener if not authenticated else self._api_opener
         try:
-            with urllib.request.urlopen(request, timeout=self.timeout) as response:
-                return response.read()
+            with opener.open(request, timeout=self.timeout) as response:
+                data = response.read(limit + 1)
+            if len(data) > limit:
+                raise OpenCodeError(
+                    f"OpenCode response exceeds the {limit}-byte limit."
+                )
+            return data
         except urllib.error.HTTPError as error:
             details = error.read().decode("utf-8", errors="replace")
             raise OpenCodeError(
@@ -611,7 +651,9 @@ class OpenCodeClient:
     def _extract_text(response: Any, protocol: str) -> str:
         try:
             if protocol == "chat-completions":
-                text = response["choices"][0]["message"]["content"]
+                text = response["choices"][0]["message"].get("content")
+                if text is None:
+                    return ""
                 if isinstance(text, str):
                     return text
                 if isinstance(text, list):
@@ -683,6 +725,7 @@ class OpenCodeClient:
             capture.release()
             raise ValueError(f"Could not open video: {video_path}")
         frames: list[tuple[str, bytes]] = []
+        total_bytes = 0
         try:
             frame_count = int(capture.get(cv2.CAP_PROP_FRAME_COUNT))
             if frame_count <= 0:
@@ -695,10 +738,24 @@ class OpenCodeClient:
                 success, frame = capture.read()
                 if not success:
                     continue
+                height, width = frame.shape[:2]
+                if max(height, width) > MAX_IMAGE_DIMENSION:
+                    scale = MAX_IMAGE_DIMENSION / max(height, width)
+                    frame = cv2.resize(
+                        frame,
+                        (max(1, round(width * scale)), max(1, round(height * scale))),
+                        interpolation=cv2.INTER_AREA,
+                    )
                 encoded, buffer = cv2.imencode(
                     ".jpg", frame, [cv2.IMWRITE_JPEG_QUALITY, 85]
                 )
                 if encoded:
+                    total_bytes += len(buffer)
+                    if len(buffer) > MAX_IMAGE_BYTES or total_bytes > MAX_IMAGE_BYTES:
+                        raise ValueError(
+                            "Sampled video frames exceed the 20 MiB image input "
+                            "limit; trim or downscale the video."
+                        )
                     frames.append(("image/jpeg", buffer.tobytes()))
         finally:
             capture.release()

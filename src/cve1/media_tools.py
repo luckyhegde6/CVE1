@@ -10,6 +10,7 @@ import mimetypes
 import shutil
 import subprocess
 import tempfile
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -36,9 +37,22 @@ MAX_VIDEO_FRAMES = 6000
 MAX_VIDEO_DURATION_SECONDS = 180
 MAX_DIMENSION = 4096
 ANALYSIS_FRAME_LIMIT = 16
+ADAPTER_FRAME_LIMIT = 16
+ADAPTER_TOTAL_TIMEOUT_SECONDS = 60
+MAX_BLUR_KERNEL = 99
+MAX_TILE_GRID = 32
+MAX_CLIP_LIMIT = 100.0
+MAX_THRESHOLD = 1000.0
 MAX_LOCAL_MODEL_RESPONSE_BYTES = MAX_IMAGE_BYTES * 4 // 3 + 1024 * 1024
 IMAGE_FORMATS = {"png": ".png", "jpg": ".jpg", "jpeg": ".jpg", "webp": ".webp"}
 VIDEO_FORMATS = {"mp4": (".mp4", "mp4v"), "avi": (".avi", "MJPG")}
+IMAGE_BYTE_FORMATS = {
+    "PNG": ("image/png", ".png"),
+    "JPEG": ("image/jpeg", ".jpg"),
+    "WEBP": ("image/webp", ".webp"),
+    "BMP": ("image/bmp", ".bmp"),
+    "GIF": ("image/gif", ".gif"),
+}
 
 
 class MediaToolError(RuntimeError):
@@ -58,6 +72,27 @@ class ToolMediaResult:
     filename: str
 
 
+class _LoopbackRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Refuse redirects that leave the loopback-only adapter boundary."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        _require_loopback_url(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def _require_loopback_url(url: str) -> None:
+    parsed = urllib.parse.urlsplit(url)
+    if (
+        parsed.scheme != "http"
+        or parsed.hostname not in {"127.0.0.1", "localhost", "::1"}
+        or parsed.username
+        or parsed.password
+        or parsed.query
+        or parsed.fragment
+    ):
+        raise MediaToolError("Local model service redirect must stay on loopback.")
+
+
 class LocalModelAdapter:
     """Call a user-configured loopback model service for real pixel outputs."""
 
@@ -67,18 +102,13 @@ class LocalModelAdapter:
         if not math.isfinite(timeout) or timeout <= 0:
             raise ValueError("local model service timeout must be positive.")
         if self.base_url:
-            parsed = urllib.parse.urlsplit(self.base_url)
-            if (
-                parsed.scheme != "http"
-                or parsed.hostname not in {"127.0.0.1", "localhost", "::1"}
-                or parsed.username
-                or parsed.password
-                or parsed.query
-                or parsed.fragment
-            ):
+            try:
+                _require_loopback_url(self.base_url)
+            except MediaToolError as error:
                 raise ValueError(
                     "CVE1_MEDIA_MODEL_URL must be a plain HTTP URL on loopback."
-                )
+                ) from error
+        self._opener = urllib.request.build_opener(_LoopbackRedirectHandler())
 
     def transform(
         self,
@@ -111,7 +141,7 @@ class LocalModelAdapter:
             method="POST",
         )
         try:
-            with urllib.request.urlopen(request, timeout=self.timeout) as response:
+            with self._opener.open(request, timeout=self.timeout) as response:
                 raw_result = response.read(MAX_LOCAL_MODEL_RESPONSE_BYTES + 1)
                 if len(raw_result) > MAX_LOCAL_MODEL_RESPONSE_BYTES:
                     raise MediaToolError(
@@ -230,26 +260,28 @@ def _transform_image(
     local_models: LocalModelAdapter,
 ) -> ToolMediaResult:
     image = _decode_image(data)
-    if operation == "deblur":
-        mime = _source_image_mime(filename)
-        return local_models.transform(operation, data, mime, options=options)
-    if operation == "mask":
-        mime = _source_image_mime(filename)
-        return local_models.transform(operation, data, mime, options=options)
+    detected_mime, detected_extension = _image_encoding(data)
+    if operation in {"deblur", "mask"}:
+        adapter_data, mime = _adapter_image_payload(data, detected_mime)
+        return local_models.transform(operation, adapter_data, mime, options=options)
     if operation == "process":
         action = options.get("action", "gray")
         if action == "gray":
             output = to_grayscale(image)
         elif action == "blur":
-            output = gaussian_blur(image, _positive_int(options, "kernel", 5))
+            output = gaussian_blur(
+                image, _positive_int(options, "kernel", 5, maximum=MAX_BLUR_KERNEL)
+            )
         elif action == "edges":
             output = canny_edges(
                 image,
-                float(options.get("threshold1", 100)),
-                float(options.get("threshold2", 200)),
+                _bounded_float(options, "threshold1", 100.0, MAX_THRESHOLD),
+                _bounded_float(options, "threshold2", 200.0, MAX_THRESHOLD),
             )
         elif action == "threshold":
-            output = binary_threshold(image, float(options.get("value", 127)))
+            output = binary_threshold(
+                image, _bounded_float(options, "value", 127.0, 255.0)
+            )
         else:
             raise ValueError("process action must be gray, blur, edges, or threshold.")
     elif operation == "enhance":
@@ -259,24 +291,26 @@ def _transform_image(
         output = enhance_luminance(
             image,
             method=method,
-            clip_limit=float(options.get("clip_limit", 2.0)),
+            clip_limit=_bounded_float(
+                options, "clip_limit", 2.0, MAX_CLIP_LIMIT, minimum=0.0
+            ),
             tile_grid_size=(
-                _positive_int(options, "tile_x", 8),
-                _positive_int(options, "tile_y", 8),
+                _positive_int(options, "tile_x", 8, maximum=MAX_TILE_GRID),
+                _positive_int(options, "tile_y", 8, maximum=MAX_TILE_GRID),
             ),
         )
     elif operation == "resize":
         output = _resize(
             image,
-            _positive_int(options, "width"),
-            _positive_int(options, "height"),
+            _positive_int(options, "width", maximum=MAX_DIMENSION),
+            _positive_int(options, "height", maximum=MAX_DIMENSION),
             keep_aspect=bool(options.get("keep_aspect", True)),
         )
     elif operation == "convert":
         return _encode_image(image, _image_extension(options.get("format", "png")))
     else:
         raise ValueError(f"Unsupported image operation: {operation}")
-    return _encode_image(output, _source_extension(filename))
+    return _encode_image(output, detected_extension)
 
 
 def _transform_video(
@@ -328,6 +362,12 @@ def _transform_video(
             raise ValueError(
                 f"Video duration cannot exceed {MAX_VIDEO_DURATION_SECONDS} seconds."
             )
+        if operation in {"deblur", "mask"} and frame_count > ADAPTER_FRAME_LIMIT:
+            capture.release()
+            raise ValueError(
+                f"Video {operation} is limited to {ADAPTER_FRAME_LIMIT} frames."
+            )
+        deadline = time.monotonic() + ADAPTER_TOTAL_TIMEOUT_SECONDS
         output_width, output_height = width, height
         if operation == "resize":
             resized = _resize(
@@ -353,6 +393,10 @@ def _transform_video(
         processed = 0
         try:
             while processed < frame_count:
+                if time.monotonic() > deadline:
+                    raise MediaToolError(
+                        "Video operation exceeded its processing time budget."
+                    )
                 success, frame = capture.read()
                 if not success:
                     break
@@ -365,15 +409,22 @@ def _transform_video(
                     transformed = cv2.resize(transformed, (output_width, output_height))
                 writer.write(transformed)
                 processed += 1
+                if (
+                    destination.is_file()
+                    and destination.stat().st_size > MAX_VIDEO_BYTES
+                ):
+                    raise MediaToolError(
+                        "Processed video exceeds the video size limit."
+                    )
         finally:
             capture.release()
             writer.release()
         if processed == 0 or not destination.is_file():
             raise MediaToolError("Video operation did not produce output frames.")
+        if destination.stat().st_size > MAX_VIDEO_BYTES:
+            raise MediaToolError("Processed video exceeds the video size limit.")
         output_data = destination.read_bytes()
     mime = "video/x-msvideo" if output_extension == ".avi" else "video/mp4"
-    if len(output_data) > MAX_VIDEO_BYTES:
-        raise MediaToolError("Processed video exceeds the video size limit.")
     return ToolMediaResult(output_data, mime, f"processed{output_extension}")
 
 
@@ -389,15 +440,19 @@ def _transform_frame(
         if action == "gray":
             return to_grayscale(frame)
         if action == "blur":
-            return gaussian_blur(frame, _positive_int(options, "kernel", 5))
+            return gaussian_blur(
+                frame, _positive_int(options, "kernel", 5, maximum=MAX_BLUR_KERNEL)
+            )
         if action == "edges":
             return canny_edges(
                 frame,
-                float(options.get("threshold1", 100)),
-                float(options.get("threshold2", 200)),
+                _bounded_float(options, "threshold1", 100.0, MAX_THRESHOLD),
+                _bounded_float(options, "threshold2", 200.0, MAX_THRESHOLD),
             )
         if action == "threshold":
-            return binary_threshold(frame, float(options.get("value", 127)))
+            return binary_threshold(
+                frame, _bounded_float(options, "value", 127.0, 255.0)
+            )
         raise ValueError("process action must be gray, blur, edges, or threshold.")
     if operation == "enhance":
         method = options.get("method", "clahe")
@@ -406,17 +461,19 @@ def _transform_frame(
         return enhance_luminance(
             frame,
             method=method,
-            clip_limit=float(options.get("clip_limit", 2.0)),
+            clip_limit=_bounded_float(
+                options, "clip_limit", 2.0, MAX_CLIP_LIMIT, minimum=0.0
+            ),
             tile_grid_size=(
-                _positive_int(options, "tile_x", 8),
-                _positive_int(options, "tile_y", 8),
+                _positive_int(options, "tile_x", 8, maximum=MAX_TILE_GRID),
+                _positive_int(options, "tile_y", 8, maximum=MAX_TILE_GRID),
             ),
         )
     if operation == "resize":
         return _resize(
             frame,
-            _positive_int(options, "width"),
-            _positive_int(options, "height"),
+            _positive_int(options, "width", maximum=MAX_DIMENSION),
+            _positive_int(options, "height", maximum=MAX_DIMENSION),
             keep_aspect=bool(options.get("keep_aspect", True)),
         )
     if operation in {"deblur", "mask"}:
@@ -448,6 +505,10 @@ def _analyze(
         raise ValueError(f"{operation} requires a model ID.")
     if not isinstance(request.get("allow_paid", False), bool):
         raise ValueError("allow_paid must be a boolean.")
+    if request.get("allow_paid") is not True:
+        raise ValueError(
+            "Hosted media analysis requires explicit allow_paid=True confirmation."
+        )
     max_frames = _positive_int(options, "max_frames", 8)
     if max_frames > ANALYSIS_FRAME_LIMIT:
         raise ValueError(f"max_frames cannot exceed {ANALYSIS_FRAME_LIMIT}.")
@@ -469,10 +530,13 @@ def _analyze(
     }[operation]
     parsed = None
     with tempfile.TemporaryDirectory(prefix="cve1-analysis-") as temp_dir:
-        media_path = Path(temp_dir) / f"input{_source_extension(filename)}"
-        if media_type == "video":
+        if media_type == "image":
+            analysis_data, analysis_name = _analysis_payload(data, filename)
+            media_path = Path(temp_dir) / analysis_name
+        else:
+            analysis_data = data
             media_path = Path(temp_dir) / f"input{_source_video_extension(filename)}"
-        media_path.write_bytes(data)
+        media_path.write_bytes(analysis_data)
         if media_type == "image":
             text = opencode.analyze_image(
                 model, prompt, media_path, allow_paid=request.get("allow_paid", False)
@@ -558,12 +622,69 @@ def _resize(
 
 
 def _positive_int(
-    options: dict[str, Any], name: str, default: int | None = None
+    options: dict[str, Any],
+    name: str,
+    default: int | None = None,
+    *,
+    maximum: int | None = None,
 ) -> int:
     value = options.get(name, default)
     if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
         raise ValueError(f"{name} must be a positive integer.")
+    if maximum is not None and value > maximum:
+        raise ValueError(f"{name} cannot exceed {maximum}.")
     return value
+
+
+def _bounded_float(
+    options: dict[str, Any],
+    name: str,
+    default: float,
+    maximum: float,
+    *,
+    minimum: float = 0.0,
+) -> float:
+    value = options.get(name, default)
+    if (
+        isinstance(value, bool)
+        or not isinstance(value, (int, float))
+        or not math.isfinite(value)
+        or not minimum <= float(value) <= maximum
+    ):
+        raise ValueError(f"{name} must be a number between {minimum} and {maximum}.")
+    return float(value)
+
+
+def _image_encoding(data: bytes) -> tuple[str, str]:
+    """Inspect actual image bytes instead of trusting the uploaded file name."""
+    try:
+        with Image.open(io.BytesIO(data)) as image:
+            detected = IMAGE_BYTE_FORMATS.get(image.format or "")
+    except (Image.DecompressionBombError, OSError, ValueError) as error:
+        raise ValueError("Could not inspect uploaded image.") from error
+    if detected is None:
+        raise ValueError("Unsupported image format; use PNG, JPEG, WebP, BMP, or GIF.")
+    return detected
+
+
+def _transcode_png(data: bytes) -> bytes:
+    array = _decode_image(data)
+    success, buffer = cv2.imencode(".png", array)
+    if not success:
+        raise MediaToolError("Could not transcode image to PNG.")
+    return buffer.tobytes()
+
+
+def _adapter_image_payload(data: bytes, mime: str) -> tuple[bytes, str]:
+    return (_transcode_png(data), "image/png") if mime == "image/bmp" else (data, mime)
+
+
+def _analysis_payload(data: bytes, filename: str) -> tuple[bytes, str]:
+    """Return bytes and a file name OpenCode's image reader accepts."""
+    mime, extension = _image_encoding(data)
+    if mime in {"image/png", "image/jpeg", "image/webp", "image/gif"}:
+        return data, f"input{extension}"
+    return _transcode_png(data), "input.png"
 
 
 def _image_extension(format_name: object) -> str:
@@ -576,15 +697,6 @@ def _video_format(format_name: object) -> tuple[str, str]:
     if not isinstance(format_name, str) or format_name.lower() not in VIDEO_FORMATS:
         raise ValueError("Video format must be mp4 or avi.")
     return VIDEO_FORMATS[format_name.lower()]
-
-
-def _source_extension(filename: str) -> str:
-    suffix = Path(filename).suffix.lower()
-    return suffix if suffix in {".png", ".jpg", ".jpeg", ".webp", ".bmp"} else ".png"
-
-
-def _source_image_mime(filename: str) -> str:
-    return mimetypes.guess_type(filename)[0] or "image/png"
 
 
 def _source_video_extension(filename: str) -> str:

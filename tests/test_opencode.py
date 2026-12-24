@@ -10,7 +10,12 @@ import pytest
 from PIL import Image
 
 from cve1.cli import build_parser
-from cve1.opencode import OpenCodeClient, OpenCodeError
+from cve1.opencode import (
+    MAX_JSON_RESPONSE_BYTES,
+    OpenCodeClient,
+    OpenCodeError,
+    _RestrictedRedirectHandler,
+)
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -278,7 +283,7 @@ def test_missing_key_and_http_error_are_actionable(monkeypatch, tmp_path):
             request.full_url, 401, "unauthorized", {}, None
         )
 
-    monkeypatch.setattr("urllib.request.urlopen", fail)
+    monkeypatch.setattr(instance._api_opener, "open", fail)
     with pytest.raises(OpenCodeError, match="HTTP 401"):
         instance.list_models()
 
@@ -302,3 +307,35 @@ def test_media_cli_parses_output_before_multiword_prompt():
     assert args.output == "outputs/lens.png"
     assert args.prompt == ["A geometric lens diagram"]
     assert args.allow_paid is True
+
+
+def test_redirect_to_untrusted_host_is_refused():
+    handler = _RestrictedRedirectHandler("opencode.ai")
+    request = urllib.request.Request("https://opencode.ai/inference/v1/models")
+    with pytest.raises(OpenCodeError, match="untrusted destination"):
+        handler.redirect_request(
+            request, None, 302, "Found", {}, "http://127.0.0.1:8000/steal"
+        )
+
+
+def test_response_body_limit_is_enforced(monkeypatch, tmp_path):
+    instance = client(tmp_path)
+
+    class OversizedResponse:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self, amount):
+            assert amount == MAX_JSON_RESPONSE_BYTES + 1
+            return b"x" * amount
+
+    class FakeOpener:
+        def open(self, request, timeout):
+            return OversizedResponse()
+
+    monkeypatch.setattr(instance, "_api_opener", FakeOpener())
+    with pytest.raises(OpenCodeError, match="byte limit"):
+        instance.list_models()
