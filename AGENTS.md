@@ -27,6 +27,17 @@ static learning portal in `site/`, and living documentation in `docs/` and `wiki
 5. Record behavior or result changes in `docs/experiments.md`.
 6. Review the diff, commit with a clear scope, and open a PR instead of pushing to `main`.
 
+## Planning and decision records
+
+- Every implementation plan must include a task-specific visual explainer under
+  `docs/assets/diagrams/` (SVG preferred) and embed/link it from the plan/spec.
+- Record consequential design decisions using **Decision → Trade-off → Impact**
+  in `docs/design_decisions.md` or the plan/spec; list alternatives when they
+  materially change behavior or operations.
+- Plans use verifiable steps and name assumptions, acceptance criteria, and
+  deliberate exclusions. A visual is explanatory evidence, not a substitute for
+  the written plan or tests.
+
 ## Repository layout
 
 | Path | Purpose |
