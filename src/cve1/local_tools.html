@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CVE1 Local Media Tools</title>
+    <style>
+      :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+      body { max-width: 960px; margin: 2rem auto; padding: 0 1rem; }
+      h1 { margin-bottom: .25rem; }
+      .hint { color: #68798a; }
+      form, section { border: 1px solid #8b9bab; border-radius: .75rem; padding: 1rem; margin: 1rem 0; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .8rem; }
+      label { display: grid; gap: .3rem; font-weight: 600; }
+      input, select, button { font: inherit; padding: .5rem; }
+      button { cursor: pointer; }
+      #status { min-height: 1.5rem; }
+      #preview { display: block; max-width: 100%; max-height: 560px; margin-top: 1rem; }
+      video { width: 100%; }
+      pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <h1>CVE1 Local Media Tools</h1>
+    <p class="hint">Files stay on this computer for local transforms. AI analysis sends the selected file or bounded video frames to the configured provider.</p>
+    <form id="tool-form">
+      <div class="grid">
+        <label>Media type
+          <select id="media-type"><option value="image">Image</option><option value="video">Video</option></select>
+        </label>
+        <label>Tool
+          <select id="operation"></select>
+        </label>
+        <label>Choose a local file
+          <input id="file" type="file" required>
+        </label>
+        <label class="model-field">Vision model
+          <select id="model"><option value="">Load models…</option></select>
+        </label>
+      </div>
+      <fieldset id="options"></fieldset>
+      <label id="paid-wrap" class="model-field">
+        <span><input id="allow-paid" type="checkbox"> I confirm this model may incur charges</span>
+      </label>
+      <button id="run" type="submit">Run tool</button>
+    </form>
+    <p id="status" role="status" aria-live="polite">Starting local tool UI…</p>
+    <section>
+      <h2>Result</h2>
+      <a id="download" hidden>Download result</a>
+      <img id="image-preview" alt="Processed image preview" hidden>
+      <video id="video-preview" controls hidden></video>
+      <pre id="result-text"></pre>
+    </section>
+    <section>
+      <h2>Local health</h2>
+      <pre id="health">Loading…</pre>
+    </section>
+    <script>
+      "use strict";
+      const token = "your-local-session-token";
+      const imageTools = ["process", "enhance", "resize", "convert", "deblur", "mask", "tagify", "classify", "extract-date"];
+      const videoTools = [...imageTools];
+      const mediaType = document.querySelector("#media-type");
+      const operation = document.querySelector("#operation");
+      const fileInput = document.querySelector("#file");
+      const modelSelect = document.querySelector("#model");
+      const options = document.querySelector("#options");
+      const status = document.querySelector("#status");
+      const runButton = document.querySelector("#run");
+      let currentUrl = null;
+
+      function setStatus(message) { status.textContent = message; }
+      function makeOption(label, name, values) {
+        const wrapper = document.createElement("label");
+        wrapper.textContent = label;
+        const select = document.createElement("select");
+        select.name = name;
+        for (const [value, text] of values) {
+          const item = document.createElement("option");
+          item.value = value;
+          item.textContent = text;
+          select.append(item);
+        }
+        wrapper.append(select);
+        options.append(wrapper);
+      }
+      function makeNumber(label, name, value, min = 1, max = 4096, step = 1) {
+        const wrapper = document.createElement("label");
+        wrapper.textContent = label;
+        const input = document.createElement("input");
+        input.name = name;
+        input.type = "number";
+        input.value = value;
+        input.min = min;
+        input.max = max;
+        input.step = step;
+        input.required = true;
+        wrapper.append(input);
+        options.append(wrapper);
+      }
+      function renderOptions() {
+        options.replaceChildren();
+        const tool = operation.value;
+        if (tool === "process") {
+          makeOption("Operation", "action", [["gray", "Grayscale"], ["blur", "Gaussian blur"], ["edges", "Canny edges"], ["threshold", "Threshold"]]);
+          makeNumber("Kernel size (odd)", "kernel", 5, 1, 99, 2);
+          makeNumber("Threshold", "value", 127, 0, 255);
+        } else if (tool === "enhance") {
+          makeOption("Method", "method", [["clahe", "CLAHE"], ["global", "Global equalization"]]);
+        } else if (tool === "resize") {
+          makeNumber("Width", "width", 1024);
+          makeNumber("Height", "height", 768);
+          const wrap = document.createElement("label");
+          const check = document.createElement("input");
+          check.name = "keep_aspect";
+          check.type = "checkbox";
+          check.checked = true;
+          wrap.append(check, document.createTextNode(" Keep aspect ratio"));
+          options.append(wrap);
+        } else if (tool === "convert") {
+          makeOption("Output format", "format", mediaType.value === "image"
+            ? [["png", "PNG"], ["jpg", "JPEG"], ["webp", "WebP"]]
+            : [["mp4", "MP4"], ["avi", "AVI"]]);
+        } else if (tool === "analyze-video" || (mediaType.value === "video" && ["tagify", "classify", "extract-date"].includes(tool))) {
+          makeNumber("Sampled frames (max 16)", "max_frames", 8, 1, 16);
+        }
+        document.querySelectorAll(".model-field").forEach((item) => {
+          item.hidden = !["tagify", "classify", "extract-date"].includes(tool);
+        });
+      }
+      function readOptions() {
+        const result = {};
+        for (const control of options.querySelectorAll("[name]")) {
+          if (control.type === "checkbox") result[control.name] = control.checked;
+          else if (control.type === "number") result[control.name] = Number(control.value);
+          else result[control.name] = control.value;
+        }
+        return result;
+      }
+      async function api(path, init = {}) {
+        const response = await fetch(path, {
+          ...init,
+          headers: { "Authorization": `Bearer ${token}`, ...(init.headers || {}) }
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || `Request failed (${response.status})`);
+        return data;
+      }
+      async function loadModels() {
+        try {
+          const response = await api("/api/models");
+          modelSelect.replaceChildren();
+          for (const model of response.models.filter((item) => item.input.some((type) => type === "image" || type.startsWith("image/")))) {
+            const option = document.createElement("option");
+            option.value = model.id;
+            const appFreeOnly = model.id.startsWith("opencode/") && model.free;
+            option.textContent = `${model.name} — ${model.id}${appFreeOnly ? " (OpenCode app only)" : model.free ? " (catalog zero-cost)" : " (paid/unknown)"}`;
+            option.disabled = appFreeOnly;
+            modelSelect.append(option);
+          }
+          if (!modelSelect.options.length) {
+            const option = document.createElement("option");
+            option.value = "";
+            option.textContent = "No image-capable chat models returned";
+            modelSelect.append(option);
+          }
+        } catch (error) {
+          modelSelect.replaceChildren();
+          const option = document.createElement("option");
+          option.value = "";
+          option.textContent = "Models unavailable; check OPENCODE_API_KEY";
+          modelSelect.append(option);
+          setStatus(error.message);
+        }
+      }
+      async function loadHealth() {
+        try {
+          const data = await api("/api/health");
+          document.querySelector("#health").textContent = JSON.stringify(data, null, 2);
+        } catch (error) {
+          document.querySelector("#health").textContent = error.message;
+        }
+      }
+      function bytesToBase64(bytes) {
+        let binary = "";
+        for (let offset = 0; offset < bytes.length; offset += 0x8000) {
+          binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
+        }
+        return btoa(binary);
+      }
+      function base64ToBlob(value, mimeType) {
+        const binary = atob(value);
+        const chunks = [];
+        for (let offset = 0; offset < binary.length; offset += 0x8000) {
+          const segment = binary.slice(offset, offset + 0x8000);
+          const bytes = new Uint8Array(segment.length);
+          for (let index = 0; index < segment.length; index++) bytes[index] = segment.charCodeAt(index);
+          chunks.push(bytes);
+        }
+        return new Blob(chunks, { type: mimeType });
+      }
+      mediaType.addEventListener("change", () => {
+        operation.replaceChildren();
+        const tools = mediaType.value === "image" ? imageTools : videoTools;
+        for (const tool of tools) {
+          const item = document.createElement("option");
+          item.value = tool;
+          item.textContent = tool.replace("-", " ");
+          operation.append(item);
+        }
+        fileInput.accept = mediaType.value === "image" ? "image/*" : "video/*";
+        renderOptions();
+      });
+      operation.addEventListener("change", renderOptions);
+      document.querySelector("#tool-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const file = fileInput.files[0];
+        if (!file) return;
+        const maxBytes = mediaType.value === "image" ? 20 * 1024 * 1024 : 50 * 1024 * 1024;
+        if (file.size > maxBytes) {
+          setStatus(`File exceeds the ${Math.floor(maxBytes / 1024 / 1024)} MiB limit.`);
+          return;
+        }
+        const tool = operation.value;
+        const analysis = ["tagify", "classify", "extract-date"].includes(tool);
+        if (analysis && !modelSelect.value) {
+          setStatus("Choose an image-capable model.");
+          return;
+        }
+        if (analysis && !modelSelect.selectedOptions[0].textContent.includes("(catalog zero-cost)") && !document.querySelector("#allow-paid").checked) {
+          setStatus("Confirm possible charges before using a paid/unknown model.");
+          return;
+        }
+        runButton.disabled = true;
+        setStatus("Running tool…");
+        try {
+          const content = await file.arrayBuffer();
+          const request = {
+            media_type: mediaType.value,
+            operation: tool,
+            filename: file.name,
+            content_base64: bytesToBase64(new Uint8Array(content)),
+            options: readOptions(),
+            model: analysis ? modelSelect.value : undefined,
+            allow_paid: document.querySelector("#allow-paid").checked
+          };
+          const result = await api("/api/tools", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(request)
+          });
+          const image = document.querySelector("#image-preview");
+          const video = document.querySelector("#video-preview");
+          const download = document.querySelector("#download");
+          const text = document.querySelector("#result-text");
+          image.hidden = true;
+          video.hidden = true;
+          download.hidden = true;
+          if (currentUrl) URL.revokeObjectURL(currentUrl);
+          currentUrl = null;
+          if (result.kind === "media") {
+            const blob = base64ToBlob(result.content_base64, result.mime_type);
+            currentUrl = URL.createObjectURL(blob);
+            download.href = currentUrl;
+            download.download = result.filename;
+            download.textContent = `Download ${result.filename}`;
+            download.hidden = false;
+            if (result.mime_type.startsWith("image/")) {
+              image.src = currentUrl;
+              image.hidden = false;
+            } else {
+              video.src = currentUrl;
+              video.hidden = false;
+            }
+            text.textContent = `${result.mime_type} · ${blob.size.toLocaleString()} bytes`;
+          } else {
+            text.textContent = JSON.stringify(result, null, 2);
+          }
+          setStatus("Tool completed.");
+          await loadHealth();
+        } catch (error) {
+          setStatus(error.message);
+          await loadHealth();
+        } finally {
+          runButton.disabled = false;
+        }
+      });
+      mediaType.dispatchEvent(new Event("change"));
+      loadModels();
+      loadHealth();
+      window.setInterval(loadHealth, 5000);
+    </script>
+  </body>
+</html>

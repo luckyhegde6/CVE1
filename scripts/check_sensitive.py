@@ -70,7 +70,7 @@ SKIP_SUFFIXES = {
 
 
 def scan_text(text: str) -> list[str]:
-    """Return one finding per sensitive-looking value, prefixed with its line number."""
+    """Return redacted findings for sensitive-looking values."""
     findings = []
     for number, line in enumerate(text.splitlines(), 1):
         if INLINE_ALLOW in line:
@@ -81,7 +81,7 @@ def scan_text(text: str) -> list[str]:
                     value = match.group(0)
                     if ALLOWLIST.search(value) or PLACEHOLDER.search(value):
                         continue
-                    findings.append(f"{number}: {label}: {value}")
+                    findings.append(f"{number}: {label}: [REDACTED]")
     return findings
 
 
@@ -107,7 +107,10 @@ def scan_file(path: Path) -> list[str]:
 
 def tracked_files() -> list[Path]:
     result = subprocess.run(
-        ["git", "ls-files"], capture_output=True, text=True, check=True
+        ["git", "ls-files", "--cached", "--others", "--exclude-standard"],
+        capture_output=True,
+        text=True,
+        check=True,
     )
     return [Path(name) for name in result.stdout.splitlines() if name]
 
@@ -120,12 +123,16 @@ def self_test() -> int:
     address = "192.168" + ".1.20"
     aws_key = "AKIA" + "IOSFODNN7EXAMPLE"
     private_key = "-----BEGIN " + "PRIVATE KEY-----"
-    assert scan_text(f"mail {email}") == [f"1: email address: {email}"]
-    assert scan_text(f"path {home}\\project") == [f"1: home directory path: {home}"]
-    assert scan_text(f"call {phone}") == [f"1: phone number: {phone}"]
-    assert scan_text(f"host {address}") == [f"1: private network address: {address}"]
-    assert scan_text(f"key {aws_key}") == [f"1: AWS access key: {aws_key}"]
-    assert scan_text(private_key) == [f"1: private key: {private_key}"]
+    assert scan_text(f"mail {email}") == ["1: email address: [REDACTED]"]
+    assert scan_text(f"path {home}\\project") == [
+        "1: home directory path: [REDACTED]"
+    ]
+    assert scan_text(f"call {phone}") == ["1: phone number: [REDACTED]"]
+    assert scan_text(f"host {address}") == [
+        "1: private network address: [REDACTED]"
+    ]
+    assert scan_text(f"key {aws_key}") == ["1: AWS access key: [REDACTED]"]
+    assert scan_text(private_key) == ["1: private key: [REDACTED]"]
     assert scan_text("60867180+luckyhegde6@users.noreply.github.com") == []
     assert scan_text(f"documented placeholder {home}...") == []
     assert scan_text(f"keep this {INLINE_ALLOW}") == []

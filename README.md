@@ -157,6 +157,15 @@ python -m cve1.cli edges data/input/sample.jpg --output outputs/sample-edges.png
 python -m cve1.cli threshold data/input/sample.jpg --output outputs/sample-threshold.png --value 127
 ```
 
+For the local image/video tool UI, run `python -m cve1.cli local-tools` and open
+the loopback URL it prints. See [the local media tool and orchestration specs](docs/projects/03_local_media_tools.md)
+for security boundaries, tool behavior, and the external-model adapter contract.
+
+The Python AI SDK client, bounded tool loop, image/video tool calls, and
+approval-gated software factory are available through `python -m cve1.cli loop`
+and `python -m cve1.cli factory`; see [Project 04](docs/projects/04_ai_sdk_loop_factory.md)
+and [OpenCode Console API usage](docs/opencode_console.md).
+
 Run the quality checks:
 
 ```powershell
@@ -221,6 +230,10 @@ The Wiki content is maintained as Markdown in `wiki-seed/` so it can be reviewed
 - [Design decisions](docs/design_decisions.md)
 - [Failure modes](docs/failure_modes.md)
 - [Experiment notes](docs/experiments.md)
+- [OpenCode Console API client](docs/opencode_console.md)
+- [Resilient orchestration plan and spec](docs/projects/02_resilient_orchestration.md)
+- [Local media tool UI plan and spec](docs/projects/03_local_media_tools.md)
+- [AI SDK, tool loop, and software factory plan and spec](docs/projects/04_ai_sdk_loop_factory.md)
 - [Official OpenCV documentation](https://docs.opencv.org/)
 - [PyTorch documentation](https://pytorch.org/docs/stable/index.html)
 - [Ultralytics documentation](https://docs.ultralytics.com/)

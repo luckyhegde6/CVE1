@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 620" role="img" aria-labelledby="title desc">
+  <title id="title">Local CVE1 media tool UI and API flow</title>
+  <desc id="desc">A browser UI served only by the loopback Python service presents image and video tools. Token-authenticated requests pass through bounded orchestration to local OpenCV transforms, OpenCode vision analysis, or an explicitly configured local deblur and segmentation adapter. Results return to the browser for preview and download.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#315b7d"/>
+    </marker>
+    <style>
+      .bg{fill:#f7fafc}.box{fill:#fff;stroke:#315b7d;stroke-width:2;rx:14}
+      .blue{fill:#e8f3fa;stroke:#1673a5;stroke-width:2;rx:14}
+      .gold{fill:#fff4e5;stroke:#b56a12;stroke-width:2;rx:14}
+      .green{fill:#e9f7ef;stroke:#348358;stroke-width:2;rx:14}
+      .line{fill:none;stroke:#315b7d;stroke-width:3;marker-end:url(#arrow)}
+      .dash{fill:none;stroke:#1673a5;stroke-width:2;stroke-dasharray:7 6;marker-end:url(#arrow)}
+      text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#16324a}
+      .head{font-size:24px;font-weight:700}.label{font-size:18px;font-weight:650}
+      .small{font-size:14px}.tiny{font-size:12px}
+    </style>
+  </defs>
+  <rect class="bg" width="1080" height="620" rx="18"/>
+  <text class="head" x="36" y="46">Local media tools: UI → guarded tool call → verified result</text>
+  <text class="small" x="36" y="73">The API key stays in the Python process; browser requests use a per-run loopback token.</text>
+
+  <rect class="box" x="35" y="145" width="185" height="130"/>
+  <text class="label" x="58" y="179">Browser UI</text>
+  <text class="small" x="58" y="207">Choose image/video</text>
+  <text class="small" x="58" y="230">Select tool + options</text>
+  <text class="small" x="58" y="253">Preview / download</text>
+
+  <rect class="blue" x="275" y="135" width="220" height="150"/>
+  <text class="label" x="300" y="170">Loopback API</text>
+  <text class="small" x="300" y="199">127.0.0.1 only</text>
+  <text class="small" x="300" y="222">Ephemeral token + origin check</text>
+  <text class="small" x="300" y="245">Input size/type validation</text>
+  <text class="tiny" x="300" y="269">No remote browser CORS</text>
+
+  <rect class="blue" x="550" y="135" width="220" height="150"/>
+  <text class="label" x="575" y="170">Load controller</text>
+  <text class="small" x="575" y="199">Bounded queue / workers</text>
+  <text class="small" x="575" y="222">Health + task context</text>
+  <text class="small" x="575" y="245">Safe retries only</text>
+  <text class="tiny" x="575" y="269">Overload / circuit errors</text>
+
+  <rect class="green" x="825" y="100" width="220" height="115"/>
+  <text class="label" x="847" y="136">Local CV tools</text>
+  <text class="small" x="847" y="165">process / enhance / resize</text>
+  <text class="small" x="847" y="188">convert / metadata dates</text>
+
+  <rect class="gold" x="825" y="245" width="220" height="115"/>
+  <text class="label" x="847" y="281">OpenCode vision</text>
+  <text class="small" x="847" y="310">tagify / classify / OCR dates</text>
+  <text class="small" x="847" y="333">Hosted; user confirms paid use</text>
+
+  <rect class="gold" x="825" y="390" width="220" height="115"/>
+  <text class="label" x="847" y="426">Local model adapter</text>
+  <text class="small" x="847" y="455">true deblur / semantic mask</text>
+  <text class="small" x="847" y="478">explicit error if unconfigured</text>
+
+  <rect class="box" x="275" y="390" width="220" height="115"/>
+  <text class="label" x="300" y="426">Result contract</text>
+  <text class="small" x="300" y="455">Typed metadata or media bytes</text>
+  <text class="small" x="300" y="478">No source overwrite</text>
+
+  <path class="line" d="M220 210H267"/>
+  <path class="line" d="M495 210H542"/>
+  <path class="line" d="M770 180H817"/>
+  <path class="line" d="M770 210C798 210 795 302 817 302"/>
+  <path class="line" d="M770 240C798 240 795 447 817 447"/>
+  <path class="line" d="M825 160C650 335 530 355 495 420"/>
+  <path class="line" d="M825 302C650 360 560 405 495 445"/>
+  <path class="line" d="M825 447H503"/>
+  <path class="line" d="M275 447C130 445 120 335 135 283"/>
+
+  <text class="tiny" x="36" y="555">Video transforms sample/process frames locally and encode a derived file; AI analysis sends only bounded frames.</text>
+  <text class="tiny" x="36" y="580">Dates combine image EXIF / optional ffprobe metadata with a model's visible-date estimate, kept as separate evidence.</text>
+</svg>

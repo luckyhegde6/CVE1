@@ -1,0 +1,120 @@
+{
+  "opencode": {
+    "id": "opencode",
+    "name": "OpenCode Models",
+    "models": {
+      "sample-free-vision": {
+        "id": "sample-free-vision",
+        "name": "Sample Free Vision",
+        "cost": {
+          "text": {
+            "input": {"price": 0},
+            "output": {"price": 0}
+          }
+        },
+        "modalities": {
+          "input": ["text", "image/jpeg", "image/png"],
+          "output": ["text"]
+        },
+        "api": {
+          "chat-completions": {
+            "base_url": "https://opencode.ai/inference/openai/v1"
+          }
+        }
+      },
+      "sample-paid-vision": {
+        "id": "sample-paid-vision",
+        "name": "Sample Paid Vision",
+        "cost": {
+          "text": {
+            "input": {"price": 0.5},
+            "output": {"price": 1.5}
+          }
+        },
+        "modalities": {
+          "input": ["text", "image/jpeg", "image/png"],
+          "output": ["text"]
+        },
+        "api": {
+          "chat-completions": {
+            "base_url": "https://opencode.ai/inference/openai/v1"
+          }
+        }
+      },
+      "sample-image-model": {
+        "id": "sample-image-model",
+        "name": "Sample Image Model",
+        "cost": {
+          "image": {"price": 0.02}
+        },
+        "modalities": {
+          "input": ["text"],
+          "output": ["image/png"]
+        }
+      },
+      "sample-video-model": {
+        "id": "sample-video-model",
+        "name": "Sample Video Model",
+        "cost": {
+          "video": {"price": 0.1}
+        },
+        "modalities": {
+          "input": ["text"],
+          "output": ["video/mp4"]
+        }
+      },
+      "sample-paid-text": {
+        "id": "sample-paid-text",
+        "name": "Sample Paid Text",
+        "cost": {
+          "text": {
+            "input": {"price": 1.25},
+            "output": {"price": 5}
+          }
+        },
+        "modalities": {
+          "input": ["text"],
+          "output": ["text"]
+        },
+        "api": {
+          "messages": {
+            "base_url": "https://opencode.ai/inference/anthropic/v1"
+          }
+        }
+      },
+      "sample-unknown-price": {
+        "id": "sample-unknown-price",
+        "name": "Sample Unknown Price",
+        "modalities": {
+          "input": ["text"],
+          "output": ["text"]
+        }
+    }
+      }
+  },
+  "custom-conn-sample": {
+      "id": "custom-conn-sample",
+      "name": "Connected sample provider",
+      "models": {
+        "sample-connected-model": {
+          "id": "sample-connected-model",
+          "name": "Sample Connected Model",
+          "cost": {
+            "text": {
+              "input": {"price": 0.2},
+              "output": {"price": 0.4}
+            }
+          },
+          "modalities": {
+            "input": ["text"],
+            "output": ["text"]
+          },
+          "api": {
+            "chat-completions": {
+              "base_url": "https://opencode.ai/inference/custom/conn_sample"
+            }
+          }
+        }
+    }
+  }
+}

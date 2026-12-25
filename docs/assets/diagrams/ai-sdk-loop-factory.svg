@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" role="img" aria-labelledby="title desc">
+  <title id="title">OpenCode AI SDK, bounded tool loop, and software factory</title>
+  <desc id="desc">Catalog-driven Python AI SDK client feeds a bounded tool loop backed by the orchestration harness; media tool calls handle image and video processing; an approval-gated factory runs verification and writes reports under outputs.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, -apple-system, Segoe UI, sans-serif; fill: #0f172a; }
+      .title { font-size: 22px; font-weight: 700; }
+      .sub { font-size: 13px; fill: #475569; }
+      .box { fill: #ffffff; stroke: #334155; stroke-width: 1.6; rx: 10; }
+      .accent { fill: #e0f2fe; stroke: #0369a1; }
+      .loop { fill: #fef3c7; stroke: #b45309; }
+      .tools { fill: #dcfce7; stroke: #15803d; }
+      .guard { fill: #fee2e2; stroke: #b91c1c; }
+      .harness { fill: #ede9fe; stroke: #6d28d9; }
+      .head { font-size: 15px; font-weight: 700; }
+      .line { font-size: 12px; fill: #334155; }
+      .edge { stroke: #334155; stroke-width: 1.7; fill: none; marker-end: url(#arrow); }
+      .dash { stroke-dasharray: 6 4; }
+    </style>
+  </defs>
+
+  <text x="32" y="40" class="title">CVE1: OpenCode AI SDK → Bounded Loop → Software Factory</text>
+  <text x="32" y="62" class="sub">Catalog-driven routing, explicit cost consent, bounded admission, truthful verification</text>
+
+  <!-- Console docs / catalog -->
+  <rect x="32" y="92" width="230" height="126" class="box accent"/>
+  <text x="48" y="118" class="head">OpenCode Console docs</text>
+  <text x="48" y="140" class="line">Free models: OpenCode app only</text>
+  <text x="48" y="158" class="line">Providers: custom/conn_…</text>
+  <text x="48" y="176" class="line">Images: 5 native families</text>
+  <text x="48" y="194" class="line">Videos: async job polling</text>
+
+  <!-- AI SDK module -->
+  <rect x="310" y="92" width="260" height="126" class="box accent"/>
+  <text x="326" y="118" class="head">cve1.ai_sdk (Python parity)</text>
+  <text x="326" y="140" class="line">Catalog protocol + x-opencode-session</text>
+  <text x="326" y="158" class="line">JSON-Schema tools across 4 APIs</text>
+  <text x="326" y="176" class="line">Usage / billing metadata</text>
+  <text x="326" y="194" class="line">allow_paid + free-model guard</text>
+
+  <!-- Loop -->
+  <rect x="618" y="92" width="240" height="126" class="box loop"/>
+  <text x="634" y="118" class="head">cve1.tool_loop</text>
+  <text x="634" y="140" class="line">observe → decide → tool → verify</text>
+  <text x="634" y="158" class="line">max_steps bound</text>
+  <text x="634" y="176" class="line">structured tool errors</text>
+  <text x="634" y="194" class="line">stop_reason = answer | max_steps</text>
+
+  <!-- Harness -->
+  <rect x="906" y="92" width="182" height="126" class="box harness"/>
+  <text x="922" y="118" class="head">OrchestrationHarness</text>
+  <text x="922" y="140" class="line">bounded admission</text>
+  <text x="922" y="158" class="line">circuit breaker</text>
+  <text x="922" y="176" class="line">GET-only safe retry</text>
+  <text x="922" y="194" class="line">TaskContext lineage</text>
+
+  <!-- Media tool calls -->
+  <rect x="32" y="290" width="520" height="190" class="box tools"/>
+  <text x="48" y="316" class="head">cve1.media_tool_calls — image and video tool calls</text>
+  <text x="48" y="340" class="line">process_media: process / enhance / resize / convert / deblur / mask</text>
+  <text x="48" y="360" class="line">hosted_media_analysis: tagify / classify / extract-date (allow_paid)</text>
+  <text x="48" y="380" class="line">analyze_video_frames: bounded local JPEG sampling → vision model</text>
+  <text x="48" y="400" class="line">generate_image / generate_video: native API family + job polling</text>
+  <text x="48" y="420" class="line">harness_health: counters, circuits, events (no prompts or media)</text>
+  <text x="48" y="452" class="sub">Reuses execute_media_tool limits: 20 MiB image, 50 MiB video, outputs/ only</text>
+
+  <!-- Factory -->
+  <rect x="600" y="290" width="488" height="190" class="box"/>
+  <text x="616" y="316" class="head">cve1.software_factory — bounded pipeline</text>
+  <text x="616" y="342" class="line">spec → plan → [approval gate] → run tool steps</text>
+  <text x="616" y="362" class="line">verify: pytest · ruff · validate_site · check_sensitive</text>
+  <text x="616" y="382" class="line">record: outputs/factory/run-&lt;id&gt;/report.md + .json</text>
+  <text x="616" y="412" class="line">Allowlisted commands, bounded timeout, exact exit codes</text>
+  <text x="616" y="452" class="sub">No autonomous source edits; derived artifacts stay under outputs/</text>
+
+  <!-- Safety bar -->
+  <rect x="32" y="534" width="1056" height="72" class="box guard"/>
+  <text x="48" y="560" class="head">Safety and honesty boundaries</text>
+  <text x="48" y="582" class="line">Raw inputs read-only · OPENCODE_API_KEY server-side only · no automatic POST retry · report only checks actually executed</text>
+
+  <!-- Edges -->
+  <path d="M 262 155 L 306 155" class="edge"/>
+  <path d="M 570 155 L 614 155" class="edge"/>
+  <path d="M 858 155 L 902 155" class="edge"/>
+  <path d="M 738 218 L 738 286" class="edge"/>
+  <path d="M 292 290 L 738 218" class="edge dash"/>
+  <path d="M 552 385 L 596 385" class="edge"/>
+  <path d="M 997 218 L 997 286" class="edge dash"/>
+  <path d="M 844 480 L 844 530" class="edge dash"/>
+</svg>

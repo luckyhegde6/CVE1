@@ -1,6 +1,6 @@
 # CVExp1 Engineering TODO
 
-> Updated: 2026-12-23  
+> Updated: 2026-12-25
 > Delivery rule: complete **one milestone at a time**. Do not start the next
 > implementation until the current milestone's code, tests, documentation,
 > sample evidence, and PR review are complete.
@@ -139,6 +139,20 @@ Reference starting point: [Ultralytics tracking mode](https://docs.ultralytics.c
 
 ## Platform and learning portal follow-ups
 
+- [x] Implement the loopback-only local image/video tool UI and API; complete
+      full pytest/Ruff/security verification before treating the milestone as done.
+- [ ] Configure a compatible local deblur and semantic-mask adapter before
+      claiming those operations are available.
+- [x] Implement Project 02's bounded orchestration harness and sample-check
+      queue/retry/circuit recovery. Verify realistic load and record measured
+      queue/recovery behavior before treating the milestone as done.
+- [x] Implement Project 04's Python AI SDK parity, bounded tool loop, image/video
+      tool calls, and approval-gated software factory. Verify with offline
+      fixtures, measured harness load/recovery, and a real factory smoke run;
+      record results in `docs/experiments.md` (EXP-004).
+- [ ] Verify OpenCode Console API client against an authorized account and
+      provider; free-tier chat models remain OpenCode-app-only for external callers.
+      Live requests from this workstation were blocked by HTTP 403 (Cloudflare 1010).
 - [ ] Browser-smoke-test OpenCV.js playground runtime and all operations.
 - [ ] Add a reproducible notebook for the playground's Python reference pipeline.
 - [ ] Add CLI argument tests and environment verification tests.
