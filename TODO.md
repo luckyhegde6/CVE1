@@ -126,18 +126,23 @@ Reference starting point: [Ultralytics segmentation and tracking guide](https://
 
 ### 09 — Multi-object vehicle/person tracking
 Reference starting point: [Ultralytics tracking mode](https://docs.ultralytics.com/modes/track/) for persistent IDs, tracker choices, and result fields.
-- [ ] Define detector, tracker, identity persistence, and video evaluation protocol.
-- [ ] Implement detection-to-track association, lifecycle, lost-track recovery,
+- [x] Define detector, tracker, identity persistence, and video evaluation protocol.
+- [x] Implement detection-to-track association, lifecycle, lost-track recovery,
       and trajectory visualization.
-- [ ] Test crossings, occlusions, camera motion, duplicate IDs, and re-entry.
-- [ ] Report ID switches, IDF1/HOTA (where supported), MOTA, and FPS.
+- [x] Test crossings, occlusions, camera motion, duplicate IDs, and re-entry.
+- [x] Report ID switches, IDF1/HOTA (where supported), MOTA, and FPS (EXP-007).
 
 ### 10 — Visual odometry, SLAM, and 3D reconstruction
-- [ ] Define sensor assumptions, coordinate frames, calibration, and map outputs.
-- [ ] Implement feature extraction/matching, motion estimation, pose graph/map
+- [x] Define sensor assumptions, coordinate frames, calibration, and map outputs.
+- [x] Implement feature extraction/matching, motion estimation, pose graph/map
       stages, and a reproducible dataset runner.
-- [ ] Test low texture, motion blur, scale ambiguity, loop closure, and drift.
-- [ ] Report trajectory error, reprojection error, map quality, and runtime.
+- [x] Test low texture, motion blur, scale ambiguity, loop closure, and drift.
+- [x] Report trajectory error, reprojection error, map quality, and runtime (EXP-008).
+
+> Projects 06–08 remain blocked in this environment: PyTorch/Ultralytics are not
+> installed, no licensed labeled dataset is present, and no GPU (`nvidia-smi`)
+> is available. Install PyTorch via the official selector and validate dataset
+> licensing/splits before starting those milestones.
 
 ## Platform and learning portal follow-ups
 

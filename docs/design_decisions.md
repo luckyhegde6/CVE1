@@ -175,3 +175,38 @@ and its [visual explainer](assets/diagrams/optical-flow-analysis.svg).
 
 See [Project 05 — Stereo depth and obstacle distance](projects/05_stereo_depth.md)
 and its [visual explainer](assets/diagrams/stereo-depth-flow.svg).
+
+## ADR-013 — Deterministic IoU association with explicit identity lifecycle
+
+**Status:** Accepted.
+
+- **Decision:** Associate caller-supplied detections to active/lost tracks with
+  deterministic greedy IoU matching and optional constant-velocity prediction;
+  retain IDs through short occlusion (`max_age`) and report MOTA, IDF1, and
+  HOTA.
+- **Trade-off:** Crossing objects with similar appearance can swap IDs; no
+  Re-ID embeddings or global Hungarian assignment.
+- **Impact:** Reproducible CPU-only tracking with honest ID-switch reporting;
+  heavy-occlusion/crowd cases are documented failures rather than hidden.
+- **Alternatives:** Deep SORT with Re-ID weights was deferred because it needs
+  model weights and a licensed re-identification dataset.
+
+See [Project 09 — Multi-object tracking](projects/09_multi_object_tracking.md)
+and its [visual explainer](assets/diagrams/multi-object-tracking.svg).
+
+## ADR-014 — Unit-scale monocular VO with explicit scale ambiguity
+
+**Status:** Accepted.
+
+- **Decision:** Chain ORB + RANSAC essential-matrix poses at unit scale unless
+  the caller declares a metric `scale`, triangulate a capped sparse map, and
+  report similarity-aligned trajectory error alongside the fitted scale factor.
+- **Trade-off:** No bundle adjustment, IMU, or dense reconstruction; drift
+  accumulates on long paths.
+- **Impact:** Honest monocular geometry with visible scale factor and drift;
+  metric claims require declared scale or external calibration.
+- **Alternatives:** Factor-graph SLAM libraries (g2o/GTSAM) were deferred due
+  to native dependencies and lack of physical-camera calibration evidence.
+
+See [Project 10 — Visual odometry and sparse mapping](projects/10_visual_odometry_slam.md)
+and its [visual explainer](assets/diagrams/visual-odometry-flow.svg).

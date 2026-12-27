@@ -250,3 +250,62 @@ No image-processing or model benchmark has been run yet. Populate this section o
   remain untested.
 - **Next experiment:** Calibrate a physical stereo rig and compare against
   laser-tape reference distances across 0.5–5 m.
+
+## EXP-007 — Multi-object tracking on deterministic detections
+
+- **ID:** EXP-007
+- **Date:** 2026-12-28
+- **Question / objective:** Measure MOTA, IDF1, HOTA, and identity switches on a
+  synthetic detection sequence with occlusion, duplicates, and false positives.
+- **Dataset and version:** 60-frame deterministic detections (`seed=20261226`)
+  for two cars and one pedestrian produced by `scripts/evaluate_tracking.py`,
+  with ±0.5 px jitter, a 4-frame pedestrian occlusion, periodic duplicate
+  boxes, and 2 false positives. Evidence: `tracking-overlay.png`,
+  `tracking-evaluation.json`.
+- **Parameters:** `max_age=6`, `min_hits=2`, `iou_threshold=0.25`,
+  `velocity_weight=0.5`, `duplicate_iou=0.9`, evaluation IoU ≥ 0.5.
+- **Python and package versions:** Python 3.14.4, OpenCV 5.1.0, NumPy 2.5.5.
+- **Hardware / driver:** Local Windows workstation, CPU only.
+- **Runtime and memory:** 9.350 ms association time for 60 frames (≈6417 FPS
+  association-only; detector inference not included); no memory profiling.
+- **Metrics / observations:** MOTA 0.9667, IDF1 0.9832, HOTA 0.9834
+  (DetA 0.967, AssA 1.0), 0 ID switches, 176 TP / 2 FP / 4 FN over 180 GT
+  objects. Unit tests confirm crossing-induced ID swaps are reported rather
+  than hidden, and occlusion recovery preserves IDs within `max_age`.
+- **Failure modes:** IoU-only association swaps identities when similar boxes
+  cross; long absences create new IDs; camera motion without compensation
+  degrades association.
+- **Conclusion:** Deterministic association and standard MOT metrics are
+  verified on synthetic detections; an evaluated real detector remains pending.
+- **Next experiment:** Feed YOLO detections from a licensed traffic clip into
+  the same tracker and compare against manual identity annotations.
+
+## EXP-008 — Monocular visual odometry and sparse mapping
+
+- **ID:** EXP-008
+- **Date:** 2026-12-28
+- **Question / objective:** Measure similarity-aligned trajectory error,
+  reprojection error, map coverage, loop-closure detection, and runtime on a
+  synthetic 3D scene.
+- **Dataset and version:** 18 frames rendered from 600 deterministic 3D points
+  (`seed=20261226`) along a forward-and-return camera arc by
+  `scripts/evaluate_vo.py`, calibrated pinhole K (f=400 px, 480×360). Evidence:
+  `vo-map.png`, `vo-evaluation.json`.
+- **Parameters:** `scale=0.072`, `min_inliers=8`, `max_features=1200`,
+  `keyframe_stride=3`, `loop_closure_distance=1.5`, `loop_inlier_ratio=0.5`.
+- **Python and package versions:** Python 3.14.4, OpenCV 5.1.0, NumPy 2.5.5.
+- **Hardware / driver:** Local Windows workstation, CPU only.
+- **Runtime and memory:** 2132.487 ms for 18 frames; no separate memory
+  profiling.
+- **Metrics / observations:** Similarity-aligned trajectory RMSE 0.0788 with
+  fitted scale factor 0.2968 (monocular scale ambiguity explicit), mean
+  reprojection error 0.2881 px, 2173 triangulated map points, 5 loop-closure
+  pairs, 0 failed frames. Unit tests cover blank/low-texture frames, heavy
+  blur, zero-parallax degeneracy, scale proportionality, and loop checking.
+- **Failure modes:** Low texture and blur reduce inliers and produce held poses;
+  monocular scale is unobservable without a declared scale; drift accumulates
+  and loop relaxation corrects translations only.
+- **Conclusion:** Feature-based VO and sparse mapping are verified on synthetic
+  geometry; real camera calibration and bundle adjustment remain out of scope.
+- **Next experiment:** Run on a calibrated real camera sequence with ground
+  truth and evaluate loop-closure error before/after relaxation.

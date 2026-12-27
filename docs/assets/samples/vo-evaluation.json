@@ -1,0 +1,47 @@
+{
+  "seed": 20261226,
+  "frames": 18,
+  "config": {
+    "scale": 0.072,
+    "min_inliers": 8,
+    "keyframe_stride": 3,
+    "loop_closure_distance": 1.5
+  },
+  "metrics": {
+    "frames": 18,
+    "aligned_rmse": 0.0788,
+    "aligned_max_error": 0.1187,
+    "drift_end": 0.0708,
+    "scale_factor": 0.2968,
+    "mean_reprojection_error_px": 0.2881,
+    "map_points": 2173,
+    "loop_closures": 5,
+    "failed_frames": 0,
+    "processing_ms": 2132.487
+  },
+  "trajectory_length": 3.3545,
+  "loop_closure_pairs": [
+    [
+      0,
+      3
+    ],
+    [
+      3,
+      6
+    ],
+    [
+      3,
+      9
+    ],
+    [
+      3,
+      12
+    ],
+    [
+      3,
+      15
+    ]
+  ],
+  "map": "D:\\Service\\CVE1\\docs\\assets\\samples\\vo-map.png",
+  "note": "Synthetic 3D point scene and calibrated pinhole camera; trajectory RMSE is measured after similarity alignment to expose monocular scale ambiguity. No real dataset or bundle adjustment is used."
+}
