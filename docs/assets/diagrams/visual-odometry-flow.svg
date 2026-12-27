@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 400" role="img" aria-labelledby="title desc">
+  <title id="title">Monocular visual odometry, sparse map, and loop-closure pose graph</title>
+  <desc id="desc">Consecutive calibrated frames yield ORB matches, RANSAC essential matrix and relative pose, chained world poses and triangulated sparse 3D points, loop-closure edges, and similarity-aligned trajectory error.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, -apple-system, Segoe UI, sans-serif; fill: #0f172a; }
+      .title { font-size: 20px; font-weight: 700; }
+      .box { fill: #ffffff; stroke: #334155; stroke-width: 1.5; rx: 9; }
+      .step { fill: #eff6ff; stroke: #1d4ed8; }
+      .measure { fill: #dcfce7; stroke: #15803d; }
+      .gate { fill: #fef3c7; stroke: #b45309; }
+      .head { font-size: 13px; font-weight: 700; }
+      .line { font-size: 11px; fill: #334155; }
+      .edge { stroke: #334155; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <text x="28" y="36" class="title">Project 10 — Visual odometry, sparse map, and pose graph</text>
+  <text x="28" y="56" class="line">Calibrated pinhole camera; monocular translation has unit scale unless caller declares scale</text>
+
+  <rect x="28" y="90" width="170" height="88" class="box step"/>
+  <text x="40" y="112" class="head">1. Features</text>
+  <text x="40" y="132" class="line">ORB detect/compute</text>
+  <text x="40" y="150" class="line">knn ratio-test match</text>
+  <text x="40" y="168" class="line">undistort with K, D</text>
+
+  <rect x="238" y="90" width="175" height="88" class="box step"/>
+  <text x="250" y="112" class="head">2. Relative pose</text>
+  <text x="250" y="132" class="line">findEssentialMat RANSAC</text>
+  <text x="250" y="150" class="line">recoverPose (R, t)</text>
+  <text x="250" y="168" class="line">inlier + parallax gate</text>
+
+  <rect x="453" y="90" width="175" height="88" class="box step"/>
+  <text x="465" y="112" class="head">3. Chain + map</text>
+  <text x="465" y="132" class="line">world R, t poses</text>
+  <text x="465" y="150" class="line">triangulate 3D points</text>
+  <text x="465" y="168" class="line">capped sparse cloud</text>
+
+  <rect x="668" y="90" width="160" height="88" class="box measure"/>
+  <text x="680" y="112" class="head">4. Loop graph</text>
+  <text x="680" y="132" class="line">keyframe recall</text>
+  <text x="680" y="150" class="line">loop edge detection</text>
+  <text x="680" y="168" class="line">translation relaxation</text>
+
+  <rect x="868" y="90" width="164" height="88" class="box measure"/>
+  <text x="880" y="112" class="head">5. Evaluate</text>
+  <text x="880" y="132" class="line">similarity alignment</text>
+  <text x="880" y="150" class="line">RMSE / drift</text>
+  <text x="880" y="168" class="line">reprojection + FPS</text>
+
+  <rect x="28" y="236" width="1004" height="124" class="box gate"/>
+  <text x="44" y="260" class="head">Failure modes and boundaries</text>
+  <text x="44" y="284" class="line">Low texture / blur → too few matches or inliers, pose held with explicit failed flag</text>
+  <text x="44" y="306" class="line">Scale ambiguity → unit translation unless scale is declared; alignment reports estimated scale</text>
+  <text x="44" y="328" class="line">Drift → grows over long paths; loop closure reports and partially relaxes translation error</text>
+  <text x="44" y="350" class="line">No bundle adjustment, IMU, or dense reconstruction; synthetic calibration only</text>
+
+  <path d="M 198 134 L 234 134" class="edge"/>
+  <path d="M 413 134 L 449 134" class="edge"/>
+  <path d="M 628 134 L 664 134" class="edge"/>
+  <path d="M 828 134 L 864 134" class="edge"/>
+</svg>

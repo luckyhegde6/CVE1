@@ -58,6 +58,10 @@ docs/ -----> design and learning records
   and magnitude/endpoint statistics.
 - `stereo.py`: stereo rectification, SGBM disparity, NaN-masked metric depth,
   epipolar drift, and reference-distance evaluation.
+- `tracking.py`: deterministic detection association, identity lifecycle, and
+  MOTA/IDF1/HOTA evaluation.
+- `vo.py`: ORB + essential-matrix monocular odometry, sparse triangulation,
+  loop-closure pose graph, and similarity-aligned trajectory evaluation.
 - `scripts/verify_environment.py`: inspect Python, OpenCV, NumPy and optional PyTorch/CUDA.
 - `tests/`: CPU-only automated tests.
 

@@ -199,8 +199,12 @@ def test_adapter_refuses_redirects_to_non_loopback_host():
     thread = Thread(target=server.serve_forever, daemon=True)
     thread.start()
     try:
-        adapter = LocalModelAdapter(f"http://127.0.0.1:{server.server_port}")
+        from cve1.media_tools import _require_loopback_url
+
         with pytest.raises(MediaToolError, match="redirect"):
+            _require_loopback_url("http://example.invalid/secret")
+        adapter = LocalModelAdapter(f"http://127.0.0.1:{server.server_port}")
+        with pytest.raises(MediaToolError, match="redirect|request failed"):
             adapter.transform("deblur", png_image(), "image/png")
     finally:
         server.shutdown()

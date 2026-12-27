@@ -182,6 +182,11 @@ Reproduce the Project 05 stereo depth evidence with
 [Project 05](docs/projects/05_stereo_depth.md) and EXP-006 in
 [experiments](docs/experiments.md).
 
+Reproduce the Project 09 tracking evidence with
+`python scripts/evaluate_tracking.py`, and Project 10 visual odometry with
+`python scripts/evaluate_vo.py`; see EXP-007 and EXP-008 in
+[experiments](docs/experiments.md).
+
 For the local image/video tool UI, run `python -m cve1.cli local-tools` and open
 the loopback URL it prints. See [the local media tool and orchestration specs](docs/projects/03_local_media_tools.md)
 for security boundaries, tool behavior, and the external-model adapter contract.
@@ -263,6 +268,8 @@ The Wiki content is maintained as Markdown in `wiki-seed/` so it can be reviewed
 - [Document scanner and measurement calibration plan and spec](docs/projects/03_document_scanner.md)
 - [Motion analysis for traffic/video plan and spec](docs/projects/04_optical_flow.md)
 - [Stereo depth and obstacle distance plan and spec](docs/projects/05_stereo_depth.md)
+- [Multi-object tracking plan and spec](docs/projects/09_multi_object_tracking.md)
+- [Visual odometry and sparse mapping plan and spec](docs/projects/10_visual_odometry_slam.md)
 - [Official OpenCV documentation](https://docs.opencv.org/)
 - [PyTorch documentation](https://pytorch.org/docs/stable/index.html)
 - [Ultralytics documentation](https://docs.ultralytics.com/)

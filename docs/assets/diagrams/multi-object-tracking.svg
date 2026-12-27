@@ -1,1 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 230"><rect width="1000" height="230" rx="18" fill="#0b1117"/><g fill="#14232e" stroke="#75e0c1" stroke-width="2"><rect x="25" y="80" width="165" height="90" rx="12"/><rect x="220" y="80" width="165" height="90" rx="12"/><rect x="415" y="80" width="165" height="90" rx="12"/><rect x="610" y="80" width="165" height="90" rx="12"/><rect x="805" y="80" width="165" height="90" rx="12"/></g><g fill="#e8f0f6" font-family="Arial" font-size="17" text-anchor="middle"><text x="107" y="132">Observations</text><text x="302" y="132">Representation</text><text x="497" y="132">Association</text><text x="692" y="132">Optimization</text><text x="887" y="132">3D / tracks</text></g><g stroke="#8ab8ff" stroke-width="3"><path d="M190 125h25m-9 -9 10 9 -10 9" fill="none"/><path d="M385 125h25m-9 -9 10 9 -10 9" fill="none"/><path d="M580 125h25m-9 -9 10 9 -10 9" fill="none"/><path d="M775 125h25m-9 -9 10 9 -10 9" fill="none"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 400" role="img" aria-labelledby="title desc">
+  <title id="title">Detection-to-track association and identity lifecycle</title>
+  <desc id="desc">Detector boxes are deduplicated, tracks predict centres, IoU and distance gates associate detections to active or lost tracks, unmatched detections start tentative tracks, and lost tracks finish after max_age.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, -apple-system, Segoe UI, sans-serif; fill: #0f172a; }
+      .title { font-size: 20px; font-weight: 700; }
+      .box { fill: #ffffff; stroke: #334155; stroke-width: 1.5; rx: 9; }
+      .step { fill: #eff6ff; stroke: #1d4ed8; }
+      .measure { fill: #dcfce7; stroke: #15803d; }
+      .gate { fill: #fef3c7; stroke: #b45309; }
+      .head { font-size: 13px; font-weight: 700; }
+      .line { font-size: 11px; fill: #334155; }
+      .edge { stroke: #334155; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <text x="28" y="36" class="title">Project 09 — Detection association and identity lifecycle</text>
+  <text x="28" y="56" class="line">Deterministic IoU + optional velocity prediction; no appearance model or detector weights</text>
+
+  <rect x="28" y="90" width="170" height="88" class="box step"/>
+  <text x="40" y="112" class="head">1. Detections</text>
+  <text x="40" y="132" class="line">frame, bbox, score</text>
+  <text x="40" y="150" class="line">label</text>
+  <text x="40" y="168" class="line">dedup overlapping boxes</text>
+
+  <rect x="238" y="90" width="175" height="88" class="box step"/>
+  <text x="250" y="112" class="head">2. Predict</text>
+  <text x="250" y="132" class="line">active / lost tracks</text>
+  <text x="250" y="150" class="line">velocity-weighted centre</text>
+  <text x="250" y="168" class="line">IoU + distance gate</text>
+
+  <rect x="453" y="90" width="175" height="88" class="box step"/>
+  <text x="465" y="112" class="head">3. Associate</text>
+  <text x="465" y="132" class="line">greedy ascending cost</text>
+  <text x="465" y="150" class="line">recover lost IDs</text>
+  <text x="465" y="168" class="line">start tentative tracks</text>
+
+  <rect x="668" y="90" width="160" height="88" class="box measure"/>
+  <text x="680" y="112" class="head">4. Lifecycle</text>
+  <text x="680" y="132" class="line">active → lost</text>
+  <text x="680" y="150" class="line">misses &gt; max_age</text>
+  <text x="680" y="168" class="line">→ finished</text>
+
+  <rect x="868" y="90" width="164" height="88" class="box measure"/>
+  <text x="880" y="112" class="head">5. Evaluate</text>
+  <text x="880" y="132" class="line">MOTA / IDF1</text>
+  <text x="880" y="150" class="line">HOTA / IDSW</text>
+  <text x="880" y="168" class="line">trajectories + FPS</text>
+
+  <rect x="28" y="236" width="1004" height="124" class="box gate"/>
+  <text x="44" y="260" class="head">Failure modes and boundaries</text>
+  <text x="44" y="284" class="line">Crossings / occlusion → IoU ambiguity or lost tracks; recover ID within max_age, otherwise start a new ID</text>
+  <text x="44" y="306" class="line">Duplicate detections → suppressed before association; camera motion → global shift needs compensation</text>
+  <text x="44" y="328" class="line">Confirmed tracks require min_hits; trajectories and overlays are derived artifacts only</text>
+  <text x="44" y="350" class="line">Detector boxes are caller-supplied; no claim about real detector accuracy is made</text>
+
+  <path d="M 198 134 L 234 134" class="edge"/>
+  <path d="M 413 134 L 449 134" class="edge"/>
+  <path d="M 628 134 L 664 134" class="edge"/>
+  <path d="M 828 134 L 864 134" class="edge"/>
+</svg>
