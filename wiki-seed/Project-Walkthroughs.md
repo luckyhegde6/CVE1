@@ -191,6 +191,24 @@ error with explicit monocular scale ambiguity.
 [Visual explainer](../site/visual-explainers/slam-3d-reconstruction.html) ·
 [Pages walkthrough](../site/project-walkthroughs.html#project-10)
 
+## Real public-dataset samples (OpenCV, BSD)
+
+In addition to deterministic synthetic fixtures, we smoke-tested real images
+from [OpenCV sample data](https://github.com/opencv/opencv/tree/4.x/samples/data)
+(BSD-3-Clause, small individual files; no dataset mirror). Provenance:
+[SOURCES.md](../docs/assets/samples/real/SOURCES.md). Record:
+[real-sample-test-run.json](../docs/assets/samples/real/real-sample-test-run.json) (5/5 ok).
+
+- **Smarties (real objects)** ? inspection overlay: `python scripts/run_real_sample_tests.py`
+- **left01.jpg (real checkerboard)** ? 9x6 corners detected
+- **basketball1/2 (real frames)** ? dense optical flow magnitude
+- **aloeL/R (real stereo pair)** ? disparity map
+- **sudoku.png (real image)** ? grayscale equalization
+
+![Smarties inspection](../site/assets/samples/real/smarties-inspected.png)
+![Basketball flow](../site/assets/samples/real/basketball-flow-mag.png)
+![Aloe disparity](../site/assets/samples/real/aloe-disparity.png)
+
 ## Real-browser checks
 
 [Playwright](https://playwright.dev) verifies the rendered walkthrough page,

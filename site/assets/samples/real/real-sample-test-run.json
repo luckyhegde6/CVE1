@@ -1,0 +1,71 @@
+{
+  "suite": "CVE1 real public-sample smoke tests",
+  "sources": "OpenCV samples/data (BSD-3-Clause) - see docs/assets/samples/real/SOURCES.md",
+  "passed": 5,
+  "total": 5,
+  "status": "ok",
+  "results": [
+    {
+      "id": "real-smarties-inspect",
+      "source": "OpenCV samples/data/smarties.png",
+      "project": "02-inspection",
+      "ok": true,
+      "object_count": 7,
+      "shape_counts": {
+        "circle": 5,
+        "unknown": 1,
+        "rectangle": 1
+      },
+      "output": "outputs/real-samples/smarties-inspected.png",
+      "runtime_ms": 47.813
+    },
+    {
+      "id": "real-left01-corners",
+      "source": "OpenCV samples/data/left01.jpg",
+      "project": "03-calibration",
+      "ok": true,
+      "corners_detected": 54,
+      "pattern_size": [
+        9,
+        6
+      ],
+      "output": "outputs/real-samples/left01-corners.png",
+      "runtime_ms": 39.316
+    },
+    {
+      "id": "real-basketball-flow",
+      "source": "OpenCV samples/data/basketball1.png + basketball2.png",
+      "project": "04-motion",
+      "ok": true,
+      "tracked_points": 156,
+      "mean_flow_magnitude": 1.5542,
+      "max_flow_magnitude": 24.9998,
+      "output": "outputs/real-samples/basketball-flow-mag.png",
+      "runtime_ms": 300.144
+    },
+    {
+      "id": "real-aloe-stereo",
+      "source": "OpenCV samples/data/aloeL.jpg + aloeR.jpg",
+      "project": "05-stereo",
+      "ok": true,
+      "valid_disparity_fraction": 0.7491,
+      "median_disparity": 31.0,
+      "output": "outputs/real-samples/aloe-disparity.png",
+      "runtime_ms": 527.827
+    },
+    {
+      "id": "real-sudoku-enhance",
+      "source": "OpenCV samples/data/sudoku.png",
+      "project": "01-enhancement",
+      "ok": true,
+      "input_shape": [
+        563,
+        558
+      ],
+      "input_mean": 102.3835,
+      "output_mean": 128.6559,
+      "output": "outputs/real-samples/sudoku-gray-eq.png",
+      "runtime_ms": 87.666
+    }
+  ]
+}

@@ -16,5 +16,9 @@ def test_metrics_match_ignores_timing_and_paths():
 
 def test_site_samples_are_synced_with_committed_evidence():
     copied = sync_samples()
-    assert len(copied) == len(SAMPLE_FILES)
+    assert len(copied) >= len(SAMPLE_FILES)
+    copied_names = {path.name for path in copied}
+    assert set(SAMPLE_FILES).issubset(copied_names)
     assert all(path.is_file() and path.stat().st_size > 0 for path in copied)
+    # Real public-dataset samples (small OpenCV BSD files) should also sync.
+    assert "SOURCES.md" in copied_names

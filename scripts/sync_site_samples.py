@@ -50,6 +50,17 @@ def sync_samples() -> list[Path]:
         if target.stat().st_size != source.stat().st_size:
             raise OSError(f"Sample copy size mismatch: {target}")
         copied.append(target)
+    # Small real public-dataset samples (OpenCV BSD) with provenance in real/SOURCES.md
+    real_src = SOURCE / "real"
+    real_dst = DESTINATION / "real"
+    if real_src.is_dir():
+        real_dst.mkdir(parents=True, exist_ok=True)
+        for source in sorted(real_src.iterdir()):
+            if not source.is_file():
+                continue
+            target = real_dst / source.name
+            shutil.copyfile(source, target)
+            copied.append(target)
     return copied
 
 

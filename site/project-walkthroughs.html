@@ -113,6 +113,24 @@ python -m cve1.cli inspect docs/assets/samples/part-inspection-input.png --outpu
 </section>
 
 <section class="panel" id="browser-qa">
+<h2>Real public-dataset samples (OpenCV, BSD)</h2>
+<p>In addition to deterministic synthetic fixtures, we smoke-tested real images from the <a href="https://github.com/opencv/opencv/tree/4.x/samples/data">OpenCV sample data</a> (BSD-3-Clause). These are small individual files (not a dataset mirror); provenance is recorded in <a href="assets/samples/real/SOURCES.md">SOURCES.md</a>. Test record: <a href="assets/samples/real/real-sample-test-run.json">real-sample-test-run.json</a> (5/5 ok).</p>
+<div class="samples">
+<figure><img src="assets/samples/real/smarties.png" alt="Real OpenCV smarties sample image"><figcaption>smarties.png (real objects) ? inspected</figcaption></figure>
+<figure><img src="assets/samples/real/smarties-inspected.png" alt="Smarties inspection output"><figcaption>Inspection output (real image)</figcaption></figure>
+<figure><img src="assets/samples/real/left01.jpg" alt="Real OpenCV checkerboard calibration image"><figcaption>left01.jpg (real checkerboard)</figcaption></figure>
+<figure><img src="assets/samples/real/left01-corners.png" alt="Detected checkerboard corners"><figcaption>Detected 9x6 corners</figcaption></figure>
+</div>
+<div class="samples">
+<figure><img src="assets/samples/real/basketball1.png" alt="Real basketball frame 1"><figcaption>basketball1.png (real frame)</figcaption></figure>
+<figure><img src="assets/samples/real/basketball-flow-mag.png" alt="Optical flow magnitude on basketball frames"><figcaption>Dense flow magnitude (basketball1?2)</figcaption></figure>
+<figure><img src="assets/samples/real/aloeL.jpg" alt="Real Aloe stereo left image"><figcaption>aloeL.jpg (real stereo)</figcaption></figure>
+<figure><img src="assets/samples/real/aloe-disparity.png" alt="Aloe stereo disparity"><figcaption>Stereo disparity (Aloe L/R)</figcaption></figure>
+</div>
+<p class="muted">Command: <code>python scripts/run_real_sample_tests.py</code>. Covers real-image inspection (smarties), checkerboard corner detection (left01), optical flow (basketball pair), stereo disparity (Aloe pair), and grayscale enhancement (sudoku).</p>
+</div>
+
+<div class="panel">
 <h2>Real-browser checks</h2>
 <p>Playwright drives the actual Pages walkthrough, the OpenCV.js image playground (uploading <code>low-light-synthetic.png</code> and running operations), and the loopback-only local media tool UI. Screenshots and pass/fail results are recorded in <a href="assets/screenshots/browser-test-report.json">browser-test-report.json</a>.</p>
 <figure><img class="diagram" src="assets/screenshots/playground-walkthrough.png" alt="OpenCV.js playground browser screenshot"><figcaption>OpenCV.js playground with a real uploaded sample and computed output</figcaption></figure>
