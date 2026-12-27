@@ -1,0 +1,27 @@
+{
+  "seed": 20261226,
+  "frames": 60,
+  "config": {
+    "max_age": 6,
+    "min_hits": 2,
+    "iou_threshold": 0.25,
+    "velocity_weight": 0.5,
+    "duplicate_iou": 0.9
+  },
+  "metrics": {
+    "mota": 0.9667,
+    "idf1": 0.9832,
+    "hota": 0.9834,
+    "deta": 0.967,
+    "assa": 1.0,
+    "idsw": 0,
+    "tp": 176,
+    "fp": 2,
+    "fn": 4,
+    "gt_objects": 180
+  },
+  "runtime_ms": 9.35,
+  "processing_fps": 6417.39,
+  "overlay": "D:\\Service\\CVE1\\docs\\assets\\samples\\tracking-overlay.png",
+  "note": "Deterministic synthetic detections with jitter, occlusion, duplicates, and two false positives; no detector model is evaluated."
+}

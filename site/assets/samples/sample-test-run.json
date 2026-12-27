@@ -1,0 +1,156 @@
+{
+  "suite": "CVE1 project sample tests",
+  "passed": 11,
+  "total": 11,
+  "status": "ok",
+  "results": [
+    {
+      "argv": [
+        "scripts/generate_low_light_sample.py",
+        "--output",
+        "D:\\Service\\CVE1\\outputs\\sample-tests\\low-light-synthetic.png"
+      ],
+      "exit_code": 0,
+      "stdout": "Wrote D:\\Service\\CVE1\\outputs\\sample-tests\\low-light-synthetic.png (320x240, seed=20261226)",
+      "stderr": "",
+      "duration_ms": 5170.86,
+      "id": "P01-generate-fixture"
+    },
+    {
+      "argv": [
+        "scripts/evaluate_enhancement.py",
+        "--output-dir",
+        "D:\\Service\\CVE1\\outputs\\sample-tests\\01-enhancement"
+      ],
+      "exit_code": 0,
+      "stdout": "original: mean=40.872 range=43.0 noise_std=3.489 clipped=0.0% runtime=0.04ms\nglobal: mean=130.383 range=228.0 noise_std=17.634 clipped=0.138% runtime=2.46ms\nclahe: mean=60.012 range=76.0 noise_std=8.688 clipped=0.0% runtime=2.927ms\nWrote outputs\\sample-tests\\01-enhancement\\low-light-histograms.svg",
+      "stderr": "",
+      "duration_ms": 3317.86,
+      "id": "01-enhancement",
+      "metrics_match_reference": true
+    },
+    {
+      "argv": [
+        "scripts/evaluate_inspection.py",
+        "--output-dir",
+        "D:\\Service\\CVE1\\outputs\\sample-tests\\02-inspection"
+      ],
+      "exit_code": 0,
+      "stdout": "count=4 expected=4 accuracy=1.0 precision=1.0 recall=1.0 runtime=208.099ms",
+      "stderr": "",
+      "duration_ms": 1464.68,
+      "id": "02-inspection",
+      "metrics_match_reference": true
+    },
+    {
+      "argv": [
+        "scripts/evaluate_calibration.py",
+        "--output-dir",
+        "D:\\Service\\CVE1\\outputs\\sample-tests\\03-calibration"
+      ],
+      "exit_code": 0,
+      "stdout": "views=6 reprojection_error=0.1421px measured_length=9.975cm error=0.25%",
+      "stderr": "",
+      "duration_ms": 1876.19,
+      "id": "03-calibration",
+      "metrics_match_reference": true
+    },
+    {
+      "argv": [
+        "scripts/evaluate_motion.py",
+        "--output-dir",
+        "D:\\Service\\CVE1\\outputs\\sample-tests\\04-motion"
+      ],
+      "exit_code": 0,
+      "stdout": "pairs=5 median_error=0.0px stability_std=0.0px mean_fps=11.76",
+      "stderr": "",
+      "duration_ms": 2034.03,
+      "id": "04-motion",
+      "metrics_match_reference": true
+    },
+    {
+      "argv": [
+        "scripts/evaluate_stereo.py",
+        "--output-dir",
+        "D:\\Service\\CVE1\\outputs\\sample-tests\\05-stereo"
+      ],
+      "exit_code": 0,
+      "stdout": "invalid=25.327% full_rel_error=22.089% interior_rel_error=2.528% runtime=1531.41ms",
+      "stderr": "",
+      "duration_ms": 2783.88,
+      "id": "05-stereo",
+      "metrics_match_reference": true
+    },
+    {
+      "argv": [
+        "scripts/evaluate_tracking.py",
+        "--output-dir",
+        "D:\\Service\\CVE1\\outputs\\sample-tests\\09-tracking"
+      ],
+      "exit_code": 0,
+      "stdout": "MOTA=0.9667 IDF1=0.9832 HOTA=0.9834 IDSW=0 FP=2 FN=4 FPS=4683.48",
+      "stderr": "",
+      "duration_ms": 1499.45,
+      "id": "09-tracking",
+      "metrics_match_reference": true
+    },
+    {
+      "argv": [
+        "scripts/evaluate_vo.py",
+        "--output-dir",
+        "D:\\Service\\CVE1\\outputs\\sample-tests\\10-vo"
+      ],
+      "exit_code": 0,
+      "stdout": "frames=18 aligned_rmse=0.0788 scale_factor=0.2968 reproj=0.2881px map_points=2173 loops=5 failed=0 runtime=2236.528ms",
+      "stderr": "",
+      "duration_ms": 3927.54,
+      "id": "10-vo",
+      "metrics_match_reference": true
+    },
+    {
+      "argv": [
+        "-m",
+        "cve1.cli",
+        "info",
+        "docs/assets/samples/low-light-synthetic.png"
+      ],
+      "exit_code": 0,
+      "stdout": "width: 320\nheight: 240\nchannels: 3\ndtype: uint8\nshape: (240, 320, 3)",
+      "stderr": "",
+      "duration_ms": 3159.18,
+      "id": "CLI-info"
+    },
+    {
+      "argv": [
+        "-m",
+        "cve1.cli",
+        "gray",
+        "docs/assets/samples/low-light-synthetic.png",
+        "--output",
+        "outputs/sample-tests/cli-gray.png"
+      ],
+      "exit_code": 0,
+      "stdout": "Saved processed image: outputs\\sample-tests\\cli-gray.png",
+      "stderr": "",
+      "duration_ms": 1228.09,
+      "id": "CLI-gray"
+    },
+    {
+      "argv": [
+        "-m",
+        "cve1.cli",
+        "inspect",
+        "docs/assets/samples/part-inspection-input.png",
+        "--output",
+        "outputs/sample-tests/cli-inspect.png",
+        "--exclude-border"
+      ],
+      "exit_code": 0,
+      "stdout": "Detected 4 parts -> outputs\\sample-tests\\cli-inspect.png",
+      "stderr": "",
+      "duration_ms": 1134.8,
+      "id": "CLI-inspect"
+    }
+  ],
+  "note": "Deterministic metric values compared to committed evidence; timings and output paths are recorded but excluded from matching."
+}

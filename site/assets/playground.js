@@ -45,6 +45,40 @@
     const nonzero=bins.reduce((a,b)=>a+(b>0?1:0),0),total=bins.reduce((a,b)=>a+b,0);
     $("histogram-summary").textContent=`256 intensity bins · ${nonzero} occupied bins · ${total.toLocaleString()} pixels · peak bin ${bins.indexOf(max)}`;
   }
+  function claheFallback(gray,clipLimit,grid){
+    // Deterministic local CLAHE for OpenCV.js builds that omit cv.createCLAHE.
+    const h=gray.rows,w=gray.cols,src=gray.data,step=gray.step||w;
+    const tilesX=Math.max(1,Math.round(grid)),tilesY=Math.max(1,Math.round(grid));
+    const tileW=Math.ceil(w/tilesX),tileH=Math.ceil(h/tilesY);
+    const maps=[];
+    for(let ty=0;ty<tilesY;ty++){
+      for(let tx=0;tx<tilesX;tx++){
+        const x0=tx*tileW,y0=ty*tileH,x1=Math.min(w,x0+tileW),y1=Math.min(h,y0+tileH);
+        const hist=new Uint32Array(256);let count=0;
+        for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){hist[src[y*step+x]]++;count++;}
+        const limit=Math.max(1,Math.round(clipLimit*count/256));
+        let excess=0;
+        for(let b=0;b<256;b++){if(hist[b]>limit){excess+=hist[b]-limit;hist[b]=limit;}}
+        const bonus=excess/256,cdf=new Float64Array(256);let running=0;
+        for(let b=0;b<256;b++){running+=hist[b]+bonus;cdf[b]=Math.min(255,Math.round(255*running/Math.max(1,count)));}
+        maps.push(cdf);
+      }
+    }
+    const dst=new Uint8Array(h*w);
+    for(let y=0;y<h;y++){
+      const gy=Math.min(tilesY-1,Math.floor(y/tileH)),fy=(y-gy*tileH)/tileH;
+      for(let x=0;x<w;x++){
+        const gx=Math.min(tilesX-1,Math.floor(x/tileW)),fx=(x-gx*tileW)/tileW;
+        const i00=gy*tilesX+gx,i10=gy*tilesX+Math.min(tilesX-1,gx+1);
+        const i01=Math.min(tilesY-1,gy+1)*tilesX+gx,i11=Math.min(tilesY-1,gy+1)*tilesX+Math.min(tilesX-1,gx+1);
+        const value=src[y*step+x];
+        const top=maps[i00][value]*(1-fx)+maps[i10][value]*fx;
+        const bottom=maps[i01][value]*(1-fx)+maps[i11][value]*fx;
+        dst[y*w+x]=Math.round(top*(1-fy)+bottom*fy);
+      }
+    }
+    const out=new cv.Mat(h,w,cv.CV_8UC1);out.data.set(dst);return out;
+  }
   function process(){
     if(!ready||!source)return;
     let out=null,gray=null;
@@ -55,7 +89,10 @@
       else{
         gray=new cv.Mat();cv.cvtColor(source,gray,cv.COLOR_RGBA2GRAY);
         if(op==="hist-eq"){out=new cv.Mat();cv.equalizeHist(gray,out);}
-        else if(op==="clahe"){out=new cv.Mat();const clahe=cv.createCLAHE(2.0,new cv.Size(8,8));clahe.apply(gray,out);clahe.delete();}
+        else if(op==="clahe"){
+          if(typeof cv.createCLAHE==="function"){out=new cv.Mat();const clahe=cv.createCLAHE(2.0,new cv.Size(8,8));clahe.apply(gray,out);clahe.delete();}
+          else{out=claheFallback(gray,2.0,8);}
+        }
         else if(op==="gaussian"){out=new cv.Mat();const k=odd(p);cv.GaussianBlur(gray,out,new cv.Size(k,k),0,0,cv.BORDER_DEFAULT);}
         else if(op==="median"){out=new cv.Mat();cv.medianBlur(gray,out,odd(p));}
         else if(op==="threshold"){out=new cv.Mat();cv.threshold(gray,out,p,255,cv.THRESH_BINARY);}

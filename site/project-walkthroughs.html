@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Verified project walkthroughs with runnable samples, measured results, and browser screenshots for every CVE1 computer vision project.">
+<title>Verified Project Walkthroughs · CVExp1</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/lesson.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="./">CV<span>Exp1</span></a><nav><a href="roadmap.html">Roadmap</a><a href="labs.html">Labs</a><a href="project-walkthroughs.html">Walkthroughs</a><a href="visual-explainers/">Visual explainers</a><a href="visual-explainers/image-processing-playground.html">Image playground</a><a href="journal.html">Experiment journal</a><a href="https://github.com/luckyhegde6/CVE1/wiki">Wiki</a></nav></header>
+<main class="lesson">
+<p class="eyebrow">VERIFIED WALKTHROUGHS · SAMPLES + BROWSER EVIDENCE</p>
+<h1>Project walkthroughs</h1>
+<p class="lead">Every implemented project has a deterministic sample file, a runnable command, recorded metrics, and a Playwright browser check. Open the sample files, run the commands, and compare your output with the verified screenshots below.</p>
+<section class="panel">
+<h2>How to reproduce</h2>
+<figure class="figure"><img src="assets/diagrams/project-walkthrough-verification.svg" alt="Flow diagram showing samples, test runner, static site, Playwright browser checks, and published walkthrough evidence"><figcaption>Verification flow: committed samples ? sample test record ? real browser Playwright checks ? screenshots/report ? wiki and Pages walkthroughs.</figcaption></figure>
+<ol>
+<li>Activate the project virtual environment and run <code>python scripts/sync_site_samples.py</code> to place the committed samples in <code>site/assets/samples/</code>.</li>
+<li>Run the full sample suite with <code>python scripts/run_sample_tests.py</code>. It checks 11 commands and compares deterministic metrics against committed evidence; see <a href="assets/samples/sample-test-run.json">sample-test-run.json</a>.</li>
+<li>Run the Playwright browser walkthrough against a local copy of this site: <code>python -m http.server 8766 --directory site</code>, then <code>playwright-cli run-code --filename=scripts/playwright_walkthrough.js</code>.</li>
+<li>Inspect the browser report at <a href="assets/screenshots/browser-test-report.json">browser-test-report.json</a> and the screenshots linked in each project section.</li>
+</ol>
+<p class="muted">All evidence uses self-authored deterministic synthetic fixtures. No external datasets or model weights are downloaded. Browser screenshots are taken from the real rendered Pages layout, not generated mockups.</p>
+</section>
+
+<section class="panel" id="project-01">
+<h2>Project 01 — Low-light image enhancement</h2>
+<p><strong>Goal:</strong> compare global histogram equalization with CLAHE on the CIE LAB luminance channel while preserving chroma. The low-light sample contains a dim illumination gradient, textured patches, thin stripes, a label-like target, a flat dark ROI, and sensor-like Gaussian noise.</p>
+<p><strong>Sample:</strong> <a href="assets/samples/low-light-synthetic.png">low-light-synthetic.png</a> (320×240, seed 20261226) · <a href="assets/samples/low-light-evaluation.json">measured JSON</a> · <a href="https://github.com/luckyhegde6/CVE1/blob/main/docs/projects/01_low_light_image_enhancement.md">full project guide</a></p>
+<pre><code>python scripts/generate_low_light_sample.py
+python scripts/evaluate_enhancement.py
+python scripts/enhance_image.py --input docs/assets/samples/low-light-synthetic.png --output outputs/low-light-clahe.png --method clahe</code></pre>
+<p><strong>Measured (EXP-001):</strong> original mean L 40.872, p95−p05 43.0, flat noise 3.489; global HE expands range to 228.0 but amplifies noise 5.054× and clips 0.138%; CLAHE (2.0, 8×8) reaches range 76.0 with 2.490× noise and 0% clipping. Increasing <code>clip_limit</code> from 1.0 to 4.0 raises flat noise from ~5.8 to ~13.4.</p>
+<div class="samples"><figure><img src="assets/samples/low-light-synthetic.png" alt="Synthetic low-light input"><figcaption>Before — dim compressed luminance with flat dark noise patch</figcaption></figure><figure><img src="assets/samples/low-light-global.png" alt="Global histogram equalization result"><figcaption>Global HE — strong over-enhancement and noise amplification</figcaption></figure><figure><img src="assets/samples/low-light-clahe.png" alt="CLAHE result"><figcaption>CLAHE (2.0, 8×8) — local contrast with lower noise gain</figcaption></figure></div>
+<figure><img class="diagram" src="assets/samples/low-light-histograms.svg" alt="Luminance histograms for original, global HE, and CLAHE"><figcaption>Luminance histogram comparison (source SVG)</figcaption></figure>
+<figure><img class="diagram" src="assets/screenshots/project-01-walkthrough.png" alt="Playwright screenshot of the Project 01 walkthrough"><figcaption>Verified Pages walkthrough screenshot (Playwright)</figcaption></figure>
+<p><strong>Watch for:</strong> sensor noise amplification, harsh global remapping, and tile-boundary artifacts. Inspect the flat dark ROI before trusting any enhanced frame.</p>
+<div class="navlinks"><a href="visual-explainers/histogram-equalization-clahe.html">Visual explainer →</a><a href="visual-explainers/image-processing-playground.html">Try OpenCV.js playground →</a><a href="https://github.com/luckyhegde6/CVE1/wiki/Project-Walkthroughs">Wiki walkthrough</a></div>
+</section>
+
+<section class="panel" id="project-02">
+<h2>Project 02 — Industrial part counting and shape inspection</h2>
+<p><strong>Goal:</strong> threshold high-contrast parts, fill external contours so holes do not inflate the count, label 8-connected components, classify shapes, and annotate a copy of the input.</p>
+<p><strong>Sample:</strong> <a href="assets/samples/part-inspection-input.png">part-inspection-input.png</a> (360×240, 5 parts + 30 salt speckles) · <a href="assets/samples/part-inspection-evaluation.json">measured JSON</a> · <a href="https://github.com/luckyhegde6/CVE1/blob/main/docs/projects/02_part_inspection.md">full project guide</a></p>
+<pre><code>python scripts/evaluate_inspection.py
+python -m cve1.cli inspect docs/assets/samples/part-inspection-input.png --output outputs/inspect.png --exclude-border</code></pre>
+<p><strong>Measured (EXP-002):</strong> 4/4 expected parts (border plate excluded by config), count accuracy 1.0, instance precision/recall/F1 1.0, 17.184 ms. A washer with a central hole is counted once; touching parts merge into one component rather than being guessed apart.</p>
+<div class="samples"><figure><img src="assets/samples/part-inspection-input.png" alt="Synthetic part scene"><figcaption>Before — circle, square, rectangle, washer, border plate, and speckles</figcaption></figure><figure><img src="assets/samples/part-inspection-annotated.png" alt="Annotated part boxes"><figcaption>After — bounding boxes, IDs, shape labels, and centroids</figcaption></figure></div>
+<figure><img class="diagram" src="assets/screenshots/project-02-walkthrough.png" alt="Playwright screenshot of the Project 02 walkthrough"><figcaption>Verified Pages walkthrough screenshot (Playwright)</figcaption></figure>
+<p><strong>Watch for:</strong> touching components, border contact, noise larger than the morphological kernel, and real-camera illumination changes.</p>
+<div class="navlinks"><a href="visual-explainers/contours-connected-components.html">Visual explainer →</a><a href="https://github.com/luckyhegde6/CVE1/wiki/Project-Walkthroughs">Wiki walkthrough</a></div>
+</section>
+
+<section class="panel" id="project-03">
+<h2>Project 03 — Document scanner and measurement calibration</h2>
+<p><strong>Goal:</strong> detect and refine checkerboard corners, calibrate camera intrinsics/distortion, undistort, rectify a perspective document, and measure a known segment in caller-declared units.</p>
+<p><strong>Sample:</strong> <a href="assets/samples/checkerboard-view.png">checkerboard-view.png</a> · <a href="assets/samples/document-perspective.png">document-perspective.png</a> · <a href="assets/samples/calibration-evaluation.json">measured JSON</a> · <a href="https://github.com/luckyhegde6/CVE1/blob/main/docs/projects/03_document_scanner.md">full project guide</a></p>
+<pre><code>python scripts/evaluate_calibration.py</code></pre>
+<p><strong>Measured (EXP-003):</strong> 6-view RMS reprojection error 0.1421 px (per-view 0.0634–0.2409 px); rectified 10.0 cm segment measured 9.975 cm (0.25% error). Intrinsics are invariant to object-unit scale while extrinsics and reported distances scale linearly with <code>square_size</code>.</p>
+<div class="samples"><figure><img src="assets/samples/checkerboard-view.png" alt="Checkerboard view"><figcaption>Calibration view (9×6 inner corners)</figcaption></figure><figure><img src="assets/samples/document-perspective.png" alt="Perspective document"><figcaption>Before — perspective document with marked segment</figcaption></figure><figure><img src="assets/samples/document-rectified.png" alt="Rectified document"><figcaption>After — front-parallel rectified document</figcaption></figure></div>
+<figure><img class="diagram" src="assets/screenshots/project-03-walkthrough.png" alt="Playwright screenshot of the Project 03 walkthrough"><figcaption>Verified Pages walkthrough screenshot (Playwright)</figcaption></figure>
+<p><strong>Watch for:</strong> fewer than 3 usable views, heavy blur, wrong square-size units, and degenerate or concave document quadrants.</p>
+<div class="navlinks"><a href="visual-explainers/camera-calibration-distortion.html">Visual explainer →</a><a href="https://github.com/luckyhegde6/CVE1/wiki/Project-Walkthroughs">Wiki walkthrough</a></div>
+</section>
+
+<section class="panel" id="project-04">
+<h2>Project 04 — Optical flow for traffic/video</h2>
+<p><strong>Goal:</strong> estimate sparse Lucas–Kanade tracks and dense Farneback flow within a roadway ROI, draw vector overlays, and report endpoint error proxies and processing FPS.</p>
+<p><strong>Sample:</strong> <a href="assets/samples/motion-frame.png">motion-frame.png</a> · <a href="assets/samples/motion-vector-overlay.png">motion-vector-overlay.png</a> · <a href="assets/samples/motion-evaluation.json">measured JSON</a> · <a href="https://github.com/luckyhegde6/CVE1/blob/main/docs/projects/04_optical_flow.md">full project guide</a></p>
+<pre><code>python scripts/evaluate_motion.py</code></pre>
+<p><strong>Measured (EXP-005):</strong> 117–118 active corners over 5 pairs with known (0, 8) px shift, median endpoint error 0.0 px, magnitude stability std 0.0 px, dense mean ≈(−0.003, 7.940) px, mean 88.785 ms/pair (11.51 FPS CPU).</p>
+<div class="samples"><figure><img src="assets/samples/motion-frame.png" alt="Traffic-style frame"><figcaption>Before — synthetic traffic frame pair</figcaption></figure><figure><img src="assets/samples/motion-vector-overlay.png" alt="Flow vector overlay"><figcaption>After — sparse green and dense amber flow vectors</figcaption></figure></div>
+<figure><img class="diagram" src="assets/screenshots/project-04-walkthrough.png" alt="Playwright screenshot of the Project 04 walkthrough"><figcaption>Verified Pages walkthrough screenshot (Playwright)</figcaption></figure>
+<p><strong>Watch for:</strong> lost tracks on low-texture or blurred regions, large displacements beyond the pyramid search range, and camera motion that dominates local object motion.</p>
+<div class="navlinks"><a href="visual-explainers/optical-flow-motion-estimation.html">Visual explainer →</a><a href="https://github.com/luckyhegde6/CVE1/wiki/Project-Walkthroughs">Wiki walkthrough</a></div>
+</section>
+
+<section class="panel" id="project-05">
+<h2>Project 05 — Stereo depth and obstacle distance</h2>
+<p><strong>Goal:</strong> rectify a calibrated stereo pair, compute StereoSGBM disparity, convert to metric depth with declared baseline/focal length, and leave invalid disparity as NaN rather than inventing distances.</p>
+<p><strong>Sample:</strong> <a href="assets/samples/stereo-left.png">stereo-left.png</a> · <a href="assets/samples/stereo-right.png">stereo-right.png</a> · <a href="assets/samples/stereo-evaluation.json">measured JSON</a> · <a href="https://github.com/luckyhegde6/CVE1/blob/main/docs/projects/05_stereo_depth.md">full project guide</a></p>
+<pre><code>python scripts/evaluate_stereo.py</code></pre>
+<p><strong>Measured (EXP-006):</strong> obstacle at 1.26 m (40 px disparity, 0.12 m baseline, 420 px focal): interior relative error 2.528% (median absolute error 0.0 m), full obstacle ROI including the disparity-jump band 22.089%, 25.327% invalid disparity marked NaN, epipolar drift 0.0 px, 177.722 ms.</p>
+<div class="samples"><figure><img src="assets/samples/stereo-left.png" alt="Rectified left stereo view"><figcaption>Left rectified view</figcaption></figure><figure><img src="assets/samples/stereo-right.png" alt="Rectified right stereo view"><figcaption>Right rectified view</figcaption></figure><figure><img src="assets/samples/stereo-depth.png" alt="Depth visualization"><figcaption>After — depth map with invalid regions left empty</figcaption></figure></div>
+<figure><img class="diagram" src="assets/screenshots/project-05-walkthrough.png" alt="Playwright screenshot of the Project 05 walkthrough"><figcaption>Verified Pages walkthrough screenshot (Playwright)</figcaption></figure>
+<p><strong>Watch for:</strong> textureless or saturated patches, ambiguity at disparity discontinuities, and wrong baseline or square-unit metadata.</p>
+<div class="navlinks"><a href="visual-explainers/stereo-vision-depth-estimation.html">Visual explainer →</a><a href="https://github.com/luckyhegde6/CVE1/wiki/Project-Walkthroughs">Wiki walkthrough</a></div>
+</section>
+
+<section class="panel" id="project-09">
+<h2>Project 09 — Multi-object tracking</h2>
+<p><strong>Goal:</strong> associate caller-supplied detections into persistent IDs with active/lost/finished lifecycle, lost-track recovery, trajectory overlays, and MOTA/IDF1/HOTA evaluation.</p>
+<p><strong>Sample:</strong> <a href="assets/samples/tracking-overlay.png">tracking-overlay.png</a> · <a href="assets/samples/tracking-evaluation.json">measured JSON</a> · <a href="https://github.com/luckyhegde6/CVE1/blob/main/docs/projects/09_multi_object_tracking.md">full project guide</a></p>
+<pre><code>python scripts/evaluate_tracking.py</code></pre>
+<p><strong>Measured (EXP-007):</strong> 60 frames, 3 objects with jitter, 4-frame pedestrian occlusion, duplicate boxes, and 2 false positives: MOTA 0.9667, IDF1 0.9832, HOTA 0.9834, 0 ID switches, 9.350 ms association time (≈6417 FPS association-only, excluding any detector).</p>
+<figure><img src="assets/samples/tracking-overlay.png" alt="Tracking trajectories"><figcaption>Boxes, identity labels, and trajectory polylines</figcaption></figure>
+<figure><img class="diagram" src="assets/screenshots/project-09-walkthrough.png" alt="Playwright screenshot of the Project 09 walkthrough"><figcaption>Verified Pages walkthrough screenshot (Playwright)</figcaption></figure>
+<p><strong>Watch for:</strong> crossing-induced identity swaps, long occlusions beyond <code>max_age</code>, and camera motion that shifts all boxes together.</p>
+<div class="navlinks"><a href="visual-explainers/multi-object-tracking.html">Visual explainer →</a><a href="https://github.com/luckyhegde6/CVE1/wiki/Project-Walkthroughs">Wiki walkthrough</a></div>
+</section>
+
+<section class="panel" id="project-10">
+<h2>Project 10 — Visual odometry and sparse mapping</h2>
+<p><strong>Goal:</strong> chain ORB + RANSAC essential-matrix poses from a monocular sequence, triangulate a capped sparse 3D map, detect loop closures, and report similarity-aligned trajectory error.</p>
+<p><strong>Sample:</strong> <a href="assets/samples/vo-map.png">vo-map.png</a> · <a href="assets/samples/vo-evaluation.json">measured JSON</a> · <a href="https://github.com/luckyhegde6/CVE1/blob/main/docs/projects/10_visual_odometry_slam.md">full project guide</a></p>
+<pre><code>python scripts/evaluate_vo.py</code></pre>
+<p><strong>Measured (EXP-008):</strong> 18-frame synthetic 3D arc: similarity-aligned RMSE 0.0788 with fitted scale factor 0.2968 (monocular scale ambiguity explicit), mean reprojection error 0.2881 px, 2173 map points, 5 loop-closure pairs, 0 failed frames, 2132.487 ms CPU.</p>
+<figure><img src="assets/samples/vo-map.png" alt="Top-down trajectory and sparse map"><figcaption>Top-down estimated trajectory, sparse map points, and loop-closure edges</figcaption></figure>
+<figure><img class="diagram" src="assets/screenshots/project-10-walkthrough.png" alt="Playwright screenshot of the Project 10 walkthrough"><figcaption>Verified Pages walkthrough screenshot (Playwright)</figcaption></figure>
+<p><strong>Watch for:</strong> low texture, blur, zero-parallax degeneracy, unobservable scale without a declared metric scale, and accumulated drift on long paths.</p>
+<div class="navlinks"><a href="visual-explainers/slam-3d-reconstruction.html">Visual explainer →</a><a href="https://github.com/luckyhegde6/CVE1/wiki/Project-Walkthroughs">Wiki walkthrough</a></div>
+</section>
+
+<section class="panel" id="browser-qa">
+<h2>Real-browser checks</h2>
+<p>Playwright drives the actual Pages walkthrough, the OpenCV.js image playground (uploading <code>low-light-synthetic.png</code> and running operations), and the loopback-only local media tool UI. Screenshots and pass/fail results are recorded in <a href="assets/screenshots/browser-test-report.json">browser-test-report.json</a>.</p>
+<figure><img class="diagram" src="assets/screenshots/playground-walkthrough.png" alt="OpenCV.js playground browser screenshot"><figcaption>OpenCV.js playground with a real uploaded sample and computed output</figcaption></figure>
+<figure><img class="diagram" src="assets/screenshots/walkthrough-overview.png" alt="Walkthrough page overview screenshot"><figcaption>Verified Pages walkthrough overview</figcaption></figure>
+<p><strong>Projects 06–08</strong> (CNN benchmark, YOLO detection, segmentation) remain documented as pending because PyTorch/Ultralytics, licensed datasets, and GPU validation are not available in this workstation environment.</p>
+</section>
+<div class="navlinks"><a href="./">CVExp1 home</a><a href="visual-explainers/">All visual explainers</a><a href="journal.html">Experiment journal</a><a href="https://github.com/luckyhegde6/CVE1/wiki/Project-Walkthroughs">Wiki walkthrough source</a></div>
+</main>
+<footer><a href="./">CVExp1 home</a><span>Evidence over assumptions · Reproducibility over shortcuts</span></footer>
+</body></html>

@@ -1,0 +1,69 @@
+{
+  "seed": 20261226,
+  "config": {
+    "board_size": [
+      9,
+      6
+    ],
+    "square_size": 1.0,
+    "square_unit": "cm"
+  },
+  "calibration": {
+    "views_used": 6,
+    "image_size": [
+      480,
+      360
+    ],
+    "reprojection_error_px": 0.1421,
+    "per_view_errors_px": [
+      0.2409,
+      0.188,
+      0.1112,
+      0.0634,
+      0.0715,
+      0.0797
+    ],
+    "camera_matrix": [
+      [
+        419.9033577708651,
+        0.0,
+        239.09001192576213
+      ],
+      [
+        0.0,
+        420.0487791287512,
+        179.98440615141274
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "dist_coeffs": [
+      [
+        0.14018161618173888,
+        -0.1808015326322404,
+        -2.835762066666039e-05,
+        0.00020869176006890714,
+        0.4510145744163044
+      ]
+    ],
+    "detected_corners_view_0": 54
+  },
+  "document": {
+    "rectified_size": [
+      336,
+      258
+    ],
+    "pixels_per_unit": 15.238095238095237,
+    "expected_length": 10.0,
+    "measured": {
+      "pixels": 152.0,
+      "value": 9.975,
+      "unit": "cm"
+    },
+    "error_pct": 0.25
+  },
+  "note": "Synthetic perspective views without physical lens distortion; calibration scale follows the caller's square_size and square_unit."
+}

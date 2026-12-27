@@ -1,0 +1,142 @@
+{
+  "suite": "CVE1 Playwright browser walkthrough",
+  "passed": 27,
+  "total": 27,
+  "status": "ok",
+  "console_errors": [],
+  "checks": [
+    {
+      "id": "walkthrough-overview",
+      "ok": true
+    },
+    {
+      "id": "project-01-section",
+      "ok": true,
+      "sample": "low-light-synthetic.png"
+    },
+    {
+      "id": "project-01-visual-guide",
+      "ok": true,
+      "explainer": "histogram-equalization-clahe.html"
+    },
+    {
+      "id": "project-02-section",
+      "ok": true,
+      "sample": "part-inspection-input.png"
+    },
+    {
+      "id": "project-02-visual-guide",
+      "ok": true,
+      "explainer": "contours-connected-components.html"
+    },
+    {
+      "id": "project-03-section",
+      "ok": true,
+      "sample": "document-perspective.png"
+    },
+    {
+      "id": "project-03-visual-guide",
+      "ok": true,
+      "explainer": "camera-calibration-distortion.html"
+    },
+    {
+      "id": "project-04-section",
+      "ok": true,
+      "sample": "motion-frame.png"
+    },
+    {
+      "id": "project-04-visual-guide",
+      "ok": true,
+      "explainer": "optical-flow-motion-estimation.html"
+    },
+    {
+      "id": "project-05-section",
+      "ok": true,
+      "sample": "stereo-left.png"
+    },
+    {
+      "id": "project-05-visual-guide",
+      "ok": true,
+      "explainer": "stereo-vision-depth-estimation.html"
+    },
+    {
+      "id": "project-09-section",
+      "ok": true,
+      "sample": "tracking-overlay.png"
+    },
+    {
+      "id": "project-09-visual-guide",
+      "ok": true,
+      "explainer": "multi-object-tracking.html"
+    },
+    {
+      "id": "project-10-section",
+      "ok": true,
+      "sample": "vo-map.png"
+    },
+    {
+      "id": "project-10-visual-guide",
+      "ok": true,
+      "explainer": "slam-3d-reconstruction.html"
+    },
+    {
+      "id": "playground-upload",
+      "ok": true
+    },
+    {
+      "id": "playground-grayscale",
+      "ok": true,
+      "status": "Applied Convert BGR pixels to a single-channel grayscale image."
+    },
+    {
+      "id": "playground-hsv",
+      "ok": true,
+      "status": "Applied Convert BGR to HSV and display the selected hue, saturation or value channel."
+    },
+    {
+      "id": "playground-hist-eq",
+      "ok": true,
+      "status": "Applied Apply global histogram equalization to the grayscale intensity channel."
+    },
+    {
+      "id": "playground-clahe",
+      "ok": true,
+      "status": "Applied Apply contrast-limited adaptive histogram equalization (CLAHE) to local tiles."
+    },
+    {
+      "id": "playground-gaussian",
+      "ok": true,
+      "status": "Applied Apply Gaussian smoothing. The slider selects an odd kernel size."
+    },
+    {
+      "id": "playground-median",
+      "ok": true,
+      "status": "Applied Apply median filtering. The slider selects an odd neighborhood size."
+    },
+    {
+      "id": "playground-threshold",
+      "ok": true,
+      "status": "Applied Apply a binary threshold. Pixels above T become white."
+    },
+    {
+      "id": "playground-adaptive",
+      "ok": true,
+      "status": "Applied Apply Gaussian adaptive thresholding with a configurable odd block size."
+    },
+    {
+      "id": "playground-canny",
+      "ok": true,
+      "status": "Applied Run Canny edge detection with a linked low/high threshold pair."
+    },
+    {
+      "id": "playground-sobel",
+      "ok": true,
+      "status": "Applied Compute horizontal and vertical Sobel derivatives, then combine their magnitudes."
+    },
+    {
+      "id": "local-tools-ui",
+      "ok": true,
+      "status": "Tool completed."
+    }
+  ]
+}

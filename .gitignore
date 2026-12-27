@@ -269,3 +269,7 @@ wandb/
 mlruns/
 lightning_logs/
 tensorboard/
+
+# Playwright CLI local state
+.playwright-cli/
+

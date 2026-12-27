@@ -1,7 +1,10 @@
 # Practical Projects
 
 ## Active implementation
-1. **[Project 01 — Low-light image enhancement](../docs/projects/01_low_light_image_enhancement.md)** — global histogram equalization and CLAHE on luminance; includes architecture, pseudocode, function mapping, CLI and validation plan. Status: implementation added; verification and sample evidence pending.
+1. **[Project 01 — Low-light image enhancement](../docs/projects/01_low_light_image_enhancement.md)** — global histogram equalization and CLAHE on luminance; verified with a deterministic synthetic fixture (EXP-001).
+
+## Verified walkthroughs
+Projects 01, 02, 03, 04, 05, 09 and 10 now have committed sample files, runnable commands, recorded metrics, and Playwright browser screenshots with step-by-step explanations in [Project Walkthroughs](Project-Walkthroughs) and on [GitHub Pages](https://luckyhegde6.github.io/CVE1/project-walkthroughs.html). Projects 06–08 remain pending on PyTorch/Ultralytics, licensed datasets, and GPU validation.
 
 ## Beginner
 2. Image playground — image IO, metadata, channels and histograms.

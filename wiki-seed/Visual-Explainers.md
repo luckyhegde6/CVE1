@@ -41,6 +41,12 @@ The browser playground is a learning tool. Python OpenCV remains the offline ref
 - [Object detection evaluation](https://luckyhegde6.github.io/CVE1/visual-explainers/detection-evaluation.html)
 
 
+## Verified project walkthroughs
+Each implemented project's visual guide now links to a browser-verified
+walkthrough with sample files, measured results, and Playwright screenshots:
+[Project Walkthroughs](Project-Walkthroughs) ·
+[GitHub Pages walkthroughs](https://luckyhegde6.github.io/CVE1/project-walkthroughs.html).
+
 ## Worked sample fixtures
 
 All values below are small illustrative teaching fixtures, not production data or benchmark results.

@@ -1,0 +1,87 @@
+{
+  "seed": 20261226,
+  "config": {
+    "roi": [
+      40,
+      0,
+      280,
+      240
+    ],
+    "fps": 30.0,
+    "pairs": 5
+  },
+  "known_displacement_px": [
+    0.0,
+    8.0
+  ],
+  "pairs": [
+    {
+      "pair": 0,
+      "active_corners": 117,
+      "median_sparse_magnitude_px": 8.0,
+      "median_endpoint_error_px": 0.0,
+      "dense_mean_dx_dy": [
+        -0.003,
+        7.939
+      ],
+      "processing_ms": 115.336,
+      "estimated_fps": 8.67
+    },
+    {
+      "pair": 1,
+      "active_corners": 117,
+      "median_sparse_magnitude_px": 8.0,
+      "median_endpoint_error_px": 0.0,
+      "dense_mean_dx_dy": [
+        -0.002,
+        7.939
+      ],
+      "processing_ms": 79.558,
+      "estimated_fps": 12.57
+    },
+    {
+      "pair": 2,
+      "active_corners": 118,
+      "median_sparse_magnitude_px": 8.0,
+      "median_endpoint_error_px": 0.0,
+      "dense_mean_dx_dy": [
+        -0.004,
+        7.94
+      ],
+      "processing_ms": 89.0,
+      "estimated_fps": 11.24
+    },
+    {
+      "pair": 3,
+      "active_corners": 117,
+      "median_sparse_magnitude_px": 8.0,
+      "median_endpoint_error_px": 0.0,
+      "dense_mean_dx_dy": [
+        -0.003,
+        7.938
+      ],
+      "processing_ms": 84.489,
+      "estimated_fps": 11.84
+    },
+    {
+      "pair": 4,
+      "active_corners": 118,
+      "median_sparse_magnitude_px": 8.0,
+      "median_endpoint_error_px": 0.0,
+      "dense_mean_dx_dy": [
+        -0.003,
+        7.941
+      ],
+      "processing_ms": 75.544,
+      "estimated_fps": 13.24
+    }
+  ],
+  "summary": {
+    "median_endpoint_error_px": 0.0,
+    "magnitude_stability_std_px": 0.0,
+    "mean_processing_ms": 88.785,
+    "median_processing_ms": 84.489,
+    "mean_estimated_fps": 11.51
+  },
+  "note": "Synthetic textured traffic-style frames with known camera-motion displacement; endpoint error is a pixel proxy, not physical speed."
+}

@@ -309,3 +309,44 @@ No image-processing or model benchmark has been run yet. Populate this section o
   geometry; real camera calibration and bundle adjustment remain out of scope.
 - **Next experiment:** Run on a calibrated real camera sequence with ground
   truth and evaluate loop-closure error before/after relaxation.
+
+## EXP-009 — Browser-verified project walkthroughs and sample test record
+
+- **ID:** EXP-009
+- **Date:** 2026-12-28
+- **Question / objective:** Verify that every implemented project example has a
+  committed sample file, a runnable command, recorded deterministic metrics, and
+  a real-browser walkthrough screenshot on the static site.
+- **Dataset and version:** Committed deterministic synthetic fixtures in
+  `docs/assets/samples/` (seed `20261226` where applicable), synced to
+  `site/assets/samples/` by `scripts/sync_site_samples.py` (24 files).
+- **Method:** Ran `python scripts/run_sample_tests.py` to execute Project
+  01/02/03/04/05/09/10 sample scripts and CLI examples (inspect/enhance/resize/
+  convert). Ran Playwright CLI (`playwright-cli run-code --filename=scripts/playwright_walkthrough.js`)
+  against `python -m http.server 8766 --directory site` and
+  `python -m cve1.cli local-tools --host 127.0.0.1 --port 8767 --workers 4 --queue-capacity 16`.
+  The Playwright flow loaded the walkthrough page, each visual explainer, ran
+  every OpenCV.js playground operation on `low-light-synthetic.png` (grayscale,
+  HSV, hist-eq, CLAHE, Gaussian, median, threshold, adaptive, Canny, Sobel),
+  and ran the local media tool UI enhance operation on the same sample.
+- **Environment:** Python 3.14.4 (project `.venv`), Playwright CLI 0.1.10,
+  Windows workstation, CPU only, loopback-only local tool server.
+- **Metrics / observations:** Sample test run: `11/11 ok` (recorded in
+  `docs/assets/samples/sample-test-run.json` / `site/assets/samples/sample-test-run.json`).
+  Browser walkthrough: `27/27 ok`, `console_errors=[]` (recorded in
+  `site/assets/screenshots/browser-test-report.json`). Screenshots captured for
+  walkthrough overview, Projects 01/02/03/04/05/09/10, OpenCV.js playground, and
+  local media tool UI.
+- **Behavior change found:** The OpenCV.js playground raised
+  `cv.createCLAHE is not a function` in the browser build; `site/assets/playground.js`
+  was patched with a deterministic local CLAHE fallback and verified by
+  re-running the playground CLAHE operation (`Applied ...`).
+- **Failure modes / limits:** Projects 06–08 remain unverified (PyTorch/
+  Ultralytics, licensed datasets, GPU unavailable). Browser checks validate the
+  rendered Pages/loopback UI and sample workflows, not real camera/video model
+  performance.
+- **Conclusion:** Implemented project examples have reproducible sample commands,
+  recorded evidence, and real-browser walkthrough screenshots published in the
+  site/wiki source.
+- **Next experiment:** Add licensed real-image/video smoke fixtures for Projects
+  04/05/09 and add CI Playwright smoke for the static site.
