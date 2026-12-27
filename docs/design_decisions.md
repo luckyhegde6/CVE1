@@ -104,3 +104,74 @@ and its [tool-flow visual](assets/diagrams/local-media-tool-flow.svg).
 
 See [Project 04 — AI SDK, bounded loop, and software factory](projects/04_ai_sdk_loop_factory.md)
 and its [visual explainer](assets/diagrams/ai-sdk-loop-factory.svg).
+
+## ADR-009 — Connected-component part counting with filled external contours
+
+**Status:** Accepted.
+
+- **Decision:** In `src/cve1/inspection.py`, threshold and apply small
+  morphological open/close, fill `RETR_EXTERNAL` contours, then label
+  8-connected components and classify shape using circularity, solidity, and
+  bounding-box extent.
+- **Trade-off:** Holes are ignored and touching parts merge; no watershed
+  splitting or real-camera illumination normalization.
+- **Impact:** Deterministic, dependency-free counting with measurable precision
+  and recall on a seeded synthetic scene; documented limits prevent overstating
+  real-line readiness.
+- **Alternatives:** `RETR_CCOMP` hole counting was rejected because holes would
+  inflate part counts; watershed splitting was deferred until touching-part
+  ground truth exists.
+
+See [Project 02 — Part counting and shape inspection](projects/02_part_inspection.md)
+and its [pipeline visual](assets/diagrams/part-inspection-pipeline.svg).
+
+## ADR-010 — Declared square-unit calibration contract
+
+**Status:** Accepted.
+
+- **Decision:** Require `square_size` and `square_unit` on every calibration
+  request; report rectified distances in the caller's declared unit and never
+  infer physical scale from pixels.
+- **Trade-off:** A mislabelled square size causes proportionally wrong metric
+  distances that cannot be detected from reprojection error alone.
+- **Impact:** Intrinsics remain invariant to unit scale while extrinsics and
+  measured distances scale linearly, making unit errors traceable to capture
+  metadata.
+- **Alternatives:** Defaulting to millimetres or metres was rejected because a
+  hidden default silently produces 10×–100× measurement errors.
+
+See [Project 03 — Document scanner and measurement calibration](projects/03_document_scanner.md)
+and its [visual explainer](assets/diagrams/calibration-rectification.svg).
+
+## ADR-011 — Sparse plus dense flow with explicit coverage
+
+**Status:** Accepted.
+
+- **Decision:** Compute Lucas–Kanade feature tracks and Farneback dense flow
+  separately, report active track counts and magnitude statistics, and draw
+  vector overlays without fabricating missing tracks.
+- **Trade-off:** Two algorithms per frame pair use more CPU than one method.
+- **Impact:** Low texture, occlusion, and blur become measurable track loss
+  instead of confident but wrong vectors; dense flow covers textureless areas
+  with an explicit smoothness prior.
+- **Alternatives:** Deep optical flow networks were excluded to preserve
+  CPU-only base dependencies and offline reproducibility.
+
+See [Project 04 — Motion analysis for traffic/video](projects/04_optical_flow.md)
+and its [visual explainer](assets/diagrams/optical-flow-analysis.svg).
+## ADR-012 — Invalid-aware stereo depth
+
+**Status:** Accepted.
+
+- **Decision:** Convert StereoSGBM disparity to metres using a caller-declared
+  baseline and focal length, mark low-confidence or out-of-range disparity as
+  `NaN` with a validity mask, and report drift from rectified feature matches.
+- **Trade-off:** Textureless, saturated, and occluded regions contain holes;
+  disparity discontinuities can still produce outlier matches.
+- **Impact:** No invented obstacle distances, and evaluation reports both
+  interior accuracy and boundary/outlier error honestly.
+- **Alternatives:** Filling invalid pixels with a constant or median depth was
+  rejected because it hides occlusion and reflective-surface failures.
+
+See [Project 05 — Stereo depth and obstacle distance](projects/05_stereo_depth.md)
+and its [visual explainer](assets/diagrams/stereo-depth-flow.svg).

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 420" role="img" aria-labelledby="title desc">
+  <title id="title">Industrial part counting and shape inspection pipeline</title>
+  <desc id="desc">Input image flows through grayscale conversion, thresholding, morphology, external contour filling, connected-component labeling, shape filtering, and annotated reporting with measured accuracy.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, -apple-system, Segoe UI, sans-serif; fill: #0f172a; }
+      .title { font-size: 20px; font-weight: 700; }
+      .box { fill: #ffffff; stroke: #334155; stroke-width: 1.5; rx: 9; }
+      .step { fill: #eff6ff; stroke: #1d4ed8; }
+      .measure { fill: #dcfce7; stroke: #15803d; }
+      .gate { fill: #fef3c7; stroke: #b45309; }
+      .head { font-size: 13px; font-weight: 700; }
+      .line { font-size: 11px; fill: #334155; }
+      .edge { stroke: #334155; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <text x="28" y="36" class="title">Project 02 — Part counting and shape inspection</text>
+  <text x="28" y="56" class="line">Top-down high-contrast parts on a uniform background; holes ignored, touching parts reported as merged</text>
+
+  <rect x="28" y="92" width="140" height="86" class="box step"/>
+  <text x="40" y="114" class="head">1. Normalize</text>
+  <text x="40" y="134" class="line">uint8 BGR / gray</text>
+  <text x="40" y="152" class="line">to_grayscale + blur</text>
+
+  <rect x="208" y="92" width="140" height="86" class="box step"/>
+  <text x="220" y="114" class="head">2. Segment</text>
+  <text x="220" y="134" class="line">binary threshold</text>
+  <text x="220" y="152" class="line">open / close speckle</text>
+
+  <rect x="388" y="92" width="150" height="86" class="box step"/>
+  <text x="400" y="114" class="head">3. Fill contours</text>
+  <text x="400" y="134" class="line">RETR_EXTERNAL only</text>
+  <text x="400" y="152" class="line">holes do not split</text>
+
+  <rect x="578" y="92" width="160" height="86" class="box step"/>
+  <text x="590" y="114" class="head">4. Label + filter</text>
+  <text x="590" y="134" class="line">8-connected CC stats</text>
+  <text x="590" y="152" class="line">area / solidity / border</text>
+
+  <rect x="778" y="92" width="252" height="86" class="box measure"/>
+  <text x="790" y="114" class="head">5. Annotate + evaluate</text>
+  <text x="790" y="134" class="line">boxes, centroids, shape class</text>
+  <text x="790" y="152" class="line">count accuracy, IoU P/R, runtime</text>
+
+  <rect x="28" y="236" width="1002" height="132" class="box gate"/>
+  <text x="44" y="260" class="head">Control checks and failure modes</text>
+  <text x="44" y="284" class="line">Touching parts → one merged component (reported, not guessed) · Border contact → flagged or excluded via exclude_border</text>
+  <text x="44" y="306" class="line">Salt/pepper noise → morphological open removes small speckles before labeling · Empty foreground → zero parts</text>
+  <text x="44" y="328" class="line">Holes → filled external contour, so a washer counts once · Ground truth → seeded synthetic scene with known boxes</text>
+  <text x="44" y="350" class="line">Input immutability → annotated copy only; deterministic component ordering for fixed input and config</text>
+
+  <path d="M 168 135 L 204 135" class="edge"/>
+  <path d="M 348 135 L 384 135" class="edge"/>
+  <path d="M 538 135 L 574 135" class="edge"/>
+  <path d="M 738 135 L 774 135" class="edge"/>
+  <path d="M 904 178 L 904 232" class="edge"/>
+</svg>

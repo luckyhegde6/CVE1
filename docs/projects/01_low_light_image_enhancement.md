@@ -1,6 +1,6 @@
 # Project 01 — Low-Light Image Enhancement
 
-> Status: implementation added; verification and sample evidence pending  
+> Status: verified with deterministic synthetic evidence (EXP-001)
 > Track: classical computer vision · image enhancement · OpenCV  
 > Primary output: color-preserving enhancement pipeline with a reproducible CLI
 
@@ -185,8 +185,17 @@ pytest -q
 ruff check .
 ```
 
-The example input is a user-provided local image; no image is silently
-downloaded or added to the repository. The CLI creates the output directory.
+A deterministic, self-authored synthetic low-light fixture is included for
+reproducible evidence (`docs/assets/samples/low-light-synthetic.png`, seed
+`20261226`, 320×240). Regenerate and evaluate it with:
+
+```powershell
+python scripts/generate_low_light_sample.py
+python scripts/evaluate_enhancement.py
+```
+
+No external image is downloaded; the CLI also accepts any user-provided local
+image and creates the output directory.
 
 ### Execution sequence
 
@@ -210,6 +219,31 @@ Record the original image and each output with identical display scaling.
 
 Do not treat a wider histogram as proof of better image quality. PSNR/SSIM need
 a suitable reference image; do not report them for unpaired real photographs.
+
+### Recorded comparison (synthetic fixture, seed 20261226)
+
+![Luminance histograms](assets/samples/low-light-histograms.svg)
+
+| Method | Before / after | L mean | p95−p05 | Occupied bins | Flat noise std | Noise × original | Clipped % | Mean |ΔA/B| | Median runtime |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Original | [input](assets/samples/low-light-synthetic.png) | 40.872 | 43.0 | 64 | 3.489 | 1.000 | 0.000 | 0.000 | 0.031 ms |
+| Global HE | [global](assets/samples/low-light-global.png) | 130.383 | 228.0 | 111 | 17.634 | 5.054 | 0.138 | 0.091 | 2.892 ms |
+| CLAHE (2.0, 8×8) | [clahe](assets/samples/low-light-clahe.png) | 60.012 | 76.0 | 119 | 8.688 | 2.490 | 0.000 | 0.160 | 3.379 ms |
+
+Full measurements and the 9-point CLAHE parameter sweep are in
+[low-light-evaluation.json](assets/samples/low-light-evaluation.json).
+Measurements are descriptive statistics on a synthetic fixture, not perceptual
+quality scores or claims about real photographs.
+
+**Interpretation:** Global equalization stretches the compressed luminance
+range from 43 to 228 levels, but amplifies flat-region noise 5.05× and clips
+0.138% of pixels — classic over-enhancement. CLAHE at clip limit 2.0 raises the
+range to 76 while amplifying noise 2.49× and clipping no pixels. Across the
+sweep, increasing `clip_limit` from 1.0 to 4.0 raises flat noise from ~5.8 to
+~13.1–13.4 (with the 4×4 grid gaining more local range than 16×16 at the same
+clip limit). Chroma drift stays below 0.2 LAB units because only L is
+transformed. Use conservative CLAHE settings when sensor noise is visible, and
+skip enhancement if a flat-region noise check fails the inspection requirement.
 
 ## 9. Failure modes and mitigations
 
@@ -245,5 +279,6 @@ and must be tested independently.
 
 - [Visual explainer — Histogram Equalization and CLAHE](../visual_lessons/histogram_equalization_clahe.md)
 - [Project TODO](../../TODO.md)
-- [Experiment journal](../experiments.md)
+- [Experiment journal](../experiments.md) (EXP-001)
+- [Evaluation measurements](assets/samples/low-light-evaluation.json)
 - [Learning portal](https://luckyhegde6.github.io/CVE1/)

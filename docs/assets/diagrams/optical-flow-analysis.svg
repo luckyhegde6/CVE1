@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 400" role="img" aria-labelledby="title desc">
+  <title id="title">Sparse and dense optical flow analysis pipeline</title>
+  <desc id="desc">Consecutive traffic frames pass through grayscale conversion and an optional motion ROI into sparse Lucas-Kanade feature tracking and dense Farneback flow, producing vector overlays and measured error and FPS.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, -apple-system, Segoe UI, sans-serif; fill: #0f172a; }
+      .title { font-size: 20px; font-weight: 700; }
+      .box { fill: #ffffff; stroke: #334155; stroke-width: 1.5; rx: 9; }
+      .step { fill: #eff6ff; stroke: #1d4ed8; }
+      .measure { fill: #dcfce7; stroke: #15803d; }
+      .gate { fill: #fef3c7; stroke: #b45309; }
+      .head { font-size: 13px; font-weight: 700; }
+      .line { font-size: 11px; fill: #334155; }
+      .edge { stroke: #334155; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <text x="28" y="36" class="title">Project 04 — Sparse Lucas–Kanade + dense Farneback flow</text>
+  <text x="28" y="56" class="line">Brightness constancy assumed; vectors are reported with explicit coverage and error proxies</text>
+
+  <rect x="28" y="90" width="170" height="88" class="box step"/>
+  <text x="40" y="112" class="head">1. Frame pair</text>
+  <text x="40" y="132" class="line">uint8 BGR / gray</text>
+  <text x="40" y="150" class="line">declared fps</text>
+  <text x="40" y="168" class="line">motion ROI mask</text>
+
+  <rect x="238" y="90" width="180" height="88" class="box step"/>
+  <text x="250" y="112" class="head">2. Sparse LK</text>
+  <text x="250" y="132" class="line">goodFeaturesToTrack</text>
+  <text x="250" y="150" class="line">calcOpticalFlowPyrLK</text>
+  <text x="250" y="168" class="line">status + magnitude filter</text>
+
+  <rect x="458" y="90" width="180" height="88" class="box step"/>
+  <text x="470" y="112" class="head">3. Dense Farneback</text>
+  <text x="470" y="132" class="line">pyramid flow field</text>
+  <text x="470" y="150" class="line">H × W × 2 float32</text>
+  <text x="470" y="168" class="line">sampled stride vectors</text>
+
+  <rect x="678" y="90" width="172" height="88" class="box measure"/>
+  <text x="690" y="112" class="head">4. Visualize</text>
+  <text x="690" y="132" class="line">sparse arrow tracks</text>
+  <text x="690" y="150" class="line">dense grid overlay</text>
+  <text x="690" y="168" class="line">input left untouched</text>
+
+  <rect x="890" y="90" width="142" height="88" class="box measure"/>
+  <text x="902" y="112" class="head">5. Measure</text>
+  <text x="902" y="132" class="line">endpoint error</text>
+  <text x="902" y="150" class="line">magnitude stats</text>
+  <text x="902" y="168" class="line">processing FPS</text>
+
+  <rect x="28" y="236" width="1004" height="124" class="box gate"/>
+  <text x="44" y="260" class="head">Failure modes and interpretation</text>
+  <text x="44" y="284" class="line">Low texture → few or zero tracks; occlusion → only visible features tracked; never fabricate missing vectors</text>
+  <text x="44" y="306" class="line">Large displacement / blur → higher endpoint error and track loss; tune pyramid levels or blur before flow</text>
+  <text x="44" y="328" class="line">Camera motion → global flow across ROI; separate ego-motion before interpreting per-vehicle vectors</text>
+  <text x="44" y="350" class="line">Pixel flow is not physical speed; converting to velocity needs calibration and a ground-plane model</text>
+
+  <path d="M 198 134 L 234 134" class="edge"/>
+  <path d="M 418 134 L 454 134" class="edge"/>
+  <path d="M 638 134 L 674 134" class="edge"/>
+  <path d="M 850 134 L 886 134" class="edge"/>
+</svg>

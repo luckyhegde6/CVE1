@@ -1,0 +1,52 @@
+{
+  "seed": 20261226,
+  "config": {
+    "baseline_m": 0.12,
+    "focal_px": 420.0,
+    "num_disparities": 64,
+    "block_size": 7,
+    "obstacle_roi": [
+      100,
+      70,
+      220,
+      170
+    ],
+    "obstacle_interior_roi": [
+      124,
+      82,
+      208,
+      158
+    ]
+  },
+  "ground_truth": {
+    "obstacle_disparity_px": 40,
+    "obstacle_depth_m": 1.26,
+    "background_disparity_px": 12
+  },
+  "stereo": {
+    "invalid_pct": 25.327,
+    "mean_valid_depth_m": 3.6948,
+    "drift_px": 0.0,
+    "drift_within_tolerance": true,
+    "processing_ms": 177.722
+  },
+  "obstacle_evaluation": {
+    "expected_depth_m": 1.26,
+    "samples": 9793,
+    "valid_coverage_pct": 81.608,
+    "mae_m": 0.2783,
+    "median_abs_error_m": 0.0,
+    "relative_error_pct": 22.089,
+    "mean_predicted_depth_m": 1.5382
+  },
+  "obstacle_interior_evaluation": {
+    "expected_depth_m": 1.26,
+    "samples": 5380,
+    "valid_coverage_pct": 84.273,
+    "mae_m": 0.0318,
+    "median_abs_error_m": 0.0,
+    "relative_error_pct": 2.528,
+    "mean_predicted_depth_m": 1.2918
+  },
+  "note": "Synthetic rectified pair; invalid disparity is left as NaN depth rather than filled. At the disparity discontinuity, background and obstacle texture can match equally well, so full-ROI error is higher than interior error. Not a claim about real stereo hardware."
+}

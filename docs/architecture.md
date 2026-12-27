@@ -50,6 +50,14 @@ docs/ -----> design and learning records
 - `media_tool_calls.py`: required image/video tool schemas and handlers.
 - `software_factory.py`: approval-gated plan, media steps, allowlisted checks,
   and derived reports under `outputs/factory/`.
+- `inspection.py`: deterministic part counting, shape features, annotation,
+  and ground-truth evaluation.
+- `calibration.py`: checkerboard corner refinement, camera calibration,
+  undistortion, perspective rectification, and unit-declared measurement.
+- `motion.py`: sparse Lucas–Kanade and dense Farneback flow, vector overlay,
+  and magnitude/endpoint statistics.
+- `stereo.py`: stereo rectification, SGBM disparity, NaN-masked metric depth,
+  epipolar drift, and reference-distance evaluation.
 - `scripts/verify_environment.py`: inspect Python, OpenCV, NumPy and optional PyTorch/CUDA.
 - `tests/`: CPU-only automated tests.
 

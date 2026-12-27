@@ -48,12 +48,13 @@ reused from `src/cve1/processing.py`.
       PR CI run #50: 32 tests passed, Ruff passed, 282 local references across
       27 HTML pages validated, Node syntax checks passed, and Security
       Guardrails run #42 passed.
-- [ ] Add a reproducible run with a licensed/provided low-light image and save
-      before/after/histogram assets.
-- [ ] Compare original, global equalization, and CLAHE; explain
+- [x] Add a reproducible run with a deterministic, self-authored synthetic
+      low-light image and save before/after/histogram assets (EXP-001).
+- [x] Compare original, global equalization, and CLAHE; explain
       over-enhancement, noise amplification, and parameter trade-offs.
-- [ ] Run the documented real-world evaluation protocol; avoid unsupported
-      objective-quality claims.
+- [x] Run the documented evaluation protocol on the synthetic fixture; avoid
+      unsupported objective-quality claims. A licensed real photograph and
+      downstream detector/OCR comparison remain a follow-up experiment.
 - [x] Link implementation guide from the visual lesson, lesson source index,
       README, and Wiki-seed practical projects. The Pages lesson links directly
       to the guide.
@@ -68,37 +69,38 @@ pseudocode, implementation, tests, expected outputs, failure modes, metrics,
 and research references.
 
 ### 01 — Low-light image enhancement (histogram equalization + CLAHE)
-- [ ] Complete Project 01 verification, sample evidence, navigation, and PR.
-- [ ] Record experiment and compare global HE against CLAHE.
+- [x] Record experiment and compare global HE against CLAHE (EXP-001).
+- [ ] Verify PR CI and mark Project 01 done after review.
 
 ### 02 — Industrial part counting and shape inspection (contours + connected components)
 Reference starting point: [GeeksforGeeks OpenCV tutorial](https://www.geeksforgeeks.org/python/opencv-python-tutorial/) (contours, thresholding, morphology, and object-counting examples).
-- [ ] Define inspection scenario, foreground assumptions, and count/shape criteria.
-- [ ] Implement preprocessing, thresholding, morphology, contour extraction,
+- [x] Define inspection scenario, foreground assumptions, and count/shape criteria.
+- [x] Implement preprocessing, thresholding, morphology, contour extraction,
       connected-component labeling, filtering, and annotated reporting.
-- [ ] Test touching objects, holes, border-touching objects, noise, and empty masks.
-- [ ] Report count accuracy, precision/recall for object instances, and runtime.
+- [x] Test touching objects, holes, border-touching objects, noise, and empty masks.
+- [x] Report count accuracy, precision/recall for object instances, and runtime
+      on a deterministic synthetic scene (EXP-002).
 
 ### 03 — Document scanner and measurement calibration (camera calibration + distortion)
-- [ ] Define checkerboard capture protocol and calibration acceptance criteria.
-- [ ] Implement corner detection, sub-pixel refinement, calibration, reprojection
+- [x] Define checkerboard capture protocol and calibration acceptance criteria.
+- [x] Implement corner detection, sub-pixel refinement, calibration, reprojection
       error, undistortion, and perspective rectification.
-- [ ] Test insufficient views, blur, poor checkerboard coverage, and wrong
+- [x] Test insufficient views, blur, poor checkerboard coverage, and wrong
       square-size units.
-- [ ] Report reprojection error and before/after geometric evidence.
+- [x] Report reprojection error and before/after geometric evidence (EXP-003).
 
 ### 04 — Motion analysis for traffic/video (optical flow)
-- [ ] Define frame source, motion ROI, frame-rate assumptions, and use case.
-- [ ] Implement sparse Lucas–Kanade and dense Farneback flow; visualize vectors.
-- [ ] Test low texture, occlusion, large displacement, camera motion, and blur.
-- [ ] Report endpoint/error proxies, stability, and processing FPS.
+- [x] Define frame source, motion ROI, frame-rate assumptions, and use case.
+- [x] Implement sparse Lucas–Kanade and dense Farneback flow; visualize vectors.
+- [x] Test low texture, occlusion, large displacement, camera motion, and blur.
+- [x] Report endpoint/error proxies, stability, and processing FPS (EXP-005).
 
 ### 05 — Stereo depth and obstacle distance (stereo vision)
-- [ ] Define calibrated stereo pair, baseline, rectification, and target range.
-- [ ] Implement disparity estimation, invalid-disparity handling, and depth
+- [x] Define calibrated stereo pair, baseline, rectification, and target range.
+- [x] Implement disparity estimation, invalid-disparity handling, and depth
       conversion with documented units.
-- [ ] Test textureless regions, occlusion, reflective surfaces, and calibration drift.
-- [ ] Report disparity/depth error against known reference distances.
+- [x] Test textureless regions, occlusion, reflective surfaces, and calibration drift.
+- [x] Report disparity/depth error against known reference distances (EXP-006).
 
 ### 06 — Image classification benchmark (CNN architecture comparison)
 Reference starting point: [DataCamp computer-vision project ideas](https://www.datacamp.com/blog/computer-vision-projects) (traffic-sign recognition and plant-disease classification workflows; independently validate dataset licensing and splits).

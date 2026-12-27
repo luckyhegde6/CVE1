@@ -1,0 +1,124 @@
+{
+  "seed": 20261226,
+  "input": "D:\\Service\\CVE1\\docs\\assets\\samples\\part-inspection-input.png",
+  "annotated": "D:\\Service\\CVE1\\docs\\assets\\samples\\part-inspection-annotated.png",
+  "config": {
+    "threshold": 127,
+    "min_area": 100,
+    "exclude_border": true,
+    "morph_kernel": 3
+  },
+  "expected_parts": [
+    {
+      "label": "circle",
+      "bbox": [
+        36,
+        41,
+        48,
+        48
+      ]
+    },
+    {
+      "label": "square",
+      "bbox": [
+        130,
+        42,
+        44,
+        44
+      ]
+    },
+    {
+      "label": "rectangle",
+      "bbox": [
+        210,
+        44,
+        75,
+        38
+      ]
+    },
+    {
+      "label": "washer",
+      "bbox": [
+        44,
+        139,
+        52,
+        52
+      ]
+    }
+  ],
+  "metrics": {
+    "count": 4,
+    "expected_count": 4,
+    "count_accuracy": 1.0,
+    "runtime_ms": 17.184,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "true_positives": 4,
+    "false_positives": 0,
+    "false_negatives": 0
+  },
+  "detected_parts": [
+    {
+      "label": 1,
+      "shape": "circle",
+      "bbox": [
+        37,
+        42,
+        47,
+        47
+      ],
+      "area": 1791,
+      "circularity": 0.9445,
+      "solidity": 1.0,
+      "extent": 0.8108,
+      "touches_border": false
+    },
+    {
+      "label": 2,
+      "shape": "square",
+      "bbox": [
+        130,
+        42,
+        45,
+        45
+      ],
+      "area": 2021,
+      "circularity": 0.8422,
+      "solidity": 1.0,
+      "extent": 0.998,
+      "touches_border": false
+    },
+    {
+      "label": 3,
+      "shape": "rectangle",
+      "bbox": [
+        210,
+        44,
+        76,
+        39
+      ],
+      "area": 2960,
+      "circularity": 0.7436,
+      "solidity": 1.0,
+      "extent": 0.9987,
+      "touches_border": false
+    },
+    {
+      "label": 4,
+      "shape": "circle",
+      "bbox": [
+        45,
+        140,
+        51,
+        51
+      ],
+      "area": 2117,
+      "circularity": 0.9517,
+      "solidity": 1.0,
+      "extent": 0.8139,
+      "touches_border": false
+    }
+  ],
+  "note": "Measured on a self-authored synthetic scene; not a claim about real industrial camera performance."
+}
