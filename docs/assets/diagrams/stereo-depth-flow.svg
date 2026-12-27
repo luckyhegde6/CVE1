@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 400" role="img" aria-labelledby="title desc">
+  <title id="title">Calibrated stereo disparity and depth flow</title>
+  <desc id="desc">Left and right calibrated images are rectified, checked for epipolar drift, matched with StereoSGBM for disparity, converted to metric depth using baseline and focal length, and evaluated against known reference distances.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+    </marker>
+    <style>
+      text { font-family: system-ui, -apple-system, Segoe UI, sans-serif; fill: #0f172a; }
+      .title { font-size: 20px; font-weight: 700; }
+      .box { fill: #ffffff; stroke: #334155; stroke-width: 1.5; rx: 9; }
+      .step { fill: #eff6ff; stroke: #1d4ed8; }
+      .measure { fill: #dcfce7; stroke: #15803d; }
+      .gate { fill: #fef3c7; stroke: #b45309; }
+      .head { font-size: 13px; font-weight: 700; }
+      .line { font-size: 11px; fill: #334155; }
+      .edge { stroke: #334155; stroke-width: 1.6; fill: none; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <text x="28" y="36" class="title">Project 05 — Stereo disparity, invalid handling, and metric depth</text>
+  <text x="28" y="56" class="line">Z = baseline × focal_px / disparity; baseline in metres, focal in pixels, unit declared by caller</text>
+
+  <rect x="28" y="90" width="170" height="88" class="box step"/>
+  <text x="40" y="112" class="head">1. Calibrated pair</text>
+  <text x="40" y="132" class="line">K1/K2, D1/D2, R, T</text>
+  <text x="40" y="150" class="line">baseline = ||T|| m</text>
+  <text x="40" y="168" class="line">declared focal_px</text>
+
+  <rect x="238" y="90" width="170" height="88" class="box step"/>
+  <text x="250" y="112" class="head">2. Rectify</text>
+  <text x="250" y="132" class="line">stereoRectify + remap</text>
+  <text x="250" y="150" class="line">epipolar alignment</text>
+  <text x="250" y="168" class="line">Q reprojection matrix</text>
+
+  <rect x="448" y="90" width="180" height="88" class="box step"/>
+  <text x="460" y="112" class="head">3. Disparity</text>
+  <text x="460" y="132" class="line">StereoSGBM</text>
+  <text x="460" y="150" class="line">uniqueness / speckle</text>
+  <text x="460" y="168" class="line">float32 disparity</text>
+
+  <rect x="668" y="90" width="176" height="88" class="box measure"/>
+  <text x="680" y="112" class="head">4. Depth + mask</text>
+  <text x="680" y="132" class="line">Z = B f / d (m)</text>
+  <text x="680" y="150" class="line">low-confidence → NaN</text>
+  <text x="680" y="168" class="line">range [min, max]</text>
+
+  <rect x="884" y="90" width="148" height="88" class="box measure"/>
+  <text x="896" y="112" class="head">5. Evaluate</text>
+  <text x="896" y="132" class="line">drift in px</text>
+  <text x="896" y="150" class="line">MAE / relative err</text>
+  <text x="896" y="168" class="line">valid coverage %</text>
+
+  <rect x="28" y="236" width="1004" height="124" class="box gate"/>
+  <text x="44" y="260" class="head">Failure modes and safety boundary</text>
+  <text x="44" y="284" class="line">Textureless / occluded / reflective regions → invalid disparity and NaN depth, never filled with guesses</text>
+  <text x="44" y="306" class="line">Calibration drift → vertical epipolar mismatch measured from matched features and flagged</text>
+  <text x="44" y="328" class="line">Wrong baseline or units → depth scales proportionally; caller supplies metres and pixels</text>
+  <text x="44" y="350" class="line">No physical speed or safety claim; synthetic known-distance evidence only</text>
+
+  <path d="M 198 134 L 234 134" class="edge"/>
+  <path d="M 408 134 L 444 134" class="edge"/>
+  <path d="M 628 134 L 664 134" class="edge"/>
+  <path d="M 844 134 L 880 134" class="edge"/>
+</svg>

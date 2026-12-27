@@ -1,0 +1,160 @@
+{
+  "input": "docs\\assets\\samples\\low-light-synthetic.png",
+  "synthetic_fixture": true,
+  "seed": 20261226,
+  "parameters": {
+    "clip_limit": 2.0,
+    "tile_grid": [
+      8,
+      8
+    ],
+    "repetitions": 3
+  },
+  "methods": {
+    "original": {
+      "luminance_mean": 40.872,
+      "p05": 20.0,
+      "p50": 40.0,
+      "p95": 63.0,
+      "dynamic_range_p95_p05": 43.0,
+      "occupied_bins": 64,
+      "clipped_pixels_pct": 0.0,
+      "flat_roi_noise_std": 3.489,
+      "chroma_mean_abs_delta": 0.0,
+      "median_runtime_ms": 0.031,
+      "output_path": "docs\\assets\\samples\\low-light-synthetic.png",
+      "flat_noise_ratio_vs_original": 1.0
+    },
+    "global": {
+      "luminance_mean": 130.383,
+      "p05": 15.0,
+      "p50": 129.0,
+      "p95": 243.0,
+      "dynamic_range_p95_p05": 228.0,
+      "occupied_bins": 111,
+      "clipped_pixels_pct": 0.138,
+      "flat_roi_noise_std": 17.634,
+      "chroma_mean_abs_delta": 0.091,
+      "median_runtime_ms": 2.892,
+      "output_path": "docs\\assets\\samples\\low-light-global.png",
+      "flat_noise_ratio_vs_original": 5.054
+    },
+    "clahe": {
+      "luminance_mean": 60.012,
+      "p05": 27.0,
+      "p50": 59.0,
+      "p95": 103.0,
+      "dynamic_range_p95_p05": 76.0,
+      "occupied_bins": 119,
+      "clipped_pixels_pct": 0.0,
+      "flat_roi_noise_std": 8.688,
+      "chroma_mean_abs_delta": 0.16,
+      "median_runtime_ms": 3.379,
+      "output_path": "docs\\assets\\samples\\low-light-clahe.png",
+      "flat_noise_ratio_vs_original": 2.49
+    }
+  },
+  "clahe_sweep": [
+    {
+      "clip_limit": 1.0,
+      "tile_grid": [
+        4,
+        4
+      ],
+      "dynamic_range_p95_p05": 64.0,
+      "flat_roi_noise_std": 5.902,
+      "clipped_pixels_pct": 0.0,
+      "chroma_mean_abs_delta": 0.188
+    },
+    {
+      "clip_limit": 1.0,
+      "tile_grid": [
+        8,
+        8
+      ],
+      "dynamic_range_p95_p05": 57.0,
+      "flat_roi_noise_std": 5.802,
+      "clipped_pixels_pct": 0.0,
+      "chroma_mean_abs_delta": 0.2
+    },
+    {
+      "clip_limit": 1.0,
+      "tile_grid": [
+        16,
+        16
+      ],
+      "dynamic_range_p95_p05": 54.0,
+      "flat_roi_noise_std": 5.835,
+      "clipped_pixels_pct": 0.0,
+      "chroma_mean_abs_delta": 0.212
+    },
+    {
+      "clip_limit": 2.0,
+      "tile_grid": [
+        4,
+        4
+      ],
+      "dynamic_range_p95_p05": 83.0,
+      "flat_roi_noise_std": 8.287,
+      "clipped_pixels_pct": 0.0,
+      "chroma_mean_abs_delta": 0.15
+    },
+    {
+      "clip_limit": 2.0,
+      "tile_grid": [
+        8,
+        8
+      ],
+      "dynamic_range_p95_p05": 76.0,
+      "flat_roi_noise_std": 8.688,
+      "clipped_pixels_pct": 0.0,
+      "chroma_mean_abs_delta": 0.16
+    },
+    {
+      "clip_limit": 2.0,
+      "tile_grid": [
+        16,
+        16
+      ],
+      "dynamic_range_p95_p05": 68.0,
+      "flat_roi_noise_std": 8.3,
+      "clipped_pixels_pct": 0.0,
+      "chroma_mean_abs_delta": 0.176
+    },
+    {
+      "clip_limit": 4.0,
+      "tile_grid": [
+        4,
+        4
+      ],
+      "dynamic_range_p95_p05": 119.0,
+      "flat_roi_noise_std": 13.071,
+      "clipped_pixels_pct": 0.0,
+      "chroma_mean_abs_delta": 0.106
+    },
+    {
+      "clip_limit": 4.0,
+      "tile_grid": [
+        8,
+        8
+      ],
+      "dynamic_range_p95_p05": 101.0,
+      "flat_roi_noise_std": 13.369,
+      "clipped_pixels_pct": 0.0,
+      "chroma_mean_abs_delta": 0.118
+    },
+    {
+      "clip_limit": 4.0,
+      "tile_grid": [
+        16,
+        16
+      ],
+      "dynamic_range_p95_p05": 93.0,
+      "flat_roi_noise_std": 13.106,
+      "clipped_pixels_pct": 0.0,
+      "chroma_mean_abs_delta": 0.124
+    }
+  ],
+  "histogram_svg": "docs\\assets\\samples\\low-light-histograms.svg",
+  "note": "Descriptive metrics on a self-authored synthetic fixture; not perceptual quality scores or claims about real photographs."
+}

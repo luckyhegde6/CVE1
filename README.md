@@ -157,6 +157,31 @@ python -m cve1.cli edges data/input/sample.jpg --output outputs/sample-edges.png
 python -m cve1.cli threshold data/input/sample.jpg --output outputs/sample-threshold.png --value 127
 ```
 
+Reproduce the Project 01 enhancement comparison with
+`python scripts/generate_low_light_sample.py` and
+`python scripts/evaluate_enhancement.py`; see
+[Project 01](docs/projects/01_low_light_image_enhancement.md) and
+[EXP-001](docs/experiments.md).
+
+Run the Project 02 part inspector with
+`python -m cve1.cli inspect <input> --output <annotated.png>`, or reproduce its
+synthetic evidence with `python scripts/evaluate_inspection.py`; see
+[Project 02](docs/projects/02_part_inspection.md) and EXP-002 in
+[experiments](docs/experiments.md).
+
+Reproduce the Project 03 calibration and rectification evidence with
+`python scripts/evaluate_calibration.py`; see
+[Project 03](docs/projects/03_document_scanner.md) and EXP-003 in
+[experiments](docs/experiments.md).
+
+Reproduce the Project 04 optical-flow evidence with
+`python scripts/evaluate_motion.py`; see
+[Project 04](docs/projects/04_optical_flow.md) and EXP-005 in
+Reproduce the Project 05 stereo depth evidence with
+`python scripts/evaluate_stereo.py`; see
+[Project 05](docs/projects/05_stereo_depth.md) and EXP-006 in
+[experiments](docs/experiments.md).
+
 For the local image/video tool UI, run `python -m cve1.cli local-tools` and open
 the loopback URL it prints. See [the local media tool and orchestration specs](docs/projects/03_local_media_tools.md)
 for security boundaries, tool behavior, and the external-model adapter contract.
@@ -234,6 +259,10 @@ The Wiki content is maintained as Markdown in `wiki-seed/` so it can be reviewed
 - [Resilient orchestration plan and spec](docs/projects/02_resilient_orchestration.md)
 - [Local media tool UI plan and spec](docs/projects/03_local_media_tools.md)
 - [AI SDK, tool loop, and software factory plan and spec](docs/projects/04_ai_sdk_loop_factory.md)
+- [Part counting and shape inspection plan and spec](docs/projects/02_part_inspection.md)
+- [Document scanner and measurement calibration plan and spec](docs/projects/03_document_scanner.md)
+- [Motion analysis for traffic/video plan and spec](docs/projects/04_optical_flow.md)
+- [Stereo depth and obstacle distance plan and spec](docs/projects/05_stereo_depth.md)
 - [Official OpenCV documentation](https://docs.opencv.org/)
 - [PyTorch documentation](https://pytorch.org/docs/stable/index.html)
 - [Ultralytics documentation](https://docs.ultralytics.com/)

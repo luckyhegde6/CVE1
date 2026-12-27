@@ -7,6 +7,7 @@ from pathlib import Path
 
 from cve1.ai_sdk import OpenCodeAI
 from cve1.image_io import image_metadata, load_image, save_image
+from cve1.inspection import InspectionConfig, inspect_parts
 from cve1.local_api import LocalToolServer
 from cve1.media_tool_calls import media_tool_specs
 from cve1.media_tools import MediaToolError
@@ -23,6 +24,15 @@ def build_parser() -> argparse.ArgumentParser:
     subparsers = parser.add_subparsers(dest="command", required=True)
     info = subparsers.add_parser("info", help="show image dimensions and properties")
     info.add_argument("input")
+    inspect = subparsers.add_parser(
+        "inspect", help="count and measure industrial parts in an image"
+    )
+    inspect.add_argument("input")
+    inspect.add_argument("--output", required=True)
+    inspect.add_argument("--threshold", type=int, default=127)
+    inspect.add_argument("--min-area", type=int, default=100)
+    inspect.add_argument("--morph-kernel", type=int, default=3)
+    inspect.add_argument("--exclude-border", action="store_true")
 
     for command in ("gray", "blur", "edges", "threshold"):
         operation = subparsers.add_parser(command, help=f"run {command} operation")
@@ -159,6 +169,19 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     try:
         image = load_image(args.input)
+        if args.command == "inspect":
+            result = inspect_parts(
+                image,
+                config=InspectionConfig(
+                    threshold=args.threshold,
+                    min_area=args.min_area,
+                    morph_kernel=args.morph_kernel,
+                    exclude_border=args.exclude_border,
+                ),
+            )
+            destination = save_image(args.output, result.annotated)
+            print(f"Detected {result.count} parts -> {destination}")
+            return 0
         if args.command == "info":
             for key, value in image_metadata(image).items():
                 print(f"{key}: {value}")
